@@ -1392,7 +1392,6 @@ const PAGE_COPY = {
       privacy: "Política de privacidad",
       terms: "Términos de servicio",
       company: "Empresa",
-      about: "Qué es Postty",
       resources: "Recursos",
       rights: "Todos los derechos reservados.",
     },
@@ -1418,7 +1417,6 @@ const PAGE_COPY = {
       privacy: "Privacy policy",
       terms: "Terms of service",
       company: "Company",
-      about: "What is Postty",
       resources: "Resources",
       rights: "All rights reserved.",
     },
@@ -1802,9 +1800,6 @@ export default function Landing() {
       {/* ── Agenda con el fundador ── */}
       <FounderBooking />
 
-      {/* ── Qué es Postty · YouTube · uso responsable (Google lo pide a la vista) ── */}
-      <AboutPostty />
-
       {/* ── FAQ ── */}
       <section id="faq" className="px-4 py-20">
         <div className="mx-auto max-w-2xl">
@@ -1931,7 +1926,6 @@ export default function Landing() {
             <div>
               <p className="mb-2 font-medium text-[#0D1522]/40">{t.footer.company}</p>
               <a href="#como-funciona" className="block text-[#0D1522]/60 transition hover:text-[#0D1522]">{t.howItWorks}</a>
-              <a href="#sobre-postty" className="mt-1 block text-[#0D1522]/60 transition hover:text-[#0D1522]">{t.footer.about}</a>
             </div>
             <div>
               <p className="mb-2 font-medium text-[#0D1522]/40">{t.footer.resources}</p>
@@ -1939,6 +1933,8 @@ export default function Landing() {
             </div>
           </div>
         </div>
+        {/* YouTube y uso responsable de la IA: Google lo pide a la vista en la home */}
+        <AboutPostty />
         <div className="mx-auto mt-8 max-w-6xl pt-6 text-center text-xs text-[#0D1522]/40">
           © {new Date().getFullYear()} Postty. {t.footer.rights}
         </div>
