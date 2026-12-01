@@ -1,6 +1,7 @@
 import Script from "next/script";
 import { Suspense, type ReactNode } from "react";
 import MetaPixel from "@/components/MetaPixel";
+import TikTokPixel from "@/components/TikTokPixel";
 import { LocaleProvider } from "@/i18n/locale";
 import type { Locale } from "@/i18n/config";
 
@@ -51,6 +52,7 @@ export default function RootDocument({
         <LocaleProvider locale={locale}>
           <Suspense fallback={null}>
             <MetaPixel />
+            <TikTokPixel />
           </Suspense>
           {children}
         </LocaleProvider>

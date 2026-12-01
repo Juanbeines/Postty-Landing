@@ -13,6 +13,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import { appendTtclidToUrl, sendTiktokEvent, sendTiktokPageView } from './tiktok';
 
 export const PIXEL_ID =
   process.env.NEXT_PUBLIC_META_PIXEL_ID || '1460082568860443';
@@ -137,7 +138,8 @@ export function appendFbclidToUrl(url: string): string {
 export function useAppUrl(baseUrl: string = APP_BASE_URL): string {
   const [url, setUrl] = useState(baseUrl);
   useEffect(() => {
-    setUrl(appendFbclidToUrl(baseUrl));
+    // TikTok: también el ttclid, si la persona vino de un anuncio de TikTok.
+    setUrl(appendTtclidToUrl(appendFbclidToUrl(baseUrl)));
   }, [baseUrl]);
   return url;
 }
@@ -269,8 +271,12 @@ export function trackEvent(
   }
 
   sendCapi(eventName, eventId, customData);
+
+  // TikTok después de Meta, con el mismo event_id. Apagado sin su Pixel ID.
+  sendTiktokEvent(eventName, customData, eventId);
 }
 
 export function trackPageView(): void {
   trackEvent('PageView');
+  sendTiktokPageView();
 }
