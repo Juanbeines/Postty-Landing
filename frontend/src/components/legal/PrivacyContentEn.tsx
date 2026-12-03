@@ -4,7 +4,7 @@
 export default function PrivacyContentEn() {
   return (
     <>
-      <p className="text-xs text-[#0D1522]/50 mb-4">Last updated: November 27, 2026</p>
+      <p className="text-xs text-[#0D1522]/50 mb-4">Last updated: December 3, 2026</p>
 
       <h2>Data controller</h2>
       <p>Postty is a registered trademark owned by Darío Soria, domiciled at Manuel Basavilbaso 4103, Olivos (ZIP 1636), Vicente López, Province of Buenos Aires, Argentina. The controller of your personal data is Darío Soria (Postty), whom you can contact with any question at the email address below.</p>
@@ -73,9 +73,9 @@ export default function PrivacyContentEn() {
       <ul>
         <li><strong>Data we access (read):</strong> when you connect your channel, we access its name, its picture and its identifier, and the processing status of the videos Postty uploaded, to let you know whether YouTube accepted them. We do not read your metrics, comments, subscribers or the other videos on your channel.</li>
         <li><strong>Data we write:</strong> we upload the videos you choose, with the title, description, privacy setting and disclosures you confirm. We do not delete or change your videos.</li>
-        <li><strong>Data we store:</strong> the access permissions, encrypted; the channel data, which we refresh at least every 30 days; and, for each video we upload, its identifier and its link.</li>
+        <li><strong>Data we store:</strong> the access permissions, which we encrypt before storing them in our database; the channel data, which we refresh at least every 30 days; and, for each video we upload, its identifier and its link. This data is always encrypted in transit (HTTPS), and only the Postty staff who need it to run the service can access it.</li>
       </ul>
-      <p><strong>Use of the data:</strong> we do not share this data with third parties or use it for advertising or to train artificial intelligence models. We use it only to show you which channel you connected and to publish the videos you confirm.</p>
+      <p><strong>Use of the data:</strong> we use it only to show you which channel you connected and to publish the videos you confirm. We do not sell it, share it with third parties, or use it for advertising or to train artificial intelligence models. The only exception is our infrastructure provider, Amazon Web Services (AWS), which hosts it on our behalf and may not use it for anything else. We do not create aggregated or anonymized data from YouTube data.</p>
       <p><strong>Disconnection and deletion:</strong> when you disconnect your channel from Postty, we immediately delete the permissions, the channel data and the identifier and link of each video; your videos stay on YouTube. You can also remove Postty&apos;s access from your Google account security settings (<a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>): in that case we delete the data within 30 days. To ask us to delete your data, write to <a href="mailto:soporte@posttyai.com">soporte@posttyai.com</a> and we will delete it within 7 days.</p>
       <p>By using this integration you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://www.google.com/policies/privacy">Google Privacy Policy</a>. Postty&apos;s use of information received from the YouTube API Services adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
