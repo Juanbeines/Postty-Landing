@@ -1,7 +1,7 @@
 export default function PrivacyContent() {
   return (
     <>
-      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 27 de noviembre de 2026</p>
+      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 3 de diciembre de 2026</p>
 
       <h2>Responsable del tratamiento</h2>
       <p>Postty es una marca registrada, titularidad de Darío Soria, con domicilio en Manuel Basavilbaso 4103, Olivos (CP 1636), Partido de Vicente López, Provincia de Buenos Aires, Argentina. El responsable del tratamiento de tus datos personales es Darío Soria (Postty), con quien podés comunicarte para cualquier consulta al correo indicado a continuación.</p>
@@ -70,9 +70,9 @@ export default function PrivacyContent() {
       <ul>
         <li><strong>Datos que accedemos (lectura):</strong> cuando conectás tu canal, accedemos a su nombre, su foto y su identificador, y al estado de procesamiento de los videos que Postty subió, para avisarte si YouTube los aceptó. No leemos tus métricas, comentarios, suscriptores ni los demás videos de tu canal.</li>
         <li><strong>Datos que escribimos:</strong> subimos los videos que vos elegís, con el título, la descripción, la privacidad y las declaraciones que confirmás. No borramos ni cambiamos tus videos.</li>
-        <li><strong>Datos que guardamos:</strong> los permisos de acceso, cifrados; los datos del canal, que actualizamos al menos cada 30 días; y, de cada video que subimos, su identificador y su enlace.</li>
+        <li><strong>Datos que guardamos:</strong> los permisos de acceso, que ciframos antes de guardarlos en la base de datos; los datos del canal, que actualizamos al menos cada 30 días; y, de cada video que subimos, su identificador y su enlace. Estos datos viajan siempre cifrados (HTTPS) y solo puede acceder a ellos el personal de Postty que los necesita para operar el servicio.</li>
       </ul>
-      <p><strong>Uso de los datos:</strong> no compartimos estos datos con terceros ni los usamos para publicidad o para entrenar modelos de inteligencia artificial. Solo los usamos para mostrarte qué canal conectaste y publicar los videos que vos confirmás.</p>
+      <p><strong>Uso de los datos:</strong> solo los usamos para mostrarte qué canal conectaste y publicar los videos que vos confirmás. No los vendemos, no los compartimos con terceros ni los usamos para publicidad o para entrenar modelos de inteligencia artificial. La única excepción es nuestro proveedor de infraestructura, Amazon Web Services (AWS), que los aloja por cuenta nuestra y no puede usarlos para nada más. No generamos datos agregados ni anónimos a partir de los datos de YouTube.</p>
       <p><strong>Desconexión y borrado:</strong> cuando desconectás tu canal desde Postty, borramos en el momento los permisos, los datos del canal y el identificador y el enlace de cada video; tus videos siguen en YouTube. También podés quitarle el permiso a Postty desde la configuración de seguridad de tu cuenta de Google (<a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>): en ese caso borramos los datos dentro de los 30 días. Para pedir que borremos tus datos, escribinos a <a href="mailto:soporte@posttyai.com">soporte@posttyai.com</a> y los borramos dentro de los 7 días.</p>
       <p>Al usar esta integración aceptás los <a href="https://www.youtube.com/t/terms">Términos de Servicio de YouTube</a> y la <a href="https://www.google.com/policies/privacy">Política de Privacidad de Google</a>. El uso que Postty hace de la información recibida de los servicios de la API de YouTube se adhiere a la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos de Usuario de los Servicios API de Google</a>, incluyendo los requisitos de Uso Limitado.</p>
 
