@@ -1,7 +1,7 @@
 export default function TermsContent() {
   return (
     <>
-      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 27 de noviembre de 2026</p>
+      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 4 de diciembre de 2026</p>
 
       <h2>1. Introducción</h2>
       <p>Bienvenido/a a Postty (en adelante, &quot;la Plataforma&quot;, &quot;el Servicio&quot; o &quot;Postty&quot;), una aplicación de marketing asistida por inteligencia artificial para comercios y empresas, que permite crear publicaciones, anuncios y videos y publicarlos en las cuentas propias del Usuario de Instagram, TikTok, YouTube, Meta Ads y Google Ads, operada bajo la marca registrada &quot;Postty&quot;, titularidad de Darío Soria (en adelante, &quot;nosotros&quot;, &quot;nuestro&quot; o &quot;el Operador&quot;), con domicilio en Manuel Basavilbaso 4103, Olivos (CP 1636), Partido de Vicente López, Provincia de Buenos Aires, Argentina.</p>
@@ -113,6 +113,11 @@ export default function TermsContent() {
       </ul>
       <h3>6.3. Contenido del Usuario</h3>
       <p>El Usuario retiene la propiedad sobre los datos que proporciona (URL de su tienda, productos, identidad de marca). Al utilizar el Servicio, el Usuario otorga a Postty una licencia limitada, no exclusiva y revocable para procesar dicho contenido con el fin de prestar el Servicio.</p>
+
+      <h3>6.4. Avatares y voces clonadas</h3>
+      <p>Los avatares y las voces que el Usuario clona en Postty a partir de su imagen o su voz le pertenecen y solo se usan para generar el contenido que el Usuario pide. El Usuario puede borrarlos en cualquier momento desde la aplicación. Cuando el Usuario deja el Servicio, Postty borra toda esa información, incluidas las copias guardadas en los proveedores que la procesan.</p>
+      <h3>6.5. Música</h3>
+      <p>La música que Postty ofrece para editar y generar videos es libre de derechos de autor: el Usuario puede usarla en su contenido, también en publicidad, sin pagar regalías. La música que el Usuario sube por su cuenta es responsabilidad del Usuario, que declara tener los derechos para usarla.</p>
 
       <h2>7. Recopilación y Tratamiento de Datos Personales</h2>
       <h3>7.1. Datos recopilados</h3>

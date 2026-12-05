@@ -5,7 +5,7 @@
 export default function TermsContentEn() {
   return (
     <>
-      <p className="text-xs text-[#0D1522]/50 mb-4">Last updated: November 27, 2026</p>
+      <p className="text-xs text-[#0D1522]/50 mb-4">Last updated: December 4, 2026</p>
 
       <h2>1. Introduction</h2>
       <p>Welcome to Postty (hereinafter, &quot;the Platform&quot;, &quot;the Service&quot; or &quot;Postty&quot;), an AI-assisted marketing application for shops and businesses that lets them create posts, ads and videos and publish them to the User&apos;s own Instagram, TikTok, YouTube, Meta Ads and Google Ads accounts, operated under the registered trademark &quot;Postty&quot;, owned by Darío Soria (hereinafter, &quot;we&quot;, &quot;our&quot; or &quot;the Operator&quot;), domiciled at Manuel Basavilbaso 4103, Olivos (ZIP 1636), Vicente López, Province of Buenos Aires, Argentina.</p>
@@ -117,6 +117,11 @@ export default function TermsContentEn() {
       </ul>
       <h3>6.3. User content</h3>
       <p>The User retains ownership of the data they provide (store URL, products, brand identity). By using the Service, the User grants Postty a limited, non-exclusive and revocable license to process that content in order to provide the Service.</p>
+
+      <h3>6.4. Cloned avatars and voices</h3>
+      <p>The avatars and voices the User clones in Postty from their own image or voice belong to the User and are used only to generate the content the User requests. The User can delete them at any time from the app. When the User leaves the Service, Postty deletes all of that information, including the copies stored with the providers that process it.</p>
+      <h3>6.5. Music</h3>
+      <p>The music Postty offers for editing and generating videos is copyright-free: the User can use it in their content, including advertising, without paying royalties. Music the User uploads on their own is the User&apos;s responsibility, and the User represents that they hold the rights to use it.</p>
 
       <h2>7. Collection and Processing of Personal Data</h2>
       <h3>7.1. Data collected</h3>
