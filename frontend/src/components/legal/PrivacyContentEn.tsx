@@ -4,7 +4,7 @@
 export default function PrivacyContentEn() {
   return (
     <>
-      <p className="text-xs text-[#0D1522]/50 mb-4">Last updated: December 3, 2026</p>
+      <p className="text-xs text-[#0D1522]/50 mb-4">Last updated: December 6, 2026</p>
 
       <h2>Data controller</h2>
       <p>Postty is a registered trademark owned by Darío Soria, domiciled at Manuel Basavilbaso 4103, Olivos (ZIP 1636), Vicente López, Province of Buenos Aires, Argentina. The controller of your personal data is Darío Soria (Postty), whom you can contact with any question at the email address below.</p>
@@ -84,6 +84,7 @@ export default function PrivacyContentEn() {
       <ul>
         <li><strong>Google Analytics:</strong> measures site usage (pages visited, traffic source, device) through cookies.</li>
         <li><strong>Meta Pixel:</strong> measures conversions from our ad campaigns. It may store a click identifier (fbclid) in your browser for up to 90 days.</li>
+        <li><strong>Postty&apos;s own measurement:</strong> records how this site is used (the sections you see, how far you scroll, what you tap and how long you stay) with an anonymous identifier for your browser. It is stored on our servers, is not shared with third parties, and we use it only to improve the site.</li>
       </ul>
       <p>You can block or delete cookies from your browser settings; if you do, some measurement features will stop being available. These tools do not affect how the application works or content generation.</p>
 
