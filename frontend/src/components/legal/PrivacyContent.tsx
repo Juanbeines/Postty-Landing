@@ -1,7 +1,7 @@
 export default function PrivacyContent() {
   return (
     <>
-      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 3 de diciembre de 2026</p>
+      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 6 de diciembre de 2026</p>
 
       <h2>Responsable del tratamiento</h2>
       <p>Postty es una marca registrada, titularidad de Darío Soria, con domicilio en Manuel Basavilbaso 4103, Olivos (CP 1636), Partido de Vicente López, Provincia de Buenos Aires, Argentina. El responsable del tratamiento de tus datos personales es Darío Soria (Postty), con quien podés comunicarte para cualquier consulta al correo indicado a continuación.</p>
@@ -81,6 +81,7 @@ export default function PrivacyContent() {
       <ul>
         <li><strong>Google Analytics:</strong> mide el uso del sitio (páginas visitadas, origen del tráfico, dispositivo) mediante cookies.</li>
         <li><strong>Meta Pixel:</strong> mide las conversiones de nuestras campañas publicitarias. Puede almacenar en tu navegador un identificador de clic (fbclid) por hasta 90 días.</li>
+        <li><strong>Medición propia de Postty:</strong> registra cómo se usa este sitio (secciones que ves, hasta dónde bajás, en qué tocás y cuánto tiempo estás) con un identificador anónimo de tu navegador. Se guarda en nuestros servidores, no se comparte con terceros y la usamos solo para mejorar el sitio.</li>
       </ul>
       <p>Podés bloquear o eliminar las cookies desde la configuración de tu navegador; en ese caso, algunas funciones de medición dejarán de estar disponibles. Estas herramientas no afectan el funcionamiento de la aplicación ni la generación de contenido.</p>
 
