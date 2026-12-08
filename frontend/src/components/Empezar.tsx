@@ -15,6 +15,7 @@ import { useState, type FormEvent } from 'react';
 import { appendFbclidToUrl, trackEvent } from '@/lib/pixel';
 import { appendTtclidToUrl } from '@/lib/tiktok';
 import StudioBackdrop from '@/components/StudioBackdrop';
+import { motion } from 'framer-motion';
 import { buildEmpezarWhatsAppUrl } from '@/lib/whatsapp';
 
 const APP_URL = 'https://app.posttyai.com/';
@@ -52,6 +53,13 @@ export function urlDeEntrada(marca: string): string {
   u.searchParams.set('marca', marca);
   return appendTtclidToUrl(appendFbclidToUrl(u.toString()));
 }
+
+const RESORTE = { type: 'spring', stiffness: 170, damping: 24 } as const;
+// La barra (68px, una pastilla) se parte por el medio y cada mitad crece hasta
+// ser una card: arrancan con las esquinas de la barra y terminan cuadradas.
+const IZQ = { height: 68, borderTopLeftRadius: 34, borderBottomLeftRadius: 34, borderTopRightRadius: 0, borderBottomRightRadius: 0 };
+const DER = { height: 68, borderTopLeftRadius: 0, borderBottomLeftRadius: 0, borderTopRightRadius: 34, borderBottomRightRadius: 34 };
+const CARD = { height: 150, borderTopLeftRadius: 28, borderBottomLeftRadius: 28, borderTopRightRadius: 28, borderBottomRightRadius: 28 };
 
 const GLASS =
   'border border-white/70 bg-white/45 backdrop-blur-xl shadow-[0_10px_40px_rgba(16,24,40,0.12),inset_0_1px_0_rgba(255,255,255,0.8)]';
@@ -146,33 +154,39 @@ export default function Empezar() {
             </form>
           ) : (
             <div className="relative grid grid-cols-2 gap-4">
-              <a
+              <motion.a
+                initial={IZQ}
+                animate={CARD}
+                transition={RESORTE}
                 href={buildEmpezarWhatsAppUrl(marca)}
                 data-testid="empezar-whatsapp"
                 onMouseEnter={() => setPulpo('wa')}
                 onFocus={() => setPulpo('wa')}
                 onTouchStart={() => setPulpo('wa')}
                 onClick={() => trackEvent('CompleteRegistration', { content_name: 'empezar_whatsapp', content_category: 'trial_intent' })}
-                className={`flex aspect-square max-h-[150px] w-full flex-col items-center justify-center gap-3 rounded-[28px] backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
+                className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
               >
                 <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
                   <path fill="#fff" d="M17.2 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z" />
                 </svg></span>
                 <span className="text-[16px] font-semibold">Celular</span>
-              </a>
-              <a
+              </motion.a>
+              <motion.a
+                initial={DER}
+                animate={CARD}
+                transition={RESORTE}
                 href={urlDeEntrada(marca)}
                 data-testid="empezar-google"
                 onMouseEnter={() => setPulpo('mail')}
                 onFocus={() => setPulpo('mail')}
                 onTouchStart={() => setPulpo('mail')}
                 onClick={() => trackEvent('CompleteRegistration', { content_name: 'empezar_google', content_category: 'trial_intent' })}
-                className={`flex aspect-square max-h-[150px] w-full flex-col items-center justify-center gap-3 rounded-[28px] backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
+                className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
               >
                 <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>
                 <span className="text-[16px] font-semibold">Mail</span>
-              </a>
+              </motion.a>
             </div>
           )}
         </div>
