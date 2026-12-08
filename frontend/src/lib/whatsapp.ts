@@ -49,3 +49,11 @@ export function buildGiftWhatsAppUrl(locale: keyof typeof GIFT_MESSAGE = "es"): 
   if (!WA_NUMBER) return WHATSAPP_URL; // env not set — fail safe, never break the CTA
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(GIFT_MESSAGE[locale])}`;
 }
+
+/** [/empezar] Abre el WhatsApp de Postty con la marca que escribió la
+ *  persona: Juan le arma la prueba y se la manda por ahí. */
+export function buildEmpezarWhatsAppUrl(marca: string): string {
+  if (!WA_NUMBER) return WHATSAPP_URL;
+  const texto = `Hola Postty, quiero probar Postty gratis con mi marca: ${marca}`;
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
+}

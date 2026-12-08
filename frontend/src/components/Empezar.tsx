@@ -15,6 +15,7 @@ import { useState, type FormEvent } from 'react';
 import { appendFbclidToUrl, trackEvent } from '@/lib/pixel';
 import { appendTtclidToUrl } from '@/lib/tiktok';
 import StudioBackdrop from '@/components/StudioBackdrop';
+import { buildEmpezarWhatsAppUrl } from '@/lib/whatsapp';
 
 const APP_URL = 'https://app.posttyai.com/';
 const HANDLE = /^[A-Za-z0-9._]{1,30}$/;
@@ -93,8 +94,12 @@ export default function Empezar() {
     <main className="relative min-h-[100dvh] text-[#18181B] flex flex-col items-center justify-center px-5 py-16">
       <StudioBackdrop />
       <div className="relative z-10 w-full max-w-[560px]">
-        <h1 className="mb-24 text-center text-[30px] sm:text-[38px] leading-[1.08] font-bold tracking-tight text-balance">
-          Probá <span className="font-heading font-extrabold tracking-[-0.08em] text-[#0D1522] mr-[0.14em]">Postty</span> gratis con tu marca
+        <h1 className="mb-24 text-center text-[30px] sm:text-[38px] leading-[1.08] font-medium tracking-tight text-balance">
+          {!marca ? (
+            <>Probá <span className="font-heading font-extrabold tracking-[-0.08em] text-[#0D1522] mr-[0.14em]">Postty</span> gratis con tu marca</>
+          ) : (
+            <>Elegí dónde te enviamos los resultados</>
+          )}
         </h1>
         <div className="relative">
           {/* El pulpo asomado sobre la barra, como en el chat de la app. */}
@@ -133,14 +138,29 @@ export default function Empezar() {
               </button>
             </form>
           ) : (
-            <a
-              href={urlDeEntrada(marca)}
-              data-testid="empezar-google"
-              className={`relative flex items-center justify-center gap-3 h-[68px] rounded-full text-[17px] font-semibold ${GLASS}`}
-            >
-              <LogoGoogle />
-              Iniciar sesión con Google
-            </a>
+            <div className="relative grid grid-cols-2 gap-4">
+              <a
+                href={buildEmpezarWhatsAppUrl(marca)}
+                data-testid="empezar-whatsapp"
+                onClick={() => trackEvent('CompleteRegistration', { content_name: 'empezar_whatsapp', content_category: 'trial_intent' })}
+                className={`flex aspect-square max-h-[150px] w-full flex-col items-center justify-center gap-3 rounded-[28px] ${GLASS}`}
+              >
+                <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
+                  <path fill="#fff" d="M17.2 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z" />
+                </svg></span>
+                <span className="text-[16px] font-semibold">Celular</span>
+              </a>
+              <a
+                href={urlDeEntrada(marca)}
+                data-testid="empezar-google"
+                onClick={() => trackEvent('CompleteRegistration', { content_name: 'empezar_google', content_category: 'trial_intent' })}
+                className={`flex aspect-square max-h-[150px] w-full flex-col items-center justify-center gap-3 rounded-[28px] ${GLASS}`}
+              >
+                <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>
+                <span className="text-[16px] font-semibold">Mail</span>
+              </a>
+            </div>
           )}
         </div>
         <div className="mt-4 min-h-[24px] text-center text-[14px]">
@@ -150,7 +170,7 @@ export default function Empezar() {
             </p>
           ) : marca ? (
             <>
-            <p className="text-[#52525B] leading-snug">Te enviamos los resultados<br />por mail así no te hacemos esperar.</p>
+            <p className="text-[#52525B] leading-snug">Así no te hacemos esperar 😊</p>
             <p className="mt-2 text-[13px] text-[#71717A]">
               <span data-testid="empezar-listo" className="font-medium text-[#18181B]">{marca}</span>
               {' · '}
