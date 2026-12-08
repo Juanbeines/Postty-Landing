@@ -88,6 +88,9 @@ export default function Empezar() {
   const [marca, setMarca] = useState<string | null>(null);
   const [error, setError] = useState(false);
   const [pulpo, setPulpo] = useState<'wa' | 'mail'>('wa');
+  // Después de tocar WhatsApp o Mail: al volver a la página se ve la confirmación.
+  const [listo, setListo] = useState(false);
+  const confirmar = () => window.setTimeout(() => setListo(true), 400);
 
   const siguiente = (e: FormEvent) => {
     e.preventDefault();
@@ -105,6 +108,20 @@ export default function Empezar() {
   return (
     <main className="relative min-h-[100dvh] text-[#18181B] flex flex-col items-center justify-center px-5 py-16">
       <StudioBackdrop />
+      {listo ? (
+        <div data-testid="empezar-confirmacion" className="relative z-10 flex max-w-[420px] flex-col items-center text-center">
+          <p className="text-[clamp(18px,5.8vw,24px)] sm:text-[34px] leading-[1.2] font-medium tracking-tight">
+            <span className="block">¡Listo!</span>
+            <span className="block whitespace-nowrap">Preparate para retomar tu</span>
+            <span className="block whitespace-nowrap">libertad con Instagram y Meta 😉</span>
+          </p>
+          <span className="mt-8 flex h-16 w-16 items-center justify-center rounded-full bg-[#C7F000] shadow-[0_10px_30px_rgba(160,200,0,0.35)]">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0D1522" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </div>
+      ) : (
       <div className="relative z-10 w-full max-w-[560px]">
         <h1 className="mb-24 text-center text-[30px] sm:text-[38px] leading-[1.08] font-medium tracking-tight text-balance">
           {!marca ? (
@@ -163,7 +180,7 @@ export default function Empezar() {
                 onMouseEnter={() => setPulpo('wa')}
                 onFocus={() => setPulpo('wa')}
                 onTouchStart={() => setPulpo('wa')}
-                onClick={() => trackEvent('CompleteRegistration', { content_name: 'empezar_whatsapp', content_category: 'trial_intent' })}
+                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_whatsapp', content_category: 'trial_intent' }); confirmar(); }}
                 className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
               >
                 <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
@@ -181,7 +198,7 @@ export default function Empezar() {
                 onMouseEnter={() => setPulpo('mail')}
                 onFocus={() => setPulpo('mail')}
                 onTouchStart={() => setPulpo('mail')}
-                onClick={() => trackEvent('CompleteRegistration', { content_name: 'empezar_google', content_category: 'trial_intent' })}
+                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_google', content_category: 'trial_intent' }); confirmar(); }}
                 className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
               >
                 <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>
@@ -211,6 +228,7 @@ export default function Empezar() {
           )}
         </div>
       </div>
+      )}
     </main>
   );
 }
