@@ -54,6 +54,6 @@ export function buildGiftWhatsAppUrl(locale: keyof typeof GIFT_MESSAGE = "es"): 
  *  persona: Juan le arma la prueba y se la manda por ahí. */
 export function buildEmpezarWhatsAppUrl(marca: string): string {
   if (!WA_NUMBER) return WHATSAPP_URL;
-  const texto = `Hola Postty, quiero probar Postty gratis con mi marca: ${marca}`;
+  const texto = `Hola Postty, quiero recibir por WhatsApp los resultados de la prueba gratuita para mi marca ${marca}. Y vi que la página web tiene un descuento que me interesa para mi plan 😉`;
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`;
 }
