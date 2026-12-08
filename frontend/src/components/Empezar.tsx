@@ -92,6 +92,13 @@ export default function Empezar() {
   return (
     <main className="relative min-h-[100dvh] text-[#18181B] flex flex-col items-center justify-center px-5 py-16">
       <StudioBackdrop />
+      {/* El logo de la landing: la palabra Postty en su pastilla glass. */}
+      <a
+        href="/"
+        className="absolute top-5 left-1/2 z-10 -translate-x-1/2 rounded-full bg-white/10 px-5 py-2.5 shadow-[0_8px_32px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-2xl backdrop-saturate-150"
+      >
+        <span className="font-heading text-[22px] font-extrabold tracking-[-0.08em] text-[#0D1522]">Postty</span>
+      </a>
       <div className="relative z-10 w-full max-w-[560px]">
         <h1 className="mb-24 text-center text-[30px] sm:text-[38px] leading-[1.08] font-bold tracking-tight text-balance">
           Probá Postty gratis con tu marca
