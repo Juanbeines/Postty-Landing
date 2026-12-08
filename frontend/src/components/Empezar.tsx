@@ -24,6 +24,8 @@ const HOST = /^(?=.{4,253}$)([a-z0-9-]{1,63}\.)+[a-z]{2,24}$/;
 export function leerMarca(raw: string): string | null {
   const t = raw.trim();
   if (!t || t.length > 200 || /\s/.test(t)) return null;
+  // Un usuario sin @ ni punto ("posttyai") es un Instagram.
+  if (!t.includes('.') && !t.includes('/') && HANDLE.test(t)) return '@' + t.toLowerCase();
   if (t.startsWith('@')) {
     const h = t.slice(1).replace(/\/+$/, '');
     return HANDLE.test(h) ? '@' + h.toLowerCase() : null;
