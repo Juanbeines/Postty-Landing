@@ -149,13 +149,16 @@ export default function Empezar() {
               Escribí tu Instagram (@mitienda) o tu web (mitienda.com).
             </p>
           ) : marca ? (
-            <p className="text-[#52525B]">
+            <>
+            <p className="text-[#52525B] leading-snug">Te enviamos los resultados<br />por mail así no te hacemos esperar.</p>
+            <p className="mt-2 text-[13px] text-[#71717A]">
               <span data-testid="empezar-listo" className="font-medium text-[#18181B]">{marca}</span>
               {' · '}
               <button type="button" onClick={() => setMarca(null)} className="underline underline-offset-2">
                 Cambiar
               </button>
             </p>
+            </>
           ) : (
             <p className="text-[#52525B] leading-snug">Poné tu cuenta de Instagram<br />o la URL de tu tienda e-commerce</p>
           )}
