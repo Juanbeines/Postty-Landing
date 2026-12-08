@@ -77,6 +77,7 @@ export default function Empezar() {
   const [texto, setTexto] = useState('');
   const [marca, setMarca] = useState<string | null>(null);
   const [error, setError] = useState(false);
+  const [pulpo, setPulpo] = useState<'wa' | 'mail'>('wa');
 
   const siguiente = (e: FormEvent) => {
     e.preventDefault();
@@ -87,6 +88,7 @@ export default function Empezar() {
     }
     setError(false);
     setMarca(m);
+    setPulpo('wa');
     trackEvent('Lead', { content_name: 'empezar_marca', content_category: 'trial_intent' });
   };
 
@@ -103,7 +105,10 @@ export default function Empezar() {
         </h1>
         <div className="relative">
           {/* El pulpo asomado sobre la barra, como en el chat de la app. */}
-          <div className="pointer-events-none absolute left-1/2 -top-[76px] h-[76px] -translate-x-1/2 overflow-hidden">
+          <div
+            className="pointer-events-none absolute -top-[76px] h-[76px] w-[172px] -translate-x-1/2 overflow-hidden transition-[left] duration-500 ease-out"
+            style={{ left: !marca ? '50%' : pulpo === 'wa' ? 'calc(25% - 4px)' : 'calc(75% + 4px)' }}
+          >
             <img src="/mascot.png" alt="" width={172} height={172} className="h-[172px] w-[172px] object-contain" />
           </div>
           {!marca ? (
@@ -142,8 +147,11 @@ export default function Empezar() {
               <a
                 href={buildEmpezarWhatsAppUrl(marca)}
                 data-testid="empezar-whatsapp"
+                onMouseEnter={() => setPulpo('wa')}
+                onFocus={() => setPulpo('wa')}
+                onTouchStart={() => setPulpo('wa')}
                 onClick={() => trackEvent('CompleteRegistration', { content_name: 'empezar_whatsapp', content_category: 'trial_intent' })}
-                className={`flex aspect-square max-h-[150px] w-full flex-col items-center justify-center gap-3 rounded-[28px] ${GLASS}`}
+                className={`flex aspect-square max-h-[150px] w-full flex-col items-center justify-center gap-3 rounded-[28px] backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
               >
                 <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
@@ -154,8 +162,11 @@ export default function Empezar() {
               <a
                 href={urlDeEntrada(marca)}
                 data-testid="empezar-google"
+                onMouseEnter={() => setPulpo('mail')}
+                onFocus={() => setPulpo('mail')}
+                onTouchStart={() => setPulpo('mail')}
                 onClick={() => trackEvent('CompleteRegistration', { content_name: 'empezar_google', content_category: 'trial_intent' })}
-                className={`flex aspect-square max-h-[150px] w-full flex-col items-center justify-center gap-3 rounded-[28px] ${GLASS}`}
+                className={`flex aspect-square max-h-[150px] w-full flex-col items-center justify-center gap-3 rounded-[28px] backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
               >
                 <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>
                 <span className="text-[16px] font-semibold">Mail</span>
