@@ -157,7 +157,7 @@ export default function Empezar() {
               </button>
             </p>
           ) : (
-            <p className="text-[#52525B]">Te armamos contenido con tus posteos reales.</p>
+            <p className="text-[#52525B]">Escribí tu cuenta de Instagram o la URL de tu tienda e-commerce</p>
           )}
         </div>
       </div>
