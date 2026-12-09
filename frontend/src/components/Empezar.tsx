@@ -112,7 +112,7 @@ export default function Empezar() {
         <div data-testid="empezar-confirmacion" className="relative z-10 flex max-w-[420px] flex-col items-center text-center">
           <p className="text-[clamp(18px,5.8vw,24px)] sm:text-[34px] leading-[1.2] font-medium tracking-tight">
             <span className="block">¡Listo!</span>
-            <span className="block whitespace-nowrap">Preparate para retomar tu</span>
+            <span className="block whitespace-nowrap">Preparate para recuperar tu</span>
             <span className="block whitespace-nowrap">libertad con Instagram y Meta 😉</span>
           </p>
           <span className="mt-8 flex h-16 w-16 items-center justify-center rounded-full bg-[#C7F000] shadow-[0_10px_30px_rgba(160,200,0,0.35)]">
