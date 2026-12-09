@@ -13,6 +13,7 @@
  */
 import { useState, type FormEvent } from 'react';
 import { appendFbclidToUrl, trackEvent } from '@/lib/pixel';
+import { trackLandingEvent } from '@/lib/analytics';
 import { appendTtclidToUrl } from '@/lib/tiktok';
 import StudioBackdrop from '@/components/StudioBackdrop';
 import { motion } from 'framer-motion';
@@ -103,6 +104,8 @@ export default function Empezar() {
     setMarca(m);
     setPulpo('wa');
     trackEvent('Lead', { content_name: 'empezar_marca', content_category: 'trial_intent' });
+    // La marca que escribió, para tener la lista aunque no termine.
+    trackLandingEvent('marca', { marca: m, texto: texto.trim().slice(0, 200) });
   };
 
   return (
@@ -180,7 +183,7 @@ export default function Empezar() {
                 onMouseEnter={() => setPulpo('wa')}
                 onFocus={() => setPulpo('wa')}
                 onTouchStart={() => setPulpo('wa')}
-                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_whatsapp', content_category: 'trial_intent' }); confirmar(); }}
+                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_whatsapp', content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, canal: 'whatsapp' }); confirmar(); }}
                 className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
               >
                 <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
@@ -198,7 +201,7 @@ export default function Empezar() {
                 onMouseEnter={() => setPulpo('mail')}
                 onFocus={() => setPulpo('mail')}
                 onTouchStart={() => setPulpo('mail')}
-                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_google', content_category: 'trial_intent' }); confirmar(); }}
+                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_google', content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, canal: 'mail' }); confirmar(); }}
                 className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
               >
                 <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>
