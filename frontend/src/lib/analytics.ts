@@ -82,6 +82,13 @@ function push(t: string, d?: Datos): void {
   if (cola.length >= FLUSH_AT) flush();
 }
 
+/** Un evento propio de una página (ej. la marca que escribió en /empezar).
+ *  Sale enseguida: el próximo paso suele sacarlo de la página (WhatsApp). */
+export function trackLandingEvent(t: string, d?: Datos): void {
+  push(t, d);
+  flush();
+}
+
 export function flush(): void {
   if (!cola.length || !habilitado()) {
     cola = [];
