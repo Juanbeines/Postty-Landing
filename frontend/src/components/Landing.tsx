@@ -20,7 +20,7 @@ import StudioBackdrop from "@/components/StudioBackdrop";
 import BusinessCloud from "@/components/BusinessCloud";
 import AppsBento from "@/components/AppsBento";
 import AboutPostty from "@/components/AboutPostty";
-import { EMPEZAR_URL, trackEvent, useCheckoutUrl } from "@/lib/pixel";
+import { EMPEZAR_URL, trackEvent, useAppUrl, useCheckoutUrl } from "@/lib/pixel";
 import { onGiftJustClosed, useGiftDiscount } from "@/lib/giftDiscount";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { localePath } from "@/i18n/config";
@@ -1440,6 +1440,7 @@ const PAGE_COPY = {
 export default function Landing() {
   const locale = useLocale();
   const t = useCopy(PAGE_COPY);
+  const appUrl = useAppUrl();
   const faqItems = FAQ[locale];
   const [scrolled, setScrolled] = useState(false);
   const [legalModal, setLegalModal] = useState<"tyc" | "privacy" | null>(null);
@@ -1568,7 +1569,7 @@ export default function Landing() {
             </svg>
           </a>
           <a
-            href={EMPEZAR_URL}
+            href={appUrl}
             className={`inline-flex h-9 shrink-0 items-center justify-center rounded-full leading-none bg-white/15 px-5 text-sm font-medium shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-xl transition-colors duration-300 hover:bg-white/25 text-[#0D1522]`}
           >
             {t.login}
@@ -1624,7 +1625,7 @@ export default function Landing() {
               </svg>
             </a>
             <a
-              href={EMPEZAR_URL}
+              href={appUrl}
               className="inline-flex h-9 items-center justify-center rounded-full bg-white/25 px-5 text-sm font-medium text-[#0D1522] shadow-[0_8px_32px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.5)] backdrop-blur-2xl backdrop-saturate-150 transition hover:bg-white/40"
             >
               {t.login}
