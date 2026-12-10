@@ -135,6 +135,11 @@ export function appendFbclidToUrl(url: string): string {
  * React hook: returns app.posttyai.com URL with fbclid appended (after hydration).
  * SSR/static-export returns the bare URL; client mount swaps it in.
  */
+/** [probar-gratis-a-empezar] Los botones de probar gratis llevan a /empezar
+ *  (Instagram + web), como si hubieran tocado el anuncio. El trial viejo de la
+ *  app sigue entero: ``useAppUrl`` lo vuelve a apuntar si hace falta. */
+export const EMPEZAR_URL = '/empezar/';
+
 export function useAppUrl(baseUrl: string = APP_BASE_URL): string {
   const [url, setUrl] = useState(baseUrl);
   useEffect(() => {
