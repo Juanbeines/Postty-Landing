@@ -48,10 +48,11 @@ export function leerMarca(raw: string): string | null {
   return host + url.pathname.replace(/\/+$/, '');
 }
 
-export function urlDeEntrada(marca: string): string {
+export function urlDeEntrada(marca: string, web?: string | null): string {
   const u = new URL(APP_URL);
   u.searchParams.set('flow', 'anuncio');
   u.searchParams.set('marca', marca);
+  if (web) u.searchParams.set('web', web);
   return appendTtclidToUrl(appendFbclidToUrl(u.toString()));
 }
 
@@ -73,6 +74,25 @@ function Flecha() {
   );
 }
 
+function IconoInstagram() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0 text-[#52525B]">
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
+      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+function IconoWeb() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0 text-[#52525B]">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+      <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function LogoGoogle() {
   return (
     <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
@@ -85,9 +105,13 @@ function LogoGoogle() {
 }
 
 export default function Empezar() {
+  // Dos cajas obligatorias: el Instagram arriba y la web de la tienda abajo
+  // (Juan, 2026-12-10: es el filtro de las marcas con e-commerce).
   const [texto, setTexto] = useState('');
+  const [webTexto, setWebTexto] = useState('');
   const [marca, setMarca] = useState<string | null>(null);
-  const [error, setError] = useState(false);
+  const [web, setWeb] = useState<string | null>(null);
+  const [error, setError] = useState<'' | 'ig' | 'web'>('');
   const [pulpo, setPulpo] = useState<'wa' | 'mail'>('wa');
   // Después de tocar WhatsApp o Mail: al volver a la página se ve la confirmación.
   const [listo, setListo] = useState(false);
@@ -95,17 +119,18 @@ export default function Empezar() {
 
   const siguiente = (e: FormEvent) => {
     e.preventDefault();
-    const m = leerMarca(texto);
-    if (!m) {
-      setError(true);
-      return;
-    }
-    setError(false);
+    const ig = leerMarca(texto);
+    const w = leerMarca(webTexto);
+    if (!ig || !ig.startsWith('@')) { setError('ig'); return; }
+    if (!w || w.startsWith('@')) { setError('web'); return; }
+    setError('');
+    const m = ig;
     setMarca(m);
+    setWeb(w);
     setPulpo('wa');
     trackEvent('Lead', { content_name: 'empezar_marca', content_category: 'trial_intent' });
     // La marca que escribió, para tener la lista aunque no termine.
-    trackLandingEvent('marca', { marca: m, texto: texto.trim().slice(0, 200) });
+    trackLandingEvent('marca', { marca: m, web: w, texto: texto.trim().slice(0, 200) });
   };
 
   return (
@@ -142,35 +167,51 @@ export default function Empezar() {
             <img src="/mascot.png" alt="" width={172} height={172} className="h-[172px] w-[172px] object-contain" />
           </div>
           {!marca ? (
-            <form onSubmit={siguiente} noValidate className={`relative flex items-center h-[68px] rounded-full pl-6 pr-2 ${GLASS} ${error ? 'ring-2 ring-[#DC2626]/60' : ''}`}>
-              <label htmlFor="empezar-marca" className="sr-only">Tu tienda o tu Instagram</label>
-              <input
-                id="empezar-marca"
-                data-testid="empezar-marca"
-                type="text"
-                inputMode="url"
-                autoComplete="url"
-                autoCapitalize="none"
-                spellCheck={false}
-                placeholder="@mitienda o mitienda.com"
-                value={texto}
-                onChange={(e) => {
-                  setTexto(e.target.value);
-                  if (error) setError(false);
-                }}
-                aria-invalid={error}
-                aria-describedby={error ? 'empezar-error' : undefined}
-                className="min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-[#71717A]"
-              />
-              <button
-                type="submit"
-                data-testid="empezar-siguiente"
-                aria-label="Siguiente"
-                className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full text-white border border-white/50 shadow-[0_6px_18px_rgba(24,129,241,0.35),inset_0_1px_0_rgba(255,255,255,0.55)] backdrop-blur-md active:scale-95 transition-transform"
-                style={{ background: 'linear-gradient(160deg, rgba(24,129,241,0.92), rgba(73,211,248,0.85))' }}
-              >
-                <Flecha />
-              </button>
+            <form onSubmit={siguiente} noValidate className="flex flex-col gap-3">
+              <div className={`relative flex items-center h-[68px] rounded-full px-6 ${GLASS} ${error === 'ig' ? 'ring-2 ring-[#DC2626]/60' : ''}`}>
+                <IconoInstagram />
+                <label htmlFor="empezar-marca" className="sr-only">Tu Instagram</label>
+                <input
+                  id="empezar-marca"
+                  data-testid="empezar-marca"
+                  type="text"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="@tuinstagram"
+                  value={texto}
+                  onChange={(e) => { setTexto(e.target.value); if (error) setError(''); }}
+                  aria-invalid={error === 'ig'}
+                  className="ml-3 min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-[#71717A]"
+                />
+              </div>
+              <div className={`relative flex items-center h-[68px] rounded-full pl-6 pr-2 ${GLASS} ${error === 'web' ? 'ring-2 ring-[#DC2626]/60' : ''}`}>
+                <IconoWeb />
+                <label htmlFor="empezar-web" className="sr-only">Tu web</label>
+                <input
+                  id="empezar-web"
+                  data-testid="empezar-web"
+                  type="text"
+                  inputMode="url"
+                  autoComplete="url"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="tutienda.com"
+                  value={webTexto}
+                  onChange={(e) => { setWebTexto(e.target.value); if (error) setError(''); }}
+                  aria-invalid={error === 'web'}
+                  className="ml-3 min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-[#71717A]"
+                />
+                <button
+                  type="submit"
+                  data-testid="empezar-siguiente"
+                  aria-label="Siguiente"
+                  className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full text-white border border-white/50 shadow-[0_6px_18px_rgba(24,129,241,0.35),inset_0_1px_0_rgba(255,255,255,0.55)] backdrop-blur-md active:scale-95 transition-transform"
+                  style={{ background: 'linear-gradient(160deg, rgba(24,129,241,0.92), rgba(73,211,248,0.85))' }}
+                >
+                  <Flecha />
+                </button>
+              </div>
             </form>
           ) : (
             <div className="relative grid grid-cols-2 gap-4">
@@ -178,12 +219,12 @@ export default function Empezar() {
                 initial={IZQ}
                 animate={CARD}
                 transition={RESORTE}
-                href={buildEmpezarWhatsAppUrl(marca)}
+                href={buildEmpezarWhatsAppUrl(marca, web)}
                 data-testid="empezar-whatsapp"
                 onMouseEnter={() => setPulpo('wa')}
                 onFocus={() => setPulpo('wa')}
                 onTouchStart={() => setPulpo('wa')}
-                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_whatsapp', content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, canal: 'whatsapp' }); confirmar(); }}
+                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_whatsapp', content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'whatsapp' }); confirmar(); }}
                 className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
               >
                 <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
@@ -196,12 +237,12 @@ export default function Empezar() {
                 initial={DER}
                 animate={CARD}
                 transition={RESORTE}
-                href={urlDeEntrada(marca)}
+                href={urlDeEntrada(marca, web)}
                 data-testid="empezar-google"
                 onMouseEnter={() => setPulpo('mail')}
                 onFocus={() => setPulpo('mail')}
                 onTouchStart={() => setPulpo('mail')}
-                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_google', content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, canal: 'mail' }); confirmar(); }}
+                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_google', content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'mail' }); confirmar(); }}
                 className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
               >
                 <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>
@@ -213,13 +254,13 @@ export default function Empezar() {
         <div className="mt-4 min-h-[24px] text-center text-[14px]">
           {error ? (
             <p id="empezar-error" role="alert" className="text-[#B91C1C]">
-              Escribí tu Instagram (@mitienda) o tu web (mitienda.com).
+              {error === 'ig' ? 'Escribí tu Instagram así: @tumarca.' : 'Escribí la web de tu tienda así: tutienda.com.'}
             </p>
           ) : marca ? (
             <>
             <p className="text-[#52525B] leading-snug">Así no te hacemos esperar 😊</p>
             <p className="mt-2 text-[13px] text-[#71717A]">
-              <span data-testid="empezar-listo" className="font-medium text-[#18181B]">{marca}</span>
+              <span data-testid="empezar-listo" className="font-medium text-[#18181B]">{marca}{web ? ` · ${web}` : ''}</span>
               {' · '}
               <button type="button" onClick={() => setMarca(null)} className="underline underline-offset-2">
                 Cambiar
@@ -227,7 +268,7 @@ export default function Empezar() {
             </p>
             </>
           ) : (
-            <p className="text-[#52525B] leading-snug">Poné tu cuenta de Instagram<br />o la URL de tu tienda e-commerce</p>
+            <p className="text-[#52525B] leading-snug">Necesitamos tu Instagram y la web de tu tienda</p>
           )}
         </div>
       </div>
