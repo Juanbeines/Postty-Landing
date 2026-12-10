@@ -66,7 +66,7 @@ const CARD = { height: 150, borderTopLeftRadius: 28, borderBottomLeftRadius: 28,
 const GLASS =
   'border border-white/70 bg-white/45 backdrop-blur-xl shadow-[0_10px_40px_rgba(16,24,40,0.12),inset_0_1px_0_rgba(255,255,255,0.8)]';
 
-function Flecha() {
+export function Flecha() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -74,7 +74,7 @@ function Flecha() {
   );
 }
 
-function IconoInstagram() {
+export function IconoInstagram() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0 text-[#52525B]">
       <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
@@ -84,7 +84,7 @@ function IconoInstagram() {
   );
 }
 
-function IconoWeb() {
+export function IconoWeb() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0 text-[#52525B]">
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
@@ -93,7 +93,7 @@ function IconoWeb() {
   );
 }
 
-function LogoGoogle() {
+export function LogoGoogle() {
   return (
     <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
       <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
@@ -101,6 +101,54 @@ function LogoGoogle() {
       <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
       <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 38.3 44 33 44 24c0-1.3-.1-2.4-.4-3.5z" />
     </svg>
+  );
+}
+
+/** Los botones Celular y Mail del trial. Los usan /empezar y la caja de
+ *  «Cómo funciona», así los dos quedan iguales y llevan al mismo lugar. */
+export function BotonesCanal({ marca, web, origen, onHover, onElegido }: {
+  marca: string;
+  web: string | null;
+  origen: string;
+  onHover?: (c: 'wa' | 'mail') => void;
+  onElegido: () => void;
+}) {
+  return (
+    <div className="relative grid grid-cols-2 gap-4">
+      <motion.a
+        initial={IZQ}
+        animate={CARD}
+        transition={RESORTE}
+        href={buildEmpezarWhatsAppUrl(marca, web)}
+        data-testid={`${origen}-whatsapp`}
+        onMouseEnter={() => onHover?.('wa')}
+        onFocus={() => onHover?.('wa')}
+        onTouchStart={() => onHover?.('wa')}
+        onClick={() => { trackEvent('CompleteRegistration', { content_name: `${origen}_whatsapp`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'whatsapp' }); onElegido(); }}
+        className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
+      >
+        <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
+          <path fill="#fff" d="M17.2 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z" />
+        </svg></span>
+        <span className="text-[16px] font-semibold">Celular</span>
+      </motion.a>
+      <motion.a
+        initial={DER}
+        animate={CARD}
+        transition={RESORTE}
+        href={urlDeEntrada(marca, web)}
+        data-testid={`${origen}-google`}
+        onMouseEnter={() => onHover?.('mail')}
+        onFocus={() => onHover?.('mail')}
+        onTouchStart={() => onHover?.('mail')}
+        onClick={() => { trackEvent('CompleteRegistration', { content_name: `${origen}_google`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'mail' }); onElegido(); }}
+        className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
+      >
+        <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>
+        <span className="text-[16px] font-semibold">Mail</span>
+      </motion.a>
+    </div>
   );
 }
 
@@ -214,41 +262,13 @@ export default function Empezar() {
               </div>
             </form>
           ) : (
-            <div className="relative grid grid-cols-2 gap-4">
-              <motion.a
-                initial={IZQ}
-                animate={CARD}
-                transition={RESORTE}
-                href={buildEmpezarWhatsAppUrl(marca, web)}
-                data-testid="empezar-whatsapp"
-                onMouseEnter={() => setPulpo('wa')}
-                onFocus={() => setPulpo('wa')}
-                onTouchStart={() => setPulpo('wa')}
-                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_whatsapp', content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'whatsapp' }); confirmar(); }}
-                className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
-              >
-                <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
-                  <path fill="#fff" d="M17.2 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z" />
-                </svg></span>
-                <span className="text-[16px] font-semibold">Celular</span>
-              </motion.a>
-              <motion.a
-                initial={DER}
-                animate={CARD}
-                transition={RESORTE}
-                href={urlDeEntrada(marca, web)}
-                data-testid="empezar-google"
-                onMouseEnter={() => setPulpo('mail')}
-                onFocus={() => setPulpo('mail')}
-                onTouchStart={() => setPulpo('mail')}
-                onClick={() => { trackEvent('CompleteRegistration', { content_name: 'empezar_google', content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'mail' }); confirmar(); }}
-                className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
-              >
-                <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>
-                <span className="text-[16px] font-semibold">Mail</span>
-              </motion.a>
-            </div>
+            <BotonesCanal
+              marca={marca}
+              web={web}
+              origen="empezar"
+              onHover={setPulpo}
+              onElegido={confirmar}
+            />
           )}
         </div>
         <div className="mt-4 min-h-[24px] text-center text-[14px]">

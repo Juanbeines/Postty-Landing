@@ -27,6 +27,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useCopy, useLocale } from "@/i18n/locale";
+import TrialInline from "@/components/TrialInline";
 
 /* ── Stage geometry (design units — everything below is in these px) ── */
 const STAGE_W = 1120;
@@ -144,8 +145,8 @@ const COPY = {
     sub: "De tu producto o servicio a cientos de piezas y campañas publicitarias",
     stepIn: "Conectás Postty con tu tienda y redes",
     stepOut: "Postty optimiza tus redes y campañas",
-    cardTitle: "Postty genera Posts, Ads, historias,",
-    cardSub: "todo con el estilo de tu marca",
+    cardTitle: "Postty genera contenido y campañas",
+    cardSub: "en todas tus apps, con el estilo de tu marca",
     outputs: ["Campañas en Meta", "Posts para feed", "Videos UGC", "Ads profesionales"],
   },
   en: {
@@ -208,15 +209,12 @@ function CoreCard({ className = "", style }: { className?: string; style?: React
   const t = useCopy(COPY);
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-[28px] bg-white/55 px-8 py-8 text-center shadow-[0_10px_44px_rgba(13,21,34,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-2xl backdrop-saturate-150 ${className}`}
+      className={`flex flex-col items-center justify-center rounded-[28px] bg-white/55 px-6 py-6 text-center shadow-[0_10px_44px_rgba(13,21,34,0.08),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-2xl backdrop-saturate-150 transition-[min-height] duration-300 ${className}`}
       style={style}
     >
-      <h3 className="font-heading text-[22px] font-semibold leading-tight tracking-tight text-[#0D1522]">
-        {t.cardTitle}
-      </h3>
-      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#0D1522]/55">
-        {t.cardSub}
-      </p>
+      {/* [trial-en-como-funciona] El trial entero vive en esta caja: crece
+          hacia abajo para cada paso y el pulpo queda quieto arriba. */}
+      <TrialInline titulo={t.cardTitle} sub={t.cardSub} />
     </div>
   );
 }
@@ -426,7 +424,7 @@ export default function HowItWorksFlow() {
           {/* Card */}
           <CoreCard
             className="absolute z-10"
-            style={{ left: BOX.x, top: BOX.y, width: BOX.w, height: BOX.h }}
+            style={{ left: BOX.x, top: BOX.y, width: BOX.w, minHeight: BOX.h }}
           />
         </div>
       </motion.div>
@@ -518,7 +516,7 @@ export default function HowItWorksFlow() {
 
           <CoreCard
             className="absolute z-10"
-            style={{ left: M_BOX.x, top: M_BOX.y, width: M_BOX.w, height: M_BOX.h }}
+            style={{ left: M_BOX.x, top: M_BOX.y, width: M_BOX.w, minHeight: M_BOX.h }}
           />
         </div>
       </motion.div>
