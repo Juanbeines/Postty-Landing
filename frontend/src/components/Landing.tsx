@@ -44,6 +44,16 @@ const avatars = [
  */
 const teamMembers = [
   {
+    name: "Dario Soria",
+    role: "CTO",
+    image: "/team/dari.webp",
+    link: "https://www.linkedin.com/in/dario-soria-11198324/",
+    quote: {
+      es: "Queremos que la IA esté al servicio de quien vende, no que sume una complejidad más.",
+      en: "We want AI to work for the people who sell, not to add one more layer of complexity.",
+    },
+  },
+  {
     name: "Juan Beines",
     role: "CEO",
     image: "/team/juan.webp",
@@ -54,13 +64,13 @@ const teamMembers = [
     },
   },
   {
-    name: "Dario Soria",
-    role: "CTO",
-    image: "/team/dari.webp",
-    link: "https://www.linkedin.com/in/dario-soria-11198324/",
+    name: "Uli",
+    role: "Director creativo",
+    image: "/team/uli.webp",
+    link: "",
     quote: {
-      es: "Queremos que la IA esté al servicio de quien vende, no que sume una complejidad más.",
-      en: "We want AI to work for the people who sell, not to add one more layer of complexity.",
+      es: "Que cada marca tenga contenido que se vea profesional, sin tener un estudio de diseño atrás.",
+      en: "Every brand deserves content that looks professional, without needing a design studio behind it.",
     },
   },
 ];
@@ -1690,7 +1700,7 @@ export default function Landing() {
             {t.whySub}
           </motion.p>
 
-          <div className="mx-auto mt-12 grid max-w-md grid-cols-1 gap-6 md:mt-14 md:max-w-3xl md:grid-cols-2">
+          <div className="mx-auto mt-12 grid max-w-md grid-cols-1 gap-6 md:mt-14 md:max-w-5xl md:grid-cols-3">
             {teamMembers.map((member, i) => (
               <motion.div
                 key={member.name}
@@ -1738,13 +1748,13 @@ export default function Landing() {
                     </p>
                   </div>
                   {/* Invisible full-photo link to the member's LinkedIn. */}
-                  <a
+                  {member.link && <a
                     href={member.link}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.linkedin(member.name)}
                     className="absolute inset-0 z-10 cursor-pointer"
-                  />
+                  />}
                 </div>
 
                 <p className="px-3 pb-3 pt-5 text-sm leading-relaxed text-[#0D1522]/85 sm:text-[15px]">
