@@ -106,18 +106,21 @@ export function LogoGoogle() {
 
 /** Los botones Celular y Mail del trial. Los usan /empezar y la caja de
  *  «Cómo funciona», así los dos quedan iguales y llevan al mismo lugar. */
-export function BotonesCanal({ marca, web, origen, onHover, onElegido }: {
+export function BotonesCanal({ marca, web, origen, onHover, onElegido, compacto = false }: {
   marca: string;
   web: string | null;
   origen: string;
   onHover?: (c: 'wa' | 'mail') => void;
   onElegido: () => void;
+  /** En la caja de Cómo funciona: más bajos, sin tanto aire. */
+  compacto?: boolean;
 }) {
+  const card = compacto ? { ...CARD, height: 96, borderTopLeftRadius: 20, borderBottomLeftRadius: 20, borderTopRightRadius: 20, borderBottomRightRadius: 20 } : CARD;
   return (
-    <div className="relative grid grid-cols-2 gap-4">
+    <div className={`relative grid grid-cols-2 ${compacto ? 'gap-3' : 'gap-4'}`}>
       <motion.a
         initial={IZQ}
-        animate={CARD}
+        animate={card}
         transition={RESORTE}
         href={buildEmpezarWhatsAppUrl(marca, web)}
         data-testid={`${origen}-whatsapp`}
@@ -125,7 +128,7 @@ export function BotonesCanal({ marca, web, origen, onHover, onElegido }: {
         onFocus={() => onHover?.('wa')}
         onTouchStart={() => onHover?.('wa')}
         onClick={() => { trackEvent('CompleteRegistration', { content_name: `${origen}_whatsapp`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'whatsapp' }); onElegido(); }}
-        className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
+        className={`flex w-full flex-col overflow-hidden items-center justify-center ${compacto ? 'gap-1.5' : 'gap-3'} backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
       >
         <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
@@ -135,7 +138,7 @@ export function BotonesCanal({ marca, web, origen, onHover, onElegido }: {
       </motion.a>
       <motion.a
         initial={DER}
-        animate={CARD}
+        animate={card}
         transition={RESORTE}
         href={urlDeEntrada(marca, web)}
         data-testid={`${origen}-google`}
@@ -143,7 +146,7 @@ export function BotonesCanal({ marca, web, origen, onHover, onElegido }: {
         onFocus={() => onHover?.('mail')}
         onTouchStart={() => onHover?.('mail')}
         onClick={() => { trackEvent('CompleteRegistration', { content_name: `${origen}_google`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'mail' }); onElegido(); }}
-        className={`flex w-full flex-col overflow-hidden items-center justify-center gap-3 backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
+        className={`flex w-full flex-col overflow-hidden items-center justify-center ${compacto ? 'gap-1.5' : 'gap-3'} backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
       >
         <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>
         <span className="text-[16px] font-semibold">Mail</span>

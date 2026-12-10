@@ -112,7 +112,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
     return (
       <div className="flex w-full flex-col" data-testid="trial-inline-canal">
         <p className="mb-3 text-[15px] font-semibold text-[#0D1522]">¿Dónde te enviamos los resultados?</p>
-        <BotonesCanal marca={marca} web={web} origen="como_funciona" onElegido={elegido} />
+        <BotonesCanal marca={marca} web={web} origen="como_funciona" onElegido={elegido} compacto />
         <p className="mt-2.5 text-[12.5px] text-[#71717A]">
           {marca} · {web} ·{' '}
           <button type="button" onClick={() => setPaso('marca')} className="underline underline-offset-2">Cambiar</button>
