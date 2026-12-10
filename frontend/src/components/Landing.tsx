@@ -20,7 +20,7 @@ import StudioBackdrop from "@/components/StudioBackdrop";
 import BusinessCloud from "@/components/BusinessCloud";
 import AppsBento from "@/components/AppsBento";
 import AboutPostty from "@/components/AboutPostty";
-import { trackEvent, useAppUrl, useCheckoutUrl } from "@/lib/pixel";
+import { EMPEZAR_URL, trackEvent, useAppUrl, useCheckoutUrl } from "@/lib/pixel";
 import { onGiftJustClosed, useGiftDiscount } from "@/lib/giftDiscount";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { localePath } from "@/i18n/config";
@@ -309,7 +309,6 @@ const whatPosttyDoesItems: ReadonlyArray<{
  *   - Mobile: single column, full-width tiles, same rules apply.
  */
 function WhatPosttyDoesSection() {
-  const appUrl = useAppUrl();
 
   return (
     // py-3 = 12px → the section's own outer padding matches the 12px rhythm
@@ -377,7 +376,7 @@ function WhatPosttyDoesSection() {
           {/* Glass CTA — vertically centered, with arrow that nudges right on
               hover. Same Pixel Lead event as before so attribution continues. */}
           <a
-            href={appUrl}
+            href={EMPEZAR_URL}
             onClick={() => trackEvent("Lead", {
               content_name: "bento_quiero_probar",
               content_category: "trial_intent",
@@ -745,7 +744,6 @@ function PricingSection() {
     requestAnimationFrame(tick);
   }), []);
   const sectionRef = useRef<HTMLElement>(null);
-  const appUrl = useAppUrl();
 
   // Deep-links for the Basic/Pro cards → app auto-fires the MP checkout for
   // this plan + the selected billing period. The landing toggle says
@@ -899,7 +897,7 @@ function PricingSection() {
               </p>
 
               <a
-                href={appUrl}
+                href={EMPEZAR_URL}
                 onClick={() => trackEvent("Lead", {
                   content_name: "pricing_starter_trial",
                   content_category: "trial_intent",
@@ -1631,7 +1629,7 @@ export default function Landing() {
           Studio set with five finished ads fanned like a hand of cards; they
           tip back into the backdrop on scroll. The previous still-image hero
           (hero-final.webp / hero-mobile.webp) stays in /public. */}
-      <HeroFan appUrl={appUrl} />
+      <HeroFan appUrl={EMPEZAR_URL} />
 
       {/* Problem cards removed — archived in src/components/_extras/ProblemCardsStack.tsx */}
 
@@ -1837,7 +1835,7 @@ export default function Landing() {
             </h2>
             <div className="mt-5">
               <motion.a
-                href={appUrl}
+                href={EMPEZAR_URL}
                 onClick={() => trackEvent("Lead", { content_name: "final_cta_empezar_gratis", content_category: "trial_intent" })}
                 className="group inline-flex items-center gap-2 rounded-full bg-white/15 px-8 py-3.5 text-base font-semibold text-white shadow-[0_6px_20px_rgba(0,0,0,0.07),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-[6px]"
                 whileHover={{ y: -2, scale: 1.015 }}

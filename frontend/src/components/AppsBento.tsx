@@ -36,7 +36,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, BarChart07, LinkBroken01, Lock01, CheckCircle, CreditCard01, Eye, EyeOff, Key01, ShieldTick, ShoppingBag01, X } from "@untitledui/icons";
 import { useCopy } from "@/i18n/locale";
-import { trackEvent, useAppUrl } from "@/lib/pixel";
+import { EMPEZAR_URL, trackEvent } from "@/lib/pixel";
 
 /* ── Datos ─────────────────────────────────────────────────────────── */
 
@@ -406,7 +406,6 @@ export default function AppsBento() {
   const rootRef = useRef<HTMLElement>(null);
   const mobile = useIsMobile();
   const reduce = !!useReducedMotion();
-  const appUrl = useAppUrl();
   const app = apps[active % apps.length];
   const blob = useAnimationControls();
 
@@ -506,7 +505,7 @@ export default function AppsBento() {
         still={reduce}
         cta={
           <a
-            href={appUrl}
+            href={EMPEZAR_URL}
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
             onClick={() =>

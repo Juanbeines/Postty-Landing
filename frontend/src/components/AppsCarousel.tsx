@@ -25,7 +25,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useCopy } from "@/i18n/locale";
-import { trackEvent, useAppUrl } from "@/lib/pixel";
+import { EMPEZAR_URL, trackEvent } from "@/lib/pixel";
 
 type App = {
   logo: string;
@@ -225,7 +225,6 @@ export default function AppsCarousel() {
   );
 
   const current = APPS[active];
-  const appUrl = useAppUrl();
 
   return (
     <section ref={rootRef} id="plataformas" className="px-4 py-16 md:py-24">
@@ -346,7 +345,7 @@ export default function AppsCarousel() {
                     {current.never}
                   </p>
                   <a
-                    href={appUrl}
+                    href={EMPEZAR_URL}
                     /* The ONLY hover pause. It used to sit on the whole card,
                        which froze the deck whenever the cursor merely rested
                        there — scrolling down with the pointer mid-screen was
