@@ -9,15 +9,15 @@
  *   3. canal   — Celular (WhatsApp) o Mail (Google).
  *   4. listo   — la confirmación.
  *   (usada     — esa conexión ya pidió la prueba para otra marca.)
- * Desde «Probar gratis» el regalo no aparece más (pausarRegalo).
+ * Mientras hace la prueba el regalo espera: cada toque reinicia su contador.
  * El pulpo no se mueve: queda asomado arriba de la caja. La validación, los
  * links y la medición son los mismos de /empezar (Empezar.tsx).
  */
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { trackEvent } from '@/lib/pixel';
 import { pruebaUsada, trackLandingEvent } from '@/lib/analytics';
 import { pausarRegalo } from '@/lib/giftDiscount';
-import { BotonesCanal, Flecha, IconoInstagram, IconoWeb, leerMarca } from '@/components/Empezar';
+import { BotonesCanal, Flecha, IconoInstagram, IconoWeb, leerInstagram, leerMarca } from '@/components/Empezar';
 
 type Paso = 'inicio' | 'marca' | 'canal' | 'listo' | 'usada';
 
@@ -33,12 +33,18 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
   const [error, setError] = useState<'' | 'ig' | 'web'>('');
   const [revisando, setRevisando] = useState(false);
 
+  // Cada toque en la prueba reinicia el contador del regalo: no aparece
+  // mientras la hace ni al toque de terminarla.
+  useEffect(() => {
+    if (paso !== 'inicio') pausarRegalo();
+  }, [paso, ig, webTexto]);
+
   const siguiente = async (e: FormEvent) => {
     e.preventDefault();
     if (revisando) return;
-    const m = leerMarca(ig);
+    const m = leerInstagram(ig);
     const w = leerMarca(webTexto);
-    if (!m || !m.startsWith('@')) { setError('ig'); return; }
+    if (!m) { setError('ig'); return; }
     if (!w || w.startsWith('@')) { setError('web'); return; }
     setError('');
     setRevisando(true);
@@ -61,7 +67,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
         <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#0D1522]/55">{sub}</p>
         <button
           type="button"
-          onClick={() => { pausarRegalo(); setPaso('marca'); }}
+          onClick={() => setPaso('marca')}
           data-testid="trial-inline-probar"
           className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-[#0D1522] px-6 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(13,21,34,0.22)] transition active:scale-95"
         >
@@ -81,7 +87,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
             aria-label="Tu Instagram"
             autoCapitalize="none"
             spellCheck={false}
-            placeholder="@tuinstagram"
+            placeholder="tuinstagram"
             value={ig}
             onChange={(e) => { setIg(e.target.value); if (error) setError(''); }}
             className="ml-2.5 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#71717A]"
@@ -110,7 +116,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
           </button>
         </div>
         <p className={`text-[12.5px] ${error ? 'text-[#B91C1C]' : 'text-[#52525B]'}`}>
-          {error === 'ig' ? 'Escribí tu Instagram así: @tumarca.'
+          {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.'
             : error === 'web' ? 'Escribí la web de tu tienda así: tutienda.com.'
             : 'Necesitamos tu Instagram y la web de tu tienda'}
         </p>

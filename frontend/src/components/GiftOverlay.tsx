@@ -54,7 +54,7 @@ import {
   markGiftOverlayClosed,
   notifyGiftJustClosed,
   onGiftOpenRequested,
-  regaloPausado,
+  regaloDisponibleEn,
   resetGiftCycle,
 } from "@/lib/giftDiscount";
 import { buildGiftWhatsAppUrl } from "@/lib/whatsapp";
@@ -138,8 +138,10 @@ export default function GiftOverlay() {
   const timersRef = useRef<{
     load?: number;
     pricing?: number;
+    espera?: number;
     observer?: IntersectionObserver;
   }>({});
+  const openRef = useRef<(force?: boolean) => void>(() => {});
 
   /* `force` is what separates the two kinds of trigger. The timers must
      fire at most once per session, so they call open() and are stopped by
@@ -147,8 +149,18 @@ export default function GiftOverlay() {
      time, so it calls open(true) and skips that guard. */
   const open = useCallback((force = false) => {
     if (firedRef.current && !force) return;
-    // Arrancó la prueba gratis: el regalo no se mete en el medio.
-    if (!force && regaloPausado()) return;
+    // Está haciendo la prueba gratis: el regalo no se mete en el medio. Se
+    // reintenta cuando se cumple el contador (cada toque en la prueba lo
+    // reinicia, así que nunca aparece al toque de terminarla).
+    const falta = force ? 0 : regaloDisponibleEn();
+    if (falta > 0) {
+      if (timersRef.current.espera !== undefined) window.clearTimeout(timersRef.current.espera);
+      timersRef.current.espera = window.setTimeout(() => {
+        timersRef.current.espera = undefined;
+        openRef.current();
+      }, falta + 50);
+      return;
+    }
     firedRef.current = true;
     // Mark seen before anything else, so a reload mid-animation can't
     // queue a second run.
@@ -170,6 +182,8 @@ export default function GiftOverlay() {
     // applied. Deferring this to submit would silently kill it.
     applyGiftDiscount();
   }, []);
+
+  useEffect(() => { openRef.current = open; }, [open]);
 
   /* The corner teaser opens the gift on click, through the same `open`,
      forcing past the once-per-session guard. */
@@ -210,6 +224,7 @@ export default function GiftOverlay() {
       timers.observer?.disconnect();
       if (timers.load !== undefined) window.clearTimeout(timers.load);
       if (timers.pricing !== undefined) window.clearTimeout(timers.pricing);
+      if (timers.espera !== undefined) window.clearTimeout(timers.espera);
     };
   }, [open]);
 

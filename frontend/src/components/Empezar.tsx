@@ -49,6 +49,20 @@ export function leerMarca(raw: string): string | null {
   return host + url.pathname.replace(/\/+$/, '');
 }
 
+/** [sin-arroba] Lo que escribió en la caja de Instagram, como ``@usuario``.
+ *  Acá todo es un Instagram: con o sin @, con punto («nua.skin») o el link
+ *  del perfil. ``null`` si no es un usuario válido. */
+export function leerInstagram(raw: string): string | null {
+  const t = raw.trim();
+  if (!t || t.length > 200 || /\s/.test(t)) return null;
+  if (/instagram\.com|instagr\.am/i.test(t)) {
+    const m = leerMarca(t);
+    return m && m.startsWith('@') ? m : null;
+  }
+  const h = t.replace(/^@+/, '').replace(/\/+$/, '');
+  return HANDLE.test(h) ? '@' + h.toLowerCase() : null;
+}
+
 /** La app manda acá (con ?desde=app) a las cuentas free que todavía no
  *  tienen su prueba. Esa persona ya contó el registro en Meta al crear su
  *  cuenta en la app: acá no se repite, o cada una contaría dos veces. */
@@ -187,9 +201,9 @@ export default function Empezar() {
   const siguiente = async (e: FormEvent) => {
     e.preventDefault();
     if (revisando) return;
-    const ig = leerMarca(texto);
+    const ig = leerInstagram(texto);
     const w = leerMarca(webTexto);
-    if (!ig || !ig.startsWith('@')) { setError('ig'); return; }
+    if (!ig) { setError('ig'); return; }
     if (!w || w.startsWith('@')) { setError('web'); return; }
     setError('');
     const m = ig;
@@ -252,7 +266,7 @@ export default function Empezar() {
                   autoComplete="off"
                   autoCapitalize="none"
                   spellCheck={false}
-                  placeholder="@tuinstagram"
+                  placeholder="tuinstagram"
                   value={texto}
                   onChange={(e) => { setTexto(e.target.value); setUsada(false); if (error) setError(''); }}
                   aria-invalid={error === 'ig'}
@@ -308,7 +322,7 @@ export default function Empezar() {
             </div>
           ) : error ? (
             <p id="empezar-error" role="alert" className="text-[#B91C1C]">
-              {error === 'ig' ? 'Escribí tu Instagram así: @tumarca.' : 'Escribí la web de tu tienda así: tutienda.com.'}
+              {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.' : 'Escribí la web de tu tienda así: tutienda.com.'}
             </p>
           ) : marca ? (
             <>
