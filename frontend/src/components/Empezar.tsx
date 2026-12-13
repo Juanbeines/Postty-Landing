@@ -48,6 +48,18 @@ export function leerMarca(raw: string): string | null {
   return host + url.pathname.replace(/\/+$/, '');
 }
 
+/** La app manda acá (con ?desde=app) a las cuentas free que todavía no
+ *  tienen su prueba. Esa persona ya contó el registro en Meta al crear su
+ *  cuenta en la app: acá no se repite, o cada una contaría dos veces. */
+export function vieneDeLaApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return new URLSearchParams(window.location.search).get('desde') === 'app';
+  } catch {
+    return false;
+  }
+}
+
 export function urlDeEntrada(marca: string, web?: string | null): string {
   const u = new URL(APP_URL);
   u.searchParams.set('flow', 'anuncio');
@@ -127,7 +139,7 @@ export function BotonesCanal({ marca, web, origen, onHover, onElegido, compacto 
         onMouseEnter={() => onHover?.('wa')}
         onFocus={() => onHover?.('wa')}
         onTouchStart={() => onHover?.('wa')}
-        onClick={() => { trackEvent('CompleteRegistration', { content_name: `${origen}_whatsapp`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'whatsapp' }); onElegido(); }}
+        onClick={() => { if (!vieneDeLaApp()) trackEvent('CompleteRegistration', { content_name: `${origen}_whatsapp`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'whatsapp' }); onElegido(); }}
         className={`flex w-full flex-col overflow-hidden items-center justify-center ${compacto ? 'gap-1.5' : 'gap-3'} backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
       >
         <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
@@ -145,7 +157,7 @@ export function BotonesCanal({ marca, web, origen, onHover, onElegido, compacto 
         onMouseEnter={() => onHover?.('mail')}
         onFocus={() => onHover?.('mail')}
         onTouchStart={() => onHover?.('mail')}
-        onClick={() => { trackEvent('CompleteRegistration', { content_name: `${origen}_google`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'mail' }); onElegido(); }}
+        onClick={() => { if (!vieneDeLaApp()) trackEvent('CompleteRegistration', { content_name: `${origen}_google`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'mail' }); onElegido(); }}
         className={`flex w-full flex-col overflow-hidden items-center justify-center ${compacto ? 'gap-1.5' : 'gap-3'} backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
       >
         <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>

@@ -142,7 +142,7 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "¿Por qué Postty y no una agencia o un community manager?",
-    a: "Por volumen, velocidad y control. Una agencia te entrega unas pocas piezas por mes, con briefs, rondas de correcciones y tiempos de espera de por medio; Postty produce decenas en el mismo día y las publica sin que tengas que perseguir a nadie. Y si ya contrataste una y no te movió la aguja, acá ves el resultado antes de pagar: la prueba gratuita genera 6 piezas con tu marca real.",
+    a: "Por volumen, velocidad y control. Una agencia te entrega unas pocas piezas por mes, con briefs, rondas de correcciones y tiempos de espera de por medio; Postty produce decenas en el mismo día y las publica sin que tengas que perseguir a nadie. Y si ya contrataste una y no te movió la aguja, acá ves el resultado antes de pagar: la prueba gratuita te arma un post, un carrusel y un video con tu marca real.",
   },
   {
     q: "¿Tengo que aprender a usar el Administrador de Meta?",
@@ -150,11 +150,11 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "¿Tienen prueba gratuita?",
-    a: "Sí. En la prueba gratuita Postty te genera 6 ads o posts para tu perfil de Instagram y para tu perfil de Meta, sin tarjeta y sin compromiso. Para que salgan lo más personalizados posible conviene conectar tus cuentas de Instagram y Meta; si preferís no conectarlas, Postty igual genera a partir de la URL de tu página web, aunque el resultado es menos personalizado. Después podés elegir un plan y seguir creando.",
+    a: "Sí. Dejás el Instagram o la web de tu marca y elegís si te la mandamos por mail o por WhatsApp. Postty arma con tu marca real un post, un carrusel y un video, y te los manda para que los veas. Es gratis, sin tarjeta y sin conectar ninguna cuenta. Después podés elegir un plan y seguir creando.",
   },
   {
     q: "¿Cuántas imágenes y videos puedo hacer por mes?",
-    a: "Basic incluye 300 créditos por mes: unos 45 segundos de video (alrededor de 3 videos de 15 s) más 20 imágenes. Pro incluye 650 créditos: unos 100 segundos de video (alrededor de 7 videos de 14 s) más 45 imágenes, y suma los modelos Pro de IA para video. Esa es una combinación de referencia, no un límite fijo: los créditos son tuyos y los repartís como te sirva. En Basic podés usarlos todos en 60 s de video o en 75 imágenes; en Pro, en 130 s de video o en 160 imágenes.",
+    a: "Basic incluye 300 créditos por mes: por ejemplo, 5 videos de 8 segundos más 25 imágenes. Pro incluye 650 créditos: por ejemplo, 12 videos de 8 segundos más 42 imágenes, y suma los modelos Pro de IA para video. Es una combinación de referencia, no un límite fijo: los créditos son tuyos y los repartís como te sirva. En Basic podés usarlos todos en 7 videos o en 75 imágenes; en Pro, en 16 videos o en 160 imágenes.",
   },
 ], en: [
   {
@@ -163,7 +163,7 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "Why Postty instead of an agency or a social media manager?",
-    a: "Volume, speed and control. An agency delivers a handful of pieces a month, with briefs, rounds of revisions and waiting in between; Postty produces dozens the same day and publishes them without you having to chase anyone. And if you already hired one and it didn't move the needle, here you see the result before you pay: the free trial generates 6 pieces with your real brand.",
+    a: "Volume, speed and control. An agency delivers a handful of pieces a month, with briefs, rounds of revisions and waiting in between; Postty produces dozens the same day and publishes them without you having to chase anyone. And if you already hired one and it didn't move the needle, here you see the result before you pay: the free trial makes a post, a carousel and a video with your real brand.",
   },
   {
     q: "Do I need to learn Meta Ads Manager?",
@@ -171,11 +171,11 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "Do you have a free trial?",
-    a: "Yes. In the free trial Postty creates 6 ads or posts for your Instagram profile and your Meta profile, with no card and no commitment. For the most personalized results, connect your Instagram and Meta accounts; if you'd rather not, Postty still generates from your website URL, though the result is less personalized. Afterwards you can pick a plan and keep creating.",
+    a: "Yes. You leave your brand's Instagram or website and choose whether we send it by email or WhatsApp. Postty makes a post, a carousel and a video with your real brand and sends them over for you to see. It's free, with no credit card and no accounts to connect. Afterwards you can pick a plan and keep creating.",
   },
   {
     q: "How many images and videos can I make per month?",
-    a: "Basic includes 300 credits a month: about 45 seconds of video (around 3 videos of 15 s) plus 20 images. Pro includes 650 credits: about 100 seconds of video (around 7 videos of 14 s) plus 45 images, and adds the Pro AI video models. That's a reference mix, not a fixed limit: the credits are yours to split however works for you. On Basic you can spend them all on 60 s of video or on 75 images; on Pro, on 130 s of video or on 160 images.",
+    a: "Basic includes 300 credits a month: for example, 5 videos of 8 seconds plus 25 images. Pro includes 650 credits: for example, 12 videos of 8 seconds plus 42 images, and adds the Pro AI video models. That's a reference mix, not a fixed limit: the credits are yours to split however works for you. On Basic you can spend them all on 7 videos or on 75 images; on Pro, on 16 videos or on 160 images.",
   },
 ] };
 
@@ -583,26 +583,25 @@ function BrandTestimonialsSection() {
    is claimed; before that each card shows `list` with no pill and no
    strikethrough.
 
-   USD (the /en/ page): what the customer pays is US$40 Basic / US$99 Pro;
-   the list prices ($80 / $141) only anchor the same 50% / 30% gift discount
-   the peso prices carry. There are no yearly USD prices, so the English page
-   has no billing toggle (`yearly: false`) and its `yearly` entries just repeat
-   monthly to keep the shape. Checkout still runs through MercadoPago in ARS,
-   so the app must be able to charge these amounts before /en/ goes live.
-   These display amounts never reach the Pixel — see `basicTracked` below. */
+   English (/en/): the SAME peso amounts as Spanish, written in English
+   (commas), with «ARS/mo» and a note that Mercado Pago charges in pesos.
+   It used to show US$40 / US$99 while the checkout charged ARS 79.999 /
+   169.999 — what we show is what we charge (Juan, 2026-12-13). These display
+   amounts never reach the Pixel — see `basicTracked` below. */
 const PRICING_COPY = {
   es: {
     title: "Redes y publicidad resueltas, con precios accesibles",
     monthly: "Mensual",
     yearly: "Anual",
     perMonth: "/mes",
+    currencyNote: "",
     yearlyAvailable: true,
     free: {
       name: "Gratis",
       price: "$0.00",
       blurb: "Mirá qué genera con tu marca antes de pagar nada",
       cta: "Probar gratis",
-      features: ["6 ads o posts de prueba", "Generados con tu marca real", "Sin tarjeta de crédito"],
+      features: ["Un post, un carrusel y un video de prueba", "Generados con tu marca real", "Sin tarjeta de crédito"],
     },
     basic: {
       monthly: { list: "$159.999", pay: "$79.999", listValue: 159999, payValue: 79999 },
@@ -660,18 +659,19 @@ const PRICING_COPY = {
     title: "Social media and ads handled, at affordable prices",
     monthly: "Monthly",
     yearly: "Yearly",
-    perMonth: "/mo",
-    yearlyAvailable: false,
+    perMonth: "ARS/mo",
+    currencyNote: "Prices in Argentine pesos (ARS), charged through Mercado Pago.",
+    yearlyAvailable: true,
     free: {
       name: "Free",
       price: "$0.00",
       blurb: "See what it creates for your brand before you pay a thing",
       cta: "Try it free",
-      features: ["6 trial ads or posts", "Made with your real brand", "No credit card"],
+      features: ["A trial post, carousel and video", "Made with your real brand", "No credit card"],
     },
     basic: {
-      monthly: { list: "$80", pay: "$40", listValue: 80, payValue: 40 },
-      yearly: { list: "$80", pay: "$40", listValue: 80, payValue: 40 },
+      monthly: { list: "$159,999", pay: "$79,999", listValue: 159999, payValue: 79999 },
+      yearly: { list: "$140,800", pay: "$70,400", listValue: 140800, payValue: 70400 },
       off: "50% OFF",
       blurb: "Your online store, without an agency or a social media manager",
       cta: "Get started",
@@ -690,8 +690,8 @@ const PRICING_COPY = {
       ],
     },
     pro: {
-      monthly: { list: "$141", pay: "$99", listValue: 141, payValue: 99 },
-      yearly: { list: "$141", pay: "$99", listValue: 141, payValue: 99 },
+      monthly: { list: "$242,899", pay: "$169,999", listValue: 242899, payValue: 169999 },
+      yearly: { list: "$183,000", pay: "$128,100", listValue: 183000, payValue: 128100 },
       off: "30% OFF",
       blurb: "For when you need twice the volume and the best video models",
       cta: "Go Pro",
@@ -818,11 +818,14 @@ function PricingSection() {
         >
           {t.title}
         </motion.h2>
+        {t.currencyNote && (
+          <p className="mx-auto mt-3 max-w-[60ch] text-center text-sm text-[#0D1522]/60">{t.currencyNote}</p>
+        )}
 
         {/* Billing toggle — single pill container holding both options.
             A white-glass thumb slides between them using framer-motion's
             shared layoutId, so toggling looks like an iOS segmented control.
-            Not rendered where there are no yearly prices (English). */}
+            Not rendered where there are no yearly prices. */}
         {t.yearlyAvailable && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
