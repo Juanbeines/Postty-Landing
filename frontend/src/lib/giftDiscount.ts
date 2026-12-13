@@ -18,7 +18,7 @@
  * tabs).
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "postty_gift_discount_applied";
 const EVENT_NAME = "postty:gift-discount";
@@ -261,4 +261,32 @@ export function onGiftOpenRequested(fn: () => void): () => void {
   if (typeof window === "undefined") return () => {};
   window.addEventListener(OPEN_EVENT, fn);
   return () => window.removeEventListener(OPEN_EVENT, fn);
+}
+
+
+/* ── Regalo en pausa ──────────────────────────────────────────────────────
+   Apenas alguien toca «Probar gratis», el regalo (el modal y el pulpo de la
+   esquina) no aparece más en esa sesión: no lo distrae de la prueba
+   (Juan, 2026-12-13). */
+const PAUSA_KEY = "postty_gift_pausado";
+const PAUSA_EVENT = "postty:gift-pausado";
+
+export function pausarRegalo(): void {
+  if (typeof window === "undefined") return;
+  try { sessionStorage.setItem(PAUSA_KEY, "1"); } catch { /* ignore */ }
+  window.dispatchEvent(new Event(PAUSA_EVENT));
+}
+
+export function regaloPausado(): boolean {
+  if (typeof window === "undefined") return false;
+  try { return sessionStorage.getItem(PAUSA_KEY) === "1"; } catch { return false; }
+}
+
+function suscribirPausa(fn: () => void): () => void {
+  window.addEventListener(PAUSA_EVENT, fn);
+  return () => window.removeEventListener(PAUSA_EVENT, fn);
+}
+
+export function useRegaloPausado(): boolean {
+  return useSyncExternalStore(suscribirPausa, regaloPausado, () => false);
 }

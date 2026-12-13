@@ -54,6 +54,7 @@ import {
   markGiftOverlayClosed,
   notifyGiftJustClosed,
   onGiftOpenRequested,
+  regaloPausado,
   resetGiftCycle,
 } from "@/lib/giftDiscount";
 import { buildGiftWhatsAppUrl } from "@/lib/whatsapp";
@@ -146,6 +147,8 @@ export default function GiftOverlay() {
      time, so it calls open(true) and skips that guard. */
   const open = useCallback((force = false) => {
     if (firedRef.current && !force) return;
+    // Arrancó la prueba gratis: el regalo no se mete en el medio.
+    if (!force && regaloPausado()) return;
     firedRef.current = true;
     // Mark seen before anything else, so a reload mid-animation can't
     // queue a second run.

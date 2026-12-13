@@ -11,9 +11,10 @@
  * La validación es espejo de backend/shared/marca_declarada.py (el server
  * vuelve a validar: esto es sólo para avisar al toque).
  */
+import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { appendFbclidToUrl, trackEvent } from '@/lib/pixel';
-import { trackLandingEvent } from '@/lib/analytics';
+import { pruebaUsada, trackLandingEvent } from '@/lib/analytics';
 import { appendTtclidToUrl } from '@/lib/tiktok';
 import StudioBackdrop from '@/components/StudioBackdrop';
 import { motion } from 'framer-motion';
@@ -180,20 +181,30 @@ export default function Empezar() {
   const [listo, setListo] = useState(false);
   const confirmar = () => window.setTimeout(() => setListo(true), 400);
 
-  const siguiente = (e: FormEvent) => {
+  const [usada, setUsada] = useState(false);
+  const [revisando, setRevisando] = useState(false);
+
+  const siguiente = async (e: FormEvent) => {
     e.preventDefault();
+    if (revisando) return;
     const ig = leerMarca(texto);
     const w = leerMarca(webTexto);
     if (!ig || !ig.startsWith('@')) { setError('ig'); return; }
     if (!w || w.startsWith('@')) { setError('web'); return; }
     setError('');
     const m = ig;
+    // Una prueba por conexión (IP + navegador): si ya la pidió para otra
+    // marca, no se le ofrecen Celular ni Mail.
+    setRevisando(true);
+    const yaUsada = await pruebaUsada(m);
+    setRevisando(false);
+    // La marca que escribió, para tener la lista aunque no termine.
+    trackLandingEvent('marca', { marca: m, web: w, texto: texto.trim().slice(0, 200), ...(yaUsada ? { usada: true } : {}) });
+    if (yaUsada) { setUsada(true); return; }
     setMarca(m);
     setWeb(w);
     setPulpo('wa');
     trackEvent('Lead', { content_name: 'empezar_marca', content_category: 'trial_intent' });
-    // La marca que escribió, para tener la lista aunque no termine.
-    trackLandingEvent('marca', { marca: m, web: w, texto: texto.trim().slice(0, 200) });
   };
 
   return (
@@ -243,7 +254,7 @@ export default function Empezar() {
                   spellCheck={false}
                   placeholder="@tuinstagram"
                   value={texto}
-                  onChange={(e) => { setTexto(e.target.value); if (error) setError(''); }}
+                  onChange={(e) => { setTexto(e.target.value); setUsada(false); if (error) setError(''); }}
                   aria-invalid={error === 'ig'}
                   className="ml-3 min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-[#71717A]"
                 />
@@ -261,7 +272,7 @@ export default function Empezar() {
                   spellCheck={false}
                   placeholder="tutienda.com"
                   value={webTexto}
-                  onChange={(e) => { setWebTexto(e.target.value); if (error) setError(''); }}
+                  onChange={(e) => { setWebTexto(e.target.value); setUsada(false); if (error) setError(''); }}
                   aria-invalid={error === 'web'}
                   className="ml-3 min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-[#71717A]"
                 />
@@ -287,7 +298,15 @@ export default function Empezar() {
           )}
         </div>
         <div className="mt-4 min-h-[24px] text-center text-[14px]">
-          {error ? (
+          {usada ? (
+            <div data-testid="empezar-usada">
+              <p className="font-semibold text-[#18181B]">Ya pediste tu prueba gratis</p>
+              <p className="mt-1 text-[#52525B] leading-snug">
+                La prueba es una por persona. Para seguir creando contenido con tu marca,{' '}
+                <Link href="/#pricing" className="font-medium underline underline-offset-2">elegí un plan</Link>.
+              </p>
+            </div>
+          ) : error ? (
             <p id="empezar-error" role="alert" className="text-[#B91C1C]">
               {error === 'ig' ? 'Escribí tu Instagram así: @tumarca.' : 'Escribí la web de tu tienda así: tutienda.com.'}
             </p>
