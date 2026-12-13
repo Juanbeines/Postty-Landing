@@ -18,7 +18,7 @@
  * tabs).
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "postty_gift_discount_applied";
 const EVENT_NAME = "postty:gift-discount";
@@ -261,4 +261,56 @@ export function onGiftOpenRequested(fn: () => void): () => void {
   if (typeof window === "undefined") return () => {};
   window.addEventListener(OPEN_EVENT, fn);
   return () => window.removeEventListener(OPEN_EVENT, fn);
+}
+
+
+/* ── El regalo espera a la prueba ─────────────────────────────────────────
+   Mientras alguien hace la prueba gratis, el regalo (el modal y el pulpo de la
+   esquina) no aparece. Cada toque en la prueba reinicia el contador: el regalo
+   aparece recién ESPERA_TRAS_PRUEBA_MS después del último, también al
+   terminarla (Juan, 2026-12-13: «terminé el trial y al toque me apareció el
+   regalo»). Si nunca tocó la prueba, el regalo sale como siempre. */
+export const ESPERA_TRAS_PRUEBA_MS = 35000;
+const PAUSA_KEY = "postty_gift_desde";
+const PAUSA_EVENT = "postty:gift-pausado";
+
+/** Reinicia el contador del regalo (cada toque en la prueba). */
+export function pausarRegalo(): void {
+  if (typeof window === "undefined") return;
+  try { sessionStorage.setItem(PAUSA_KEY, String(Date.now() + ESPERA_TRAS_PRUEBA_MS)); } catch { /* ignore */ }
+  window.dispatchEvent(new Event(PAUSA_EVENT));
+}
+
+/** Cuánto falta (ms) para que el regalo pueda aparecer. 0 = ya puede. */
+export function regaloDisponibleEn(): number {
+  if (typeof window === "undefined") return 0;
+  try {
+    const desde = Number(sessionStorage.getItem(PAUSA_KEY) || 0);
+    return Math.max(0, desde - Date.now());
+  } catch { return 0; }
+}
+
+export function regaloPausado(): boolean {
+  return regaloDisponibleEn() > 0;
+}
+
+function suscribirPausa(fn: () => void): () => void {
+  let timer: number | undefined;
+  const armar = () => {
+    if (timer !== undefined) window.clearTimeout(timer);
+    const falta = regaloDisponibleEn();
+    timer = falta > 0 ? window.setTimeout(() => { timer = undefined; fn(); }, falta + 50) : undefined;
+  };
+  const alCambiar = () => { armar(); fn(); };
+  window.addEventListener(PAUSA_EVENT, alCambiar);
+  armar();
+  return () => {
+    window.removeEventListener(PAUSA_EVENT, alCambiar);
+    if (timer !== undefined) window.clearTimeout(timer);
+  };
+}
+
+/** true mientras el regalo espera a la prueba; vuelve a false solo. */
+export function useRegaloPausado(): boolean {
+  return useSyncExternalStore(suscribirPausa, regaloPausado, () => false);
 }

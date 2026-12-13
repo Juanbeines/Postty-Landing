@@ -20,7 +20,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
-import { requestGiftOpen } from "@/lib/giftDiscount";
+import { requestGiftOpen, useRegaloPausado } from "@/lib/giftDiscount";
 import { trackEvent } from "@/lib/pixel";
 import { useCopy } from "@/i18n/locale";
 
@@ -39,6 +39,9 @@ const SIZE = 132;
 export default function GiftTeaser() {
   const t = useCopy(COPY);
   const [hovered, setHovered] = useState(false);
+  const pausado = useRegaloPausado();
+
+  if (pausado) return null;
 
   return (
     <div className="pointer-events-none fixed bottom-0 right-4 z-40 sm:right-8">

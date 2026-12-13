@@ -302,3 +302,26 @@ export function _stopForTests(): void {
   if (timer) clearInterval(timer);
   observer?.disconnect();
 }
+
+
+/**
+ * ¿Esta conexión (IP + navegador) ya pidió la prueba gratis para otra marca?
+ * Una prueba por conexión (Juan, 2026-12-13). Ante cualquier falla o demora
+ * contesta que no: un lead real nunca se frena por esto.
+ */
+export async function pruebaUsada(marca: string): Promise<boolean> {
+  if (typeof window === 'undefined') return false;
+  const url = ENDPOINT.replace(/\/events$/, '/prueba') + `?marca=${encodeURIComponent(marca)}`;
+  const ctrl = new AbortController();
+  const corte = window.setTimeout(() => ctrl.abort(), 3000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) return false;
+    const data = await r.json();
+    return data?.usada === true;
+  } catch {
+    return false;
+  } finally {
+    window.clearTimeout(corte);
+  }
+}

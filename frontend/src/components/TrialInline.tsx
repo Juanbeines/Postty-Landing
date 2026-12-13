@@ -8,15 +8,18 @@
  *   2. marca   — las dos barras de /empezar: Instagram y web de la tienda.
  *   3. canal   — Celular (WhatsApp) o Mail (Google).
  *   4. listo   — la confirmación.
+ *   (usada     — esa conexión ya pidió la prueba para otra marca.)
+ * Mientras hace la prueba el regalo espera: cada toque reinicia su contador.
  * El pulpo no se mueve: queda asomado arriba de la caja. La validación, los
  * links y la medición son los mismos de /empezar (Empezar.tsx).
  */
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { trackEvent } from '@/lib/pixel';
-import { trackLandingEvent } from '@/lib/analytics';
-import { BotonesCanal, Flecha, IconoInstagram, IconoWeb, leerMarca } from '@/components/Empezar';
+import { pruebaUsada, trackLandingEvent } from '@/lib/analytics';
+import { pausarRegalo } from '@/lib/giftDiscount';
+import { BotonesCanal, Flecha, IconoInstagram, IconoWeb, leerInstagram, leerMarca } from '@/components/Empezar';
 
-type Paso = 'inicio' | 'marca' | 'canal' | 'listo';
+type Paso = 'inicio' | 'marca' | 'canal' | 'listo' | 'usada';
 
 const BARRA =
   'relative flex items-center h-[52px] rounded-full bg-white/80 shadow-[0_4px_16px_rgba(13,21,34,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] border border-white/80';
@@ -28,19 +31,31 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
   const [marca, setMarca] = useState<string | null>(null);
   const [web, setWeb] = useState<string | null>(null);
   const [error, setError] = useState<'' | 'ig' | 'web'>('');
+  const [revisando, setRevisando] = useState(false);
 
-  const siguiente = (e: FormEvent) => {
+  // Cada toque en la prueba reinicia el contador del regalo: no aparece
+  // mientras la hace ni al toque de terminarla.
+  useEffect(() => {
+    if (paso !== 'inicio') pausarRegalo();
+  }, [paso, ig, webTexto]);
+
+  const siguiente = async (e: FormEvent) => {
     e.preventDefault();
-    const m = leerMarca(ig);
+    if (revisando) return;
+    const m = leerInstagram(ig);
     const w = leerMarca(webTexto);
-    if (!m || !m.startsWith('@')) { setError('ig'); return; }
+    if (!m) { setError('ig'); return; }
     if (!w || w.startsWith('@')) { setError('web'); return; }
     setError('');
+    setRevisando(true);
+    const usada = await pruebaUsada(m);
+    setRevisando(false);
     setMarca(m);
     setWeb(w);
+    trackLandingEvent('marca', { marca: m, web: w, texto: ig.trim().slice(0, 200), ...(usada ? { usada: true } : {}) });
+    if (usada) { setPaso('usada'); return; }
     setPaso('canal');
     trackEvent('Lead', { content_name: 'empezar_marca', content_category: 'trial_intent' });
-    trackLandingEvent('marca', { marca: m, web: w, texto: ig.trim().slice(0, 200) });
   };
 
   const elegido = () => window.setTimeout(() => setPaso('listo'), 400);
@@ -72,7 +87,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
             aria-label="Tu Instagram"
             autoCapitalize="none"
             spellCheck={false}
-            placeholder="@tuinstagram"
+            placeholder="tuinstagram"
             value={ig}
             onChange={(e) => { setIg(e.target.value); if (error) setError(''); }}
             className="ml-2.5 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#71717A]"
@@ -93,6 +108,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
           <button
             type="submit"
             aria-label="Siguiente"
+            disabled={revisando}
             className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full text-white active:scale-95 transition-transform"
             style={{ background: 'linear-gradient(160deg, rgba(24,129,241,0.92), rgba(73,211,248,0.85))' }}
           >
@@ -100,7 +116,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
           </button>
         </div>
         <p className={`text-[12.5px] ${error ? 'text-[#B91C1C]' : 'text-[#52525B]'}`}>
-          {error === 'ig' ? 'Escribí tu Instagram así: @tumarca.'
+          {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.'
             : error === 'web' ? 'Escribí la web de tu tienda así: tutienda.com.'
             : 'Necesitamos tu Instagram y la web de tu tienda'}
         </p>
@@ -117,6 +133,24 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
           {marca} · {web} ·{' '}
           <button type="button" onClick={() => setPaso('marca')} className="underline underline-offset-2">Cambiar</button>
         </p>
+      </div>
+    );
+  }
+
+  if (paso === 'usada') {
+    return (
+      <div className="flex flex-col items-center" data-testid="trial-inline-usada">
+        <p className="text-[17px] font-semibold leading-snug text-[#0D1522]">Ya pediste tu prueba gratis</p>
+        <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#52525B]">
+          La prueba es una por persona. Para seguir creando contenido con tu marca, elegí un plan.
+        </p>
+        <a
+          href="#pricing"
+          data-testid="trial-inline-ver-planes"
+          className="mt-4 inline-flex h-11 items-center rounded-full bg-[#0D1522] px-6 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(13,21,34,0.22)] transition active:scale-95"
+        >
+          Ver planes
+        </a>
       </div>
     );
   }
