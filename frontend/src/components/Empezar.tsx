@@ -49,6 +49,17 @@ export function leerMarca(raw: string): string | null {
   return host + url.pathname.replace(/\/+$/, '');
 }
 
+/** [web-de-ejemplo] Los ejemplos de las cajas: no son la web de nadie (una
+ *  marca dejó «tutienda.com» y su prueba buscó productos ahí). */
+const WEBS_DE_EJEMPLO = new Set(['tutienda.com', 'tumarca.com', 'tuweb.com', 'tusitio.com']);
+
+/** La web que dejó, o null si no es una web válida (o es el ejemplo). */
+export function leerWeb(raw: string): string | null {
+  const w = leerMarca(raw);
+  if (!w || w.startsWith('@')) return null;
+  return WEBS_DE_EJEMPLO.has(w.split('/')[0]) ? null : w;
+}
+
 /** [sin-arroba] Lo que escribió en la caja de Instagram, como ``@usuario``.
  *  Acá todo es un Instagram: con o sin @, con punto («nua.skin») o el link
  *  del perfil. ``null`` si no es un usuario válido. */
@@ -202,9 +213,9 @@ export default function Empezar() {
     e.preventDefault();
     if (revisando) return;
     const ig = leerInstagram(texto);
-    const w = leerMarca(webTexto);
+    const w = leerWeb(webTexto);
     if (!ig) { setError('ig'); return; }
-    if (!w || w.startsWith('@')) { setError('web'); return; }
+    if (!w) { setError('web'); return; }
     setError('');
     const m = ig;
     // Una prueba por conexión (IP + navegador): si ya la pidió para otra
@@ -322,7 +333,7 @@ export default function Empezar() {
             </div>
           ) : error ? (
             <p id="empezar-error" role="alert" className="text-[#B91C1C]">
-              {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.' : 'Escribí la web de tu tienda así: tutienda.com.'}
+              {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.' : 'Escribí la dirección de tu web, la que ven tus clientes.'}
             </p>
           ) : marca ? (
             <>

@@ -17,7 +17,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { trackEvent } from '@/lib/pixel';
 import { pruebaUsada, trackLandingEvent } from '@/lib/analytics';
 import { pausarRegalo } from '@/lib/giftDiscount';
-import { BotonesCanal, Flecha, IconoInstagram, IconoWeb, leerInstagram, leerMarca } from '@/components/Empezar';
+import { BotonesCanal, Flecha, IconoInstagram, IconoWeb, leerInstagram, leerWeb } from '@/components/Empezar';
 
 type Paso = 'inicio' | 'marca' | 'canal' | 'listo' | 'usada';
 
@@ -43,9 +43,9 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
     e.preventDefault();
     if (revisando) return;
     const m = leerInstagram(ig);
-    const w = leerMarca(webTexto);
+    const w = leerWeb(webTexto);
     if (!m) { setError('ig'); return; }
-    if (!w || w.startsWith('@')) { setError('web'); return; }
+    if (!w) { setError('web'); return; }
     setError('');
     setRevisando(true);
     const usada = await pruebaUsada(m);
@@ -117,7 +117,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
         </div>
         <p className={`text-[12.5px] ${error ? 'text-[#B91C1C]' : 'text-[#52525B]'}`}>
           {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.'
-            : error === 'web' ? 'Escribí la web de tu tienda así: tutienda.com.'
+            : error === 'web' ? 'Escribí la dirección de tu web, la que ven tus clientes.'
             : 'Necesitamos tu Instagram y la web de tu tienda'}
         </p>
       </form>
