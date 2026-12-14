@@ -13,9 +13,9 @@
  * El pulpo no se mueve: queda asomado arriba de la caja. La validación, los
  * links y la medición son los mismos de /empezar (Empezar.tsx).
  */
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { trackEvent } from '@/lib/pixel';
-import { pruebaUsada, trackLandingEvent } from '@/lib/analytics';
+import { instagramExiste, pruebaUsada, trackLandingEvent } from '@/lib/analytics';
 import { pausarRegalo } from '@/lib/giftDiscount';
 import { BotonesCanal, Flecha, IconoInstagram, IconoWeb, leerInstagram, leerWeb } from '@/components/Empezar';
 
@@ -30,7 +30,9 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
   const [webTexto, setWebTexto] = useState('');
   const [marca, setMarca] = useState<string | null>(null);
   const [web, setWeb] = useState<string | null>(null);
-  const [error, setError] = useState<'' | 'ig' | 'web'>('');
+  const [error, setError] = useState<'' | 'ig' | 'ig_no' | 'web'>('');
+  // El @ que ya avisamos que no existe: si lo vuelve a mandar igual, pasa.
+  const avisadoRef = useRef<string | null>(null);
   const [revisando, setRevisando] = useState(false);
 
   // Cada toque en la prueba reinicia el contador del regalo: no aparece
@@ -48,8 +50,12 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
     if (!w) { setError('web'); return; }
     setError('');
     setRevisando(true);
-    const usada = await pruebaUsada(m);
+    const [usada, existe] = await Promise.all([
+      pruebaUsada(m),
+      avisadoRef.current === m ? Promise.resolve(true) : instagramExiste(m),
+    ]);
     setRevisando(false);
+    if (!existe) { avisadoRef.current = m; setError('ig_no'); return; }
     setMarca(m);
     setWeb(w);
     trackLandingEvent('marca', { marca: m, web: w, texto: ig.trim().slice(0, 200), ...(usada ? { usada: true } : {}) });
@@ -81,7 +87,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
     return (
       <form onSubmit={siguiente} noValidate className="flex w-full flex-col gap-2.5" data-testid="trial-inline-marca">
         <p className="mb-1 text-[15px] font-semibold text-[#0D1522]">Probá Postty gratis con tu marca</p>
-        <div className={`${BARRA} px-4 ${error === 'ig' ? 'ring-2 ring-[#DC2626]/60' : ''}`}>
+        <div className={`${BARRA} px-4 ${error.startsWith('ig') ? 'ring-2 ring-[#DC2626]/60' : ''}`}>
           <IconoInstagram />
           <input
             aria-label="Tu Instagram"
@@ -117,6 +123,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
         </div>
         <p className={`text-[12.5px] ${error ? 'text-[#B91C1C]' : 'text-[#52525B]'}`}>
           {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.'
+            : error === 'ig_no' ? 'No encontramos ese Instagram: revisalo o tocá la flecha de nuevo.'
             : error === 'web' ? 'Escribí la dirección de tu web, la que ven tus clientes.'
             : 'Necesitamos tu Instagram y la web de tu tienda'}
         </p>
