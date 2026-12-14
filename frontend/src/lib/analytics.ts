@@ -325,3 +325,24 @@ export async function pruebaUsada(marca: string): Promise<boolean> {
     window.clearTimeout(corte);
   }
 }
+
+
+/** [instagram-que-existe] ¿Existe el Instagram que escribió? cgraf y nike
+ *  (2026-12-13) escribieron uno que no existe y su prueba falló. Falla
+ *  abierta: sin respuesta en 6 s, cuenta como que existe. */
+export async function instagramExiste(handle: string): Promise<boolean> {
+  if (typeof window === 'undefined') return true;
+  const url = ENDPOINT.replace(/\/events$/, '/instagram') + `?handle=${encodeURIComponent(handle)}`;
+  const ctrl = new AbortController();
+  const corte = window.setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) return true;
+    const data = await r.json();
+    return data?.existe !== false;
+  } catch {
+    return true;
+  } finally {
+    window.clearTimeout(corte);
+  }
+}

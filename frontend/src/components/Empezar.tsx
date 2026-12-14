@@ -12,9 +12,9 @@
  * vuelve a validar: esto es sólo para avisar al toque).
  */
 import Link from 'next/link';
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { appendFbclidToUrl, trackEvent } from '@/lib/pixel';
-import { pruebaUsada, trackLandingEvent } from '@/lib/analytics';
+import { instagramExiste, pruebaUsada, trackLandingEvent } from '@/lib/analytics';
 import { appendTtclidToUrl } from '@/lib/tiktok';
 import StudioBackdrop from '@/components/StudioBackdrop';
 import { motion } from 'framer-motion';
@@ -200,7 +200,9 @@ export default function Empezar() {
   const [webTexto, setWebTexto] = useState('');
   const [marca, setMarca] = useState<string | null>(null);
   const [web, setWeb] = useState<string | null>(null);
-  const [error, setError] = useState<'' | 'ig' | 'web'>('');
+  const [error, setError] = useState<'' | 'ig' | 'ig_no' | 'web'>('');
+  // El @ que ya avisamos que no existe: si lo vuelve a mandar igual, pasa.
+  const avisadoRef = useRef<string | null>(null);
   const [pulpo, setPulpo] = useState<'wa' | 'mail'>('wa');
   // Después de tocar WhatsApp o Mail: al volver a la página se ve la confirmación.
   const [listo, setListo] = useState(false);
@@ -221,8 +223,12 @@ export default function Empezar() {
     // Una prueba por conexión (IP + navegador): si ya la pidió para otra
     // marca, no se le ofrecen Celular ni Mail.
     setRevisando(true);
-    const yaUsada = await pruebaUsada(m);
+    const [yaUsada, existe] = await Promise.all([
+      pruebaUsada(m),
+      avisadoRef.current === m ? Promise.resolve(true) : instagramExiste(m),
+    ]);
     setRevisando(false);
+    if (!existe) { avisadoRef.current = m; setError('ig_no'); return; }
     // La marca que escribió, para tener la lista aunque no termine.
     trackLandingEvent('marca', { marca: m, web: w, texto: texto.trim().slice(0, 200), ...(yaUsada ? { usada: true } : {}) });
     if (yaUsada) { setUsada(true); return; }
@@ -267,7 +273,7 @@ export default function Empezar() {
           </div>
           {!marca ? (
             <form onSubmit={siguiente} noValidate className="flex flex-col gap-3">
-              <div className={`relative flex items-center h-[68px] rounded-full px-6 ${GLASS} ${error === 'ig' ? 'ring-2 ring-[#DC2626]/60' : ''}`}>
+              <div className={`relative flex items-center h-[68px] rounded-full px-6 ${GLASS} ${error.startsWith('ig') ? 'ring-2 ring-[#DC2626]/60' : ''}`}>
                 <IconoInstagram />
                 <label htmlFor="empezar-marca" className="sr-only">Tu Instagram</label>
                 <input
@@ -280,7 +286,7 @@ export default function Empezar() {
                   placeholder="tuinstagram"
                   value={texto}
                   onChange={(e) => { setTexto(e.target.value); setUsada(false); if (error) setError(''); }}
-                  aria-invalid={error === 'ig'}
+                  aria-invalid={error.startsWith('ig')}
                   className="ml-3 min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-[#71717A]"
                 />
               </div>
@@ -333,7 +339,9 @@ export default function Empezar() {
             </div>
           ) : error ? (
             <p id="empezar-error" role="alert" className="text-[#B91C1C]">
-              {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.' : 'Escribí la dirección de tu web, la que ven tus clientes.'}
+              {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.'
+                : error === 'ig_no' ? 'No encontramos ese Instagram: revisalo o tocá la flecha de nuevo.'
+                : 'Escribí la dirección de tu web, la que ven tus clientes.'}
             </p>
           ) : marca ? (
             <>
