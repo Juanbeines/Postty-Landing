@@ -354,6 +354,67 @@ export const GUIAS_EN: Guia[] = [
     ],
     relacionadas: ["what-is-postty", "ai-tools-to-launch-meta-ads", "ai-marketing-tools-argentina"],
   },
+  {
+    slug: "claude-connector",
+    titulo: "Postty connector for Claude: setup, tools and examples",
+    descripcion:
+      "How to connect Postty to Claude, what the connector can read and do, three example prompts, permissions, limits, how to disconnect it and how to get support.",
+    h1: "Postty connector for Claude",
+    respuesta:
+      "The Postty connector lets you check your brand, content calendar, Meta Ads campaigns and results from Claude, and publish or reschedule content that already exists in Postty. Every change is proposed first and runs only after you confirm it. You need a paid Postty plan. The connector does not create images or videos: that happens in the Postty app.",
+    corto: "Postty connector for Claude",
+    tema: "Publicidad",
+    actualizado: HOY,
+    bloques: [
+      { t: "h2", texto: "Before you start" },
+      { t: "ul", items: [
+        "A Postty account on a paid plan.",
+        "Your brand already set up in Postty.",
+        "To publish: your Instagram, TikTok, X or YouTube account connected in Postty.",
+        "To see campaigns: your Meta ad account connected in Postty.",
+      ] },
+      { t: "h2", texto: "Connect it" },
+      { t: "ol", items: [
+        "In Claude, open Connectors and look for Postty.",
+        "Select Connect. Postty opens in your browser.",
+        "Sign in with the Google account you use in Postty.",
+        "Read the permissions and accept.",
+      ] },
+      { t: "h2", texto: "What it can do" },
+      { t: "tabla", cabeza: ["You can ask for", "Type"], filas: [
+        ["Your brand profile, plan and credits", "Read"],
+        ["Your posts, carousels, stories and videos, with a download link", "Read"],
+        ["Your publishing calendar and the status of each post", "Read"],
+        ["Your Meta Ads campaigns, spend, results and open recommendations", "Read"],
+        ["Publishing or scheduling a piece that exists in Postty", "Write, with confirmation"],
+        ["Moving or canceling a scheduled post", "Write, with confirmation"],
+        ["Applying a recommendation to your ads", "Write, with confirmation"],
+        ["Saving a document about your products", "Write, with confirmation"],
+      ] },
+      { t: "h2", texto: "Try these prompts" },
+      { t: "ul", items: [
+        "*What do I have scheduled in Postty this week?*",
+        "*How are my Meta campaigns doing, and what does Postty recommend?*",
+        "*Schedule my latest carousel on Instagram for tomorrow at 10 am.*",
+      ] },
+      { t: "h2", texto: "How confirmations work" },
+      { t: "p", texto: "When you ask for a change, Postty checks it and returns a proposal with the exact account, date and text. Nothing happens until you say yes. A proposal can be used once and expires after 15 minutes. Publishing on X uses Postty credits, and the proposal shows how many." },
+      { t: "h2", texto: "What it does not do" },
+      { t: "ul", items: [
+        "It does not generate images, video or audio.",
+        "It does not create campaigns or change budgets on its own.",
+        "It does not read your Claude conversations. Postty only receives what Claude sends in each request.",
+      ] },
+      { t: "h2", texto: "Disconnect and support" },
+      { t: "p", texto: "Disconnect Postty from the Connectors page in Claude at any time. Access expires after one hour and renews only while the connector stays connected. For help, write to soporte@posttyai.com. See our [privacy policy](/en/privacy/)." },
+    ],
+    preguntas: [
+      { q: "Is there a cost?", a: "The connector is included in paid Postty plans. Publishing on X uses Postty credits, and you see how many before you confirm." },
+      { q: "Can I create posts and videos from Claude?", a: "Not with this connector. Create them in the Postty app and then publish them from Claude." },
+      { q: "I do not see my campaigns. What do I do?", a: "Connect your Meta ad account in the Postty app and ask again." },
+    ],
+    relacionadas: ["what-is-postty", "ai-tools-to-launch-meta-ads", "ai-marketing-tools-argentina"],
+  },
 ];
 
 export const guiaEnPorSlug = (slug: string) => GUIAS_EN.find((g) => g.slug === slug);
