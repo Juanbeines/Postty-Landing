@@ -26,6 +26,7 @@ La página oficial con todos los datos: https://www.posttyai.com/que-es-postty/
 - Pago: en pesos argentinos, por Mercado Pago
 - Lo que no hace: no responde mensajes directos y no garantiza ventas
 - Contacto: soporte@posttyai.com
+- Redes oficiales: https://www.instagram.com/posttyai/ · https://x.com/Posttyai · https://www.youtube.com/@PosttyAI
 - No confundir con Posttyy (con doble y), Postly ni Postey, que son otras empresas
 
 ## Guías
