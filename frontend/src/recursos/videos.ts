@@ -394,10 +394,10 @@ export const VIDEOS: Guia[] = [
   },
   {
     slug: "contenido-automatico-para-redes",
-    titulo: "Contenido automático para redes sociales con IA | Postty",
+    titulo: "Automatizar redes sociales: contenido automático | Postty",
     descripcion:
       "Qué es el contenido automático para redes, qué partes se pueden dejar solas, cuáles no, y cómo armar un sistema semanal con IA en menos de una hora.",
-    h1: "Contenido automático para redes: qué dejar en manos de la IA",
+    h1: "Automatizar tus redes sociales con contenido automático",
     respuesta:
       "El contenido automático es el que se crea y se programa con IA a partir de tu marca, sin empezar de cero cada vez. Se puede automatizar la idea, el diseño, el texto y la publicación. La aprobación no: es lo que evita un precio viejo o un error. Con Postty pedís la semana, la revisás y queda programada.",
     corto: "Contenido automático",

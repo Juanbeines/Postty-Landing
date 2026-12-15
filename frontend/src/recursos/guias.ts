@@ -1,5 +1,6 @@
 import { BASIC, PRO, VIGENCIA } from "./precios";
 import { HOY, PLANES } from "./comun";
+import { HUECOS } from "./huecos";
 import { MAS } from "./mas";
 import { RUBROS } from "./rubros";
 import { VIDEOS } from "./videos";
@@ -35,10 +36,10 @@ const COSMOS = { texto: "Agencia Cosmos: Presencia 365", url: "https://agenciaco
 const BASE: Guia[] = [
   {
     slug: "ia-para-redes-sociales",
-    titulo: "IA para hacer contenido para redes sociales | Postty",
+    titulo: "IA para redes sociales: crear y publicar contenido | Postty",
     descripcion:
       "Cómo usar inteligencia artificial para crear posts, carruseles, historias y videos con la identidad de tu marca, qué herramienta sirve para cada cosa y cuánto cuesta.",
-    h1: "Cómo hacer el contenido de tus redes con inteligencia artificial",
+    h1: "IA para redes sociales: cómo hacer todo tu contenido",
     respuesta:
       "Para hacer contenido para redes con IA necesitás una herramienta que conozca tu marca, no solo una que dibuje. Postty es un agente de marketing con IA que lee tu web o tu Instagram, aprende tus colores, tu logo y tu tono, y arma posts, carruseles, historias y videos listos para publicar. También crea y optimiza tus campañas de Meta.",
     corto: "IA para hacer contenido para redes",
@@ -312,10 +313,10 @@ const BASE: Guia[] = [
   },
   {
     slug: "videos-ugc-con-ia",
-    titulo: "Videos UGC con IA para mostrar tu producto | Postty",
+    titulo: "Videos UGC con IA para tu marca, sin filmar | Postty",
     descripcion:
       "Cómo hacer videos con una persona que muestra tu producto sin filmar: qué son los videos UGC con IA, cómo se escriben, cuánto cuestan y qué errores evitar.",
-    h1: "Videos con IA para mostrar tu producto sin filmar",
+    h1: "Videos UGC con IA para mostrar tu producto sin filmar",
     respuesta:
       "Un video UGC con IA muestra a una persona creada por inteligencia artificial hablando de tu producto, como si fuera un video casero. Postty los hace a partir de la foto real de lo que vendés: elegís la persona, el lugar y el guion, aprobás cómo arranca y recibís el video vertical listo para reels, TikTok o anuncios.",
     corto: "Videos UGC con IA",
@@ -897,6 +898,6 @@ const BASE: Guia[] = [
 ];
 
 /** Las guías en español. Las de inglés están en `en.ts`. */
-export const GUIAS: Guia[] = [...BASE, ...VIDEOS, ...MAS, ...RUBROS];
+export const GUIAS: Guia[] = [...BASE, ...VIDEOS, ...HUECOS, ...MAS, ...RUBROS];
 
 export const guiaPorSlug = (slug: string) => GUIAS.find((g) => g.slug === slug);
