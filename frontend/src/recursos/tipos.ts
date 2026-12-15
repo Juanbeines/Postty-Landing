@@ -28,7 +28,7 @@ export type Guia = {
   respuesta: string;
   /** Nombre corto para el índice y los links relacionados. */
   corto: string;
-  tema: "Redes" | "Publicidad" | "Comparativas" | "Rubros";
+  tema: "Redes" | "Publicidad" | "Comparativas" | "Rubros" | "Videos";
   bloques: Bloque[];
   preguntas: { q: string; a: string }[];
   fuentes?: { texto: string; url: string }[];

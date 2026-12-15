@@ -231,7 +231,7 @@ export const MAS: Guia[] = [
     respuesta:
       "Con IA podés hacer cuatro tipos de video: una persona que habla de tu producto, el producto en movimiento, una animación con textos, y tus propias grabaciones editadas. Postty hace los cuatro desde un chat, con tu marca. El tipo depende de qué tenés que explicar, no de cuál queda más llamativo.",
     corto: "Videos para Instagram y TikTok",
-    tema: "Redes",
+    tema: "Videos",
     actualizado: HOY,
     bloques: [
       { t: "h2", texto: "Qué video te conviene" },

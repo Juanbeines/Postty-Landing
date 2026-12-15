@@ -2,6 +2,7 @@ import { BASIC, PRO, VIGENCIA } from "./precios";
 import { HOY, PLANES } from "./comun";
 import { MAS } from "./mas";
 import { RUBROS } from "./rubros";
+import { VIDEOS } from "./videos";
 import type { Guia } from "./tipos";
 
 const PREDIS = { texto: "Predis.ai: planes y precios", url: "https://predis.ai/pricing/" };
@@ -264,7 +265,7 @@ const BASE: Guia[] = [
       { q: "¿Qué le tengo que preguntar a una agencia antes de contratarla?", a: "Cuántas piezas entrega por mes, quién las hace, cuántas correcciones incluye, en qué cuenta publicitaria quedan las campañas y qué pasa con tus accesos si te vas." },
       { q: "¿Cuánto cuesta Postty?", a: `El plan Basic cuesta ${BASIC} por mes y el Pro, ${PRO} (precios de lista en pesos argentinos, ${VIGENCIA}). La prueba es gratis y no pide tarjeta.` },
     ],
-    relacionadas: ["herramientas-argentinas-marketing-ia", "alternativa-community-manager", "automatizar-campanas-meta"],
+    relacionadas: ["reemplazar-agencia-de-marketing-con-ia", "alternativa-community-manager", "herramientas-argentinas-marketing-ia"],
   },
   {
     slug: "alternativa-community-manager",
@@ -318,7 +319,7 @@ const BASE: Guia[] = [
     respuesta:
       "Un video UGC con IA muestra a una persona creada por inteligencia artificial hablando de tu producto, como si fuera un video casero. Postty los hace a partir de la foto real de lo que vendés: elegís la persona, el lugar y el guion, aprobás cómo arranca y recibís el video vertical listo para reels, TikTok o anuncios.",
     corto: "Videos UGC con IA",
-    tema: "Redes",
+    tema: "Videos",
     actualizado: HOY,
     bloques: [
       { t: "h2", texto: "Para qué sirven" },
@@ -358,7 +359,7 @@ const BASE: Guia[] = [
       { q: "¿La IA cambia mi producto en el video?", a: "Postty parte de la foto real para mantener la forma, el color y los detalles. Los textos muy chicos, como una etiqueta, son lo más difícil: conviene usar fotos nítidas y revisar el video antes de publicarlo." },
       { q: "¿Puedo aparecer yo en el video?", a: "Sí. Podés usar tu propia imagen y tu voz, siempre con tu consentimiento." },
     ],
-    relacionadas: ["ia-para-redes-sociales", "mejorar-anuncios-meta", "alternativas-a-predis-ai"],
+    relacionadas: ["que-es-el-contenido-ugc", "cuanto-cuesta-un-video-ugc", "guiones-para-videos-ugc", "avatares-con-ia-para-videos"],
   },
   {
     slug: "marketing-ia-tiendanube",
@@ -896,6 +897,6 @@ const BASE: Guia[] = [
 ];
 
 /** Las guías en español. Las de inglés están en `en.ts`. */
-export const GUIAS: Guia[] = [...BASE, ...MAS, ...RUBROS];
+export const GUIAS: Guia[] = [...BASE, ...VIDEOS, ...MAS, ...RUBROS];
 
 export const guiaPorSlug = (slug: string) => GUIAS.find((g) => g.slug === slug);

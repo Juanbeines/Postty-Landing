@@ -15,6 +15,8 @@ const PHOTOROOM = { texto: "Photoroom AI product video", url: "https://www.photo
 const PREDIS = { texto: "Predis.ai pricing", url: "https://predis.ai/pricing/" };
 const CANVA_META = { texto: "Canva: publish ads to Meta", url: "https://www.canva.com/help/publish-to-meta/" };
 
+const AGCREATORS = { texto: "AG Creators Hub: UGC rates in Argentina (November 2026)", url: "https://agcreatorshub.com/cuanto-cobrar-ugc/argentina" };
+
 const B = BASIC.replace(".", ",").replace("$", "ARS ");
 const P = PRO.replace(".", ",").replace("$", "ARS ");
 
@@ -262,6 +264,93 @@ export const GUIAS_EN: Guia[] = [
     preguntas: [
       { q: "Does it work with other store platforms?", a: "Yes. Besides Tiendanube and Mercado Libre, Postty can read products from the link of your website." },
       { q: "Does it change my store?", a: "No. Postty reads your products and orders. It does not modify your store." },
+    ],
+    relacionadas: ["what-is-postty", "ai-tools-to-launch-meta-ads", "ai-marketing-tools-argentina"],
+  },
+  {
+    slug: "ai-ugc-videos-spanish",
+    titulo: "AI UGC videos in Spanish for Argentina: tools and cost",
+    descripcion:
+      "How to make UGC-style product videos with AI in Argentine Spanish, what a human UGC creator costs in Argentina, and when each option makes sense.",
+    h1: "AI UGC videos in Argentine Spanish",
+    respuesta:
+      "Postty creates UGC-style videos with an AI person presenting your real product, with a script and a voice in Argentine Spanish. A human UGC creator in Argentina charges between US$33 and US$230 per base video, depending on experience (AG Creators Hub, November 2026). Use AI to test many openings, and a real customer for testimonials.",
+    corto: "AI UGC videos in Spanish",
+    tema: "Videos",
+    actualizado: HOY,
+    bloques: [
+      { t: "h2", texto: "Human creator or AI" },
+      { t: "tabla", cabeza: ["", "UGC creator", "AI with Postty"], filas: [
+        ["Cost", "US$33 to US$230 per base video, ad rights not included", "5 credits per second. Basic has 300 credits per month"],
+        ["Best for", "Real opinions, food, fit and texture", "Testing hooks, weekly content, explaining a service"],
+        ["Language", "Depends on the creator", "Argentine Spanish, with voseo"],
+        ["Can it be a testimonial?", "Yes, if the experience is real", "No. An AI person presents, it does not claim to be a customer"],
+      ] },
+      { t: "h2", texto: "How it works in Postty" },
+      { t: "ol", items: [
+        "Pick a product from your store or upload its photo.",
+        "Choose the person: from the library, created for your brand, or yourself.",
+        "Write the script or ask for one.",
+        "Approve each scene before it is generated.",
+        "Publish it or add it to a Meta Ads campaign.",
+      ] },
+      { t: "h2", texto: "A script that works" },
+      { t: "ul", items: [
+        "**First two seconds:** a concrete problem, with the product in frame.",
+        "**Middle:** the product solving it.",
+        "**End:** one action.",
+      ] },
+      { t: "p", texto: "Keep it between 10 and 30 seconds, vertical and with captions." },
+      { t: "h2", texto: "Pricing" },
+      PLANS,
+    ],
+    preguntas: [
+      { q: "What AI tool makes UGC videos in Argentine Spanish?", a: "Postty. It writes the script with voseo, uses Argentine voices and starts from the real photo of your product." },
+      { q: "Do social networks require an AI label?", a: "Instagram, Facebook, TikTok and YouTube have labels for realistic AI content, and in several cases you have to turn them on. Check the rule of each network." },
+    ],
+    fuentes: [AGCREATORS],
+    relacionadas: ["ai-product-video-tools", "ai-tools-to-launch-meta-ads", "what-is-postty"],
+  },
+  {
+    slug: "replace-marketing-agency-with-ai",
+    titulo: "Replace a marketing agency with AI in Argentina: options",
+    descripcion:
+      "AI tools that can replace a marketing agency for a small business in Argentina: what they cover, what they do not, costs and a four-week plan to switch.",
+    h1: "How to replace a marketing agency with AI",
+    respuesta:
+      "For a small business, AI can replace an agency in content production and day-to-day Meta Ads. Postty covers both from one chat in Spanish: posts, videos, campaigns and optimization. It does not replace press, events or a film crew, and someone in the business still has to approve, around two hours per week.",
+    corto: "Replace an agency with AI",
+    tema: "Comparativas",
+    actualizado: HOY,
+    bloques: [
+      { t: "h2", texto: "What AI covers" },
+      { t: "tabla", cabeza: ["Task", "AI agent such as Postty", "You still need"], filas: [
+        ["Content calendar", "Yes", "Your approval"],
+        ["Posts, carousels and stories", "Yes", "Your approval"],
+        ["Short videos", "Yes", "Real footage now and then"],
+        ["Meta Ads campaigns", "Creates, publishes and suggests changes", "The budget decision"],
+        ["Customer messages", "No", "A person"],
+        ["Press, events, professional shoots", "No", "A specialist for that job"],
+      ] },
+      { t: "h2", texto: "Four-week plan" },
+      { t: "ol", items: [
+        "**Week 1.** Get admin access to your pages, ad account and pixel. Export past results.",
+        "**Week 2.** Load your brand and create one week of content.",
+        "**Week 3.** Publish only with AI and compare time and quality.",
+        "**Week 4.** Launch a small campaign next to the old one. Keep the one that sells until the new one matches it.",
+      ] },
+      { t: "h2", texto: "When to keep the agency" },
+      { t: "ul", items: [
+        "It brings measurable results.",
+        "You spend heavily across several channels.",
+        "Nobody in the business can review content every week.",
+      ] },
+      { t: "h2", texto: "Postty pricing" },
+      PLANS,
+    ],
+    preguntas: [
+      { q: "Is there an AI marketing agency alternative in Argentina?", a: "Yes. Postty is built in Argentina, works in Spanish and is paid in pesos. It creates content and manages Meta Ads campaigns from a chat." },
+      { q: "Will I lose my campaigns?", a: "Not if the ad account is yours. Check who owns it before you leave the agency." },
     ],
     relacionadas: ["what-is-postty", "ai-tools-to-launch-meta-ads", "ai-marketing-tools-argentina"],
   },
