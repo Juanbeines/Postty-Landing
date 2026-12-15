@@ -32,3 +32,4 @@ Son públicas y están hechas para que Google y las IA (ChatGPT, Gemini, Claude,
 - Nada de testimonios ni números de clientes sin su permiso.
 - Los precios están en `frontend/src/recursos/precios.ts` y tienen que coincidir con `PRICING_COPY`. `npm run build && npm run check:recursos` lo controla, junto con links, títulos y sitemap.
 - Al cambiar una guía, actualizar su fecha `actualizado`.
+- Después de publicar guías nuevas o cambiadas: `npm run avisar` (IndexNow: Bing y otros buscadores).
