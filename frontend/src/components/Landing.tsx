@@ -133,6 +133,26 @@ const businessRows: ReadonlyArray<ReadonlyArray<{ name: string; emoji: string }>
   ],
 ];
 
+/** Las páginas que más nos interesa que encuentren, desde el pie de la home. */
+const LEARN: Record<"es" | "en", [string, string][]> = {
+  es: [
+    ["/que-es-postty/", "Qué es Postty"],
+    ["/videos-ugc-con-ia/", "Videos UGC con IA"],
+    ["/ia-para-redes-sociales/", "Contenido para redes con IA"],
+    ["/generador-de-anuncios-con-ia/", "Generador de anuncios con IA"],
+    ["/reemplazar-agencia-de-marketing-con-ia/", "Reemplazar a la agencia"],
+    ["/marketing-ia-tiendanube/", "IA para Tiendanube"],
+    ["/mcp/", "Postty en ChatGPT y Claude"],
+  ],
+  en: [
+    ["/en/what-is-postty/", "What is Postty"],
+    ["/en/ai-ugc-videos-spanish/", "AI UGC videos in Spanish"],
+    ["/en/ai-tools-to-launch-meta-ads/", "AI tools to launch Meta ads"],
+    ["/en/replace-marketing-agency-with-ai/", "Replace an agency with AI"],
+    ["/en/ai-marketing-tools-argentina/", "AI marketing tools in Argentina"],
+  ],
+};
+
 type FaqItem = { q: string; a: string };
 
 const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
@@ -1404,6 +1424,7 @@ const PAGE_COPY = {
       terms: "Términos de servicio",
       company: "Empresa",
       resources: "Recursos",
+      learn: "Aprendé",
       rights: "Todos los derechos reservados.",
     },
     modal: {
@@ -1429,6 +1450,7 @@ const PAGE_COPY = {
       terms: "Terms of service",
       company: "Company",
       resources: "Resources",
+      learn: "Learn",
       rights: "All rights reserved.",
     },
     modal: {
@@ -1941,7 +1963,15 @@ export default function Landing() {
             <div>
               <p className="mb-2 font-medium text-[#0D1522]/40">{t.footer.resources}</p>
               <a href="#faq" className="block text-[#0D1522]/60 transition hover:text-[#0D1522]">FAQ</a>
-              <a href={locale === "es" ? "/recursos/" : "/en/what-is-postty/"} className="mt-1 block text-[#0D1522]/60 transition hover:text-[#0D1522]">{locale === "es" ? "Guías" : "What is Postty"}</a>
+              {locale === "es" && (
+                <a href="/recursos/" className="mt-1 block text-[#0D1522]/60 transition hover:text-[#0D1522]">Guías</a>
+              )}
+            </div>
+            <div>
+              <p className="mb-2 font-medium text-[#0D1522]/40">{t.footer.learn}</p>
+              {LEARN[locale].map(([href, texto]) => (
+                <a key={href} href={href} className="mt-1 block text-[#0D1522]/60 transition hover:text-[#0D1522]">{texto}</a>
+              ))}
             </div>
           </div>
         </div>
