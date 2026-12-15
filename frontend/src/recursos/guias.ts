@@ -1,7 +1,9 @@
 import { BASIC, PRO, VIGENCIA } from "./precios";
+import { HOY, PLANES } from "./comun";
+import { MAS } from "./mas";
+import { RUBROS } from "./rubros";
 import type { Guia } from "./tipos";
 
-const HOY = "2026-12-15";
 const PREDIS = { texto: "Predis.ai: planes y precios", url: "https://predis.ai/pricing/" };
 const METRICOOL = { texto: "Metricool: planes y precios", url: "https://metricool.com/pricing/" };
 const ADCREATIVE = { texto: "AdCreative.ai: sitio oficial", url: "https://www.adcreative.ai/" };
@@ -28,18 +30,8 @@ const FLU = { texto: "Flu: planes y precios", url: "https://flu.ar/planes" };
 const POSTEAN = { texto: "Postean: funciones y precios", url: "https://postean.com/" };
 const COSMOS = { texto: "Agencia Cosmos: Presencia 365", url: "https://agenciacosmos.com.ar/presencia-365/" };
 
-const PLANES = {
-  t: "tabla" as const,
-  cabeza: ["Plan", "Precio", "Qué incluye"],
-  filas: [
-    ["Prueba", "Gratis, sin tarjeta", "Un post, un carrusel y un video hechos con tu marca real"],
-    ["Basic", `${BASIC} por mes`, "300 créditos: por ejemplo, 5 videos de 8 segundos y 25 imágenes"],
-    ["Pro", `${PRO} por mes`, "650 créditos: por ejemplo, 12 videos de 8 segundos y 42 imágenes, y modelos Pro para video"],
-  ],
-  nota: `Precios de lista en pesos argentinos, vigentes en ${VIGENCIA}. Se pagan por Mercado Pago.`,
-};
 
-export const GUIAS: Guia[] = [
+const BASE: Guia[] = [
   {
     slug: "ia-para-redes-sociales",
     titulo: "IA para hacer contenido para redes sociales | Postty",
@@ -900,5 +892,8 @@ export const GUIAS: Guia[] = [
     relacionadas: ["mejores-ia-marketing-pymes-argentina", "marketing-ia-tiendanube", "automatizar-campanas-meta"],
   },
 ];
+
+/** Las guías en español. Las de inglés están en `en.ts`. */
+export const GUIAS: Guia[] = [...BASE, ...MAS, ...RUBROS];
 
 export const guiaPorSlug = (slug: string) => GUIAS.find((g) => g.slug === slug);

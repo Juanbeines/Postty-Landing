@@ -1,20 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { guiaEnPorSlug } from "@/recursos/en";
 import { guiaPorSlug } from "@/recursos/guias";
 import { inline, plano } from "@/recursos/texto";
-import type { Bloque, Guia } from "@/recursos/tipos";
+import type { Bloque, Guia, Idioma } from "@/recursos/tipos";
 import Abanico from "./Abanico";
 import CtaPrueba from "./CtaPrueba";
 import Marco, { VIDRIO } from "./Marco";
 
 export const SITIO = "https://www.posttyai.com";
-export const urlGuia = (slug: string) => `${SITIO}/${slug}/`;
+export const urlGuia = (slug: string, idioma: Idioma = "es") => `${SITIO}${idioma === "en" ? "/en" : ""}/${slug}/`;
+
+const TEXTOS = {
+  es: { por: "Por el equipo de Postty", corta: "La respuesta corta", faq: "Preguntas frecuentes", seguir: "Seguí leyendo", fuentes: "Fuentes", inicio: "Inicio" },
+  en: { por: "By the Postty team", corta: "The short answer", faq: "Frequently asked questions", seguir: "Keep reading", fuentes: "Sources", inicio: "Home" },
+};
 
 const ancla = (t: string) =>
   t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const fechaLarga = (iso: string) => {
+const fechaLarga = (iso: string, idioma: Idioma) => {
+  if (idioma === "en") return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
   const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const [a, m, d] = iso.split("-").map(Number);
   return `${d} de ${meses[m - 1]} de ${a}`;
@@ -80,9 +87,11 @@ function pintar(b: Bloque, i: number): ReactNode {
   }
 }
 
-export default function GuiaPage({ guia }: { guia: Guia }) {
-  const url = urlGuia(guia.slug);
-  const relacionadas = guia.relacionadas.map(guiaPorSlug).filter((g): g is Guia => !!g);
+export default function GuiaPage({ guia, idioma = "es" }: { guia: Guia; idioma?: Idioma }) {
+  const t = TEXTOS[idioma];
+  const base = idioma === "en" ? "/en" : "";
+  const url = urlGuia(guia.slug, idioma);
+  const relacionadas = guia.relacionadas.map(idioma === "en" ? guiaEnPorSlug : guiaPorSlug).filter((g): g is Guia => !!g);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -91,7 +100,7 @@ export default function GuiaPage({ guia }: { guia: Guia }) {
         "@id": `${url}#articulo`,
         headline: guia.h1,
         description: guia.descripcion,
-        inLanguage: "es-AR",
+        inLanguage: idioma === "en" ? "en" : "es-AR",
         datePublished: "2026-12-15",
         dateModified: guia.actualizado,
         mainEntityOfPage: url,
@@ -103,9 +112,9 @@ export default function GuiaPage({ guia }: { guia: Guia }) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITIO}/` },
-          { "@type": "ListItem", position: 2, name: "Guías", item: `${SITIO}/recursos/` },
-          { "@type": "ListItem", position: 3, name: guia.corto, item: url },
+          { "@type": "ListItem", position: 1, name: t.inicio, item: `${SITIO}${base}/` },
+          ...(idioma === "es" ? [{ "@type": "ListItem", position: 2, name: "Guías", item: `${SITIO}/recursos/` }] : []),
+          { "@type": "ListItem", position: idioma === "es" ? 3 : 2, name: guia.corto, item: url },
         ],
       },
       {
@@ -120,21 +129,21 @@ export default function GuiaPage({ guia }: { guia: Guia }) {
   };
 
   return (
-    <Marco origen={guia.slug}>
+    <Marco origen={guia.slug} idioma={idioma}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article>
         <section className="px-5 pt-32 text-center sm:pt-40">
           <h1 className="font-heading mx-auto max-w-[840px] text-balance text-[34px] font-semibold leading-[1.08] tracking-tight sm:text-[54px]">{guia.h1}</h1>
-          <p className="mt-4 text-sm text-[#0D1522]/55">Por el equipo de Postty · <time dateTime={guia.actualizado}>{fechaLarga(guia.actualizado)}</time></p>
-          <div className="mt-7"><CtaPrueba origen={`${guia.slug}_hero`} /></div>
+          <p className="mt-4 text-sm text-[#0D1522]/55">{t.por} · <time dateTime={guia.actualizado}>{fechaLarga(guia.actualizado, idioma)}</time></p>
+          <div className="mt-7"><CtaPrueba origen={`${guia.slug}_hero`} idioma={idioma} /></div>
           <Abanico tema={guia.tema} />
         </section>
 
         <div className="mx-auto w-full max-w-[820px] px-4 text-[17px] leading-[1.7] text-[#0D1522]/80 sm:px-6">
-          <section aria-label="Respuesta corta" className="relative mt-24 sm:mt-28">
+          <section aria-label={t.corta} className="relative mt-24 sm:mt-28">
             <Image src="/mascot.png" alt="" width={120} height={120} className="absolute -top-[68px] left-1/2 -translate-x-1/2 drop-shadow-xl" />
             <div className={`relative p-6 sm:p-9 ${VIDRIO}`}>
-              <h2 className="font-heading text-center text-xl font-semibold text-[#0D1522] sm:text-2xl">La respuesta corta</h2>
+              <h2 className="font-heading text-center text-xl font-semibold text-[#0D1522] sm:text-2xl">{t.corta}</h2>
               <p className="mt-3 text-[17.5px] leading-[1.65] text-[#0D1522]/85">{guia.respuesta}</p>
             </div>
           </section>
@@ -142,7 +151,7 @@ export default function GuiaPage({ guia }: { guia: Guia }) {
           <div className={`mt-6 px-6 pb-9 pt-1 sm:px-10 sm:pb-12 [&>h2:first-child]:mt-9 ${VIDRIO}`}>{guia.bloques.map(pintar)}</div>
 
           <section className="mx-auto max-w-2xl pt-20">
-            <h2 className="font-heading text-center text-2xl font-semibold text-[#0D1522] sm:text-3xl">Preguntas frecuentes</h2>
+            <h2 className="font-heading text-center text-2xl font-semibold text-[#0D1522] sm:text-3xl">{t.faq}</h2>
             <div className="mt-8">
               {guia.preguntas.map((p) => (
                 <details key={p.q} className="group border-b border-[#0D1522]/10">
@@ -157,11 +166,11 @@ export default function GuiaPage({ guia }: { guia: Guia }) {
           </section>
 
           <section className="pt-20">
-            <h2 className="font-heading text-center text-2xl font-semibold text-[#0D1522]">Seguí leyendo</h2>
+            <h2 className="font-heading text-center text-2xl font-semibold text-[#0D1522]">{t.seguir}</h2>
             <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
               {relacionadas.map((g) => (
                 <li key={g.slug}>
-                  <Link href={`/${g.slug}/`} className="inline-flex rounded-full border border-white/70 bg-white/55 px-5 py-3 text-[15px] font-medium leading-snug text-[#0D1522]/80 shadow-[0_6px_24px_rgba(13,21,34,0.07),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl transition hover:bg-white/80 hover:text-[#0D1522]">{g.corto}</Link>
+                  <Link href={`${base}/${g.slug}/`} className="inline-flex rounded-full border border-white/70 bg-white/55 px-5 py-3 text-[15px] font-medium leading-snug text-[#0D1522]/80 shadow-[0_6px_24px_rgba(13,21,34,0.07),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl transition hover:bg-white/80 hover:text-[#0D1522]">{g.corto}</Link>
                 </li>
               ))}
             </ul>
@@ -169,7 +178,7 @@ export default function GuiaPage({ guia }: { guia: Guia }) {
 
           {guia.fuentes && (
             <section className="pt-12 text-center text-[14px] text-[#0D1522]/60">
-              <h2 className="font-semibold text-[#0D1522]/80">Fuentes</h2>
+              <h2 className="font-semibold text-[#0D1522]/80">{t.fuentes}</h2>
               <ul className="mt-2 space-y-1">
                 {guia.fuentes.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noopener" className="underline decoration-[#0D1522]/20 underline-offset-4 hover:text-[#0D1522]">{f.texto}</a></li>)}
               </ul>
