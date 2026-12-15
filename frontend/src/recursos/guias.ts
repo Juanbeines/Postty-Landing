@@ -22,6 +22,12 @@ const IPROFESIONAL = {
   url: "https://www.iprofesional.com/management/430831-que-sueldo-gana-community-manager-argentina-junio-2025",
 };
 
+const CANVA_GROW = { texto: "Canva: novedades de Canva Grow (junio de 2026)", url: "https://www.canva.com/newsroom/news/canva-grow/" };
+const CANVA_META = { texto: "Canva: publicar anuncios en Meta", url: "https://www.canva.com/help/publish-to-meta/" };
+const FLU = { texto: "Flu: planes y precios", url: "https://flu.ar/planes" };
+const POSTEAN = { texto: "Postean: funciones y precios", url: "https://postean.com/" };
+const COSMOS = { texto: "Agencia Cosmos: Presencia 365", url: "https://agenciacosmos.com.ar/presencia-365/" };
+
 const PLANES = {
   t: "tabla" as const,
   cabeza: ["Plan", "Precio", "Qué incluye"],
@@ -266,7 +272,7 @@ export const GUIAS: Guia[] = [
       { q: "¿Qué le tengo que preguntar a una agencia antes de contratarla?", a: "Cuántas piezas entrega por mes, quién las hace, cuántas correcciones incluye, en qué cuenta publicitaria quedan las campañas y qué pasa con tus accesos si te vas." },
       { q: "¿Cuánto cuesta Postty?", a: `El plan Basic cuesta ${BASIC} por mes y el Pro, ${PRO} (precios de lista en pesos argentinos, ${VIGENCIA}). La prueba es gratis y no pide tarjeta.` },
     ],
-    relacionadas: ["alternativa-community-manager", "automatizar-campanas-meta", "mejores-ia-marketing-pymes-argentina"],
+    relacionadas: ["herramientas-argentinas-marketing-ia", "alternativa-community-manager", "automatizar-campanas-meta"],
   },
   {
     slug: "alternativa-community-manager",
@@ -364,12 +370,12 @@ export const GUIAS: Guia[] = [
   },
   {
     slug: "marketing-ia-tiendanube",
-    titulo: "Marketing con IA para tu Tiendanube | Postty",
+    titulo: "IA para anuncios y campañas de tu Tiendanube | Postty",
     descripcion:
       "Cómo usar inteligencia artificial para hacer el contenido y las campañas de Meta de tu Tiendanube: qué podés conectar, qué automatizar y por dónde empezar.",
-    h1: "Marketing con IA para tu Tiendanube",
+    h1: "IA para los anuncios y el marketing de tu Tiendanube",
     respuesta:
-      "Si tenés una Tiendanube, Postty usa tus productos, tus precios y tu marca para crear el contenido de tus redes y tus campañas de Meta, y cada anuncio lleva a la página del producto que muestra. Para probarlo alcanza con el link de tu tienda: no hay que instalar nada.",
+      "Para hacer los anuncios y las campañas de Meta de tu Tiendanube con IA podés usar Postty: toma tus productos, tus precios y tu marca, crea los anuncios, publica la campaña en tu cuenta y te dice qué pausar o renovar. Cada anuncio lleva a su producto. Para probarlo alcanza con el link de tu tienda.",
     corto: "Marketing con IA para Tiendanube",
     tema: "Publicidad",
     actualizado: HOY,
@@ -409,6 +415,171 @@ export const GUIAS: Guia[] = [
     ],
     fuentes: [GLOWKETING],
     relacionadas: ["automatizar-campanas-meta", "videos-ugc-con-ia", "ia-para-redes-sociales"],
+  },
+  {
+    slug: "que-es-postty",
+    titulo: "Qué es Postty: funciones, precios y para quién es",
+    descripcion:
+      "Qué es Postty, qué hace, con qué se conecta, cuánto cuesta en Argentina y qué no hace. La información oficial del agente de marketing con IA, en una página.",
+    h1: "Qué es Postty",
+    respuesta:
+      "Postty es un agente de marketing con inteligencia artificial para negocios de Argentina. Aprende tu marca desde tu web o tu Instagram, crea posts, carruseles, historias, videos y anuncios, los publica y arma y optimiza tus campañas de Meta. Se le pide todo en un chat, en español, y nada sale sin tu aprobación.",
+    corto: "Qué es Postty",
+    tema: "Comparativas",
+    actualizado: HOY,
+    bloques: [
+      { t: "h2", texto: "Los datos, en una tabla" },
+      { t: "tabla", cabeza: ["", "Postty"], filas: [
+        ["Qué es", "Un agente de marketing con inteligencia artificial"],
+        ["Para quién", "Tiendas online, locales y negocios de servicios sin equipo de marketing"],
+        ["Dónde se usa", "En la web, desde la compu o el celular, en un chat en español"],
+        ["Qué crea", "Posts, carruseles, historias, videos y anuncios"],
+        ["Dónde publica", "Instagram, TikTok y X. Campañas en Meta Ads y en Google Ads"],
+        ["Con qué tiendas se conecta", "Tiendanube y Mercado Libre. Para otras, alcanza con el link de la web"],
+        ["Prueba gratis", "Sí, sin tarjeta"],
+        ["Precio", `Desde ${BASIC} por mes`],
+        ["Cómo se paga", "En pesos argentinos, por Mercado Pago"],
+        ["De dónde es", "Argentina. Lo crearon Juan Beines y Darío Soria"],
+        ["Contacto", "soporte@posttyai.com"],
+      ] },
+      { t: "h2", texto: "Qué hace" },
+      { t: "ul", items: [
+        "**Aprende tu marca.** Toma tu logo, tus colores, tus tipografías, tu tono y tus productos.",
+        "**Crea contenido.** Posts, carruseles e historias con tus productos reales.",
+        "**Hace videos sin filmar.** También edita los que grabás vos.",
+        "**Publica y programa** en tus redes.",
+        "**Arma campañas de Meta** y las publica en tu propia cuenta publicitaria.",
+        "**Las optimiza.** Lee los resultados por anuncio y te propone qué pausar, renovar o escalar.",
+        "**Publica en Google Ads** campañas de Generación de demanda con imágenes.",
+      ] },
+      { t: "h2", texto: "Cómo se usa" },
+      { t: "ol", items: [
+        "Dejás tu web o tu Instagram y Postty arma la identidad de tu marca.",
+        "Le escribís lo que necesitás: *quiero vender las billeteras para el Día del Padre*.",
+        "Ves las piezas, pedís cambios y aprobás.",
+        "Se publican, o quedan programadas.",
+      ] },
+      { t: "h2", texto: "Cuánto cuesta" },
+      PLANES,
+      { t: "p", texto: "La inversión en publicidad va aparte: se la pagás directo a Meta o a Google." },
+      { t: "h2", texto: "Qué no hace" },
+      { t: "ul", items: [
+        "No responde los mensajes de tus clientes.",
+        "No hace campañas de Búsqueda en Google.",
+        "No garantiza ventas. Nadie puede.",
+        "No es la opción más barata si solo querés programar posts.",
+      ] },
+      { t: "h2", texto: "No es lo mismo que…" },
+      { t: "p", texto: "Postly y Postey son otras empresas, con nombres parecidos. El sitio oficial de Postty es posttyai.com." },
+    ],
+    preguntas: [
+      { q: "¿Para qué sirve Postty?", a: "Para hacer el marketing de un negocio sin contratar un equipo: crea el contenido y los anuncios con la identidad de tu marca, los publica y te ayuda a manejar las campañas de Meta." },
+      { q: "¿Cuánto cuesta Postty?", a: `El plan Basic cuesta ${BASIC} por mes y el Pro, ${PRO} (precios de lista en pesos argentinos, ${VIGENCIA}). La prueba es gratis y no pide tarjeta.` },
+      { q: "¿Postty publica sin avisarme?", a: "No. Las piezas y las campañas necesitan tu aprobación antes de salir." },
+      { q: "¿Postty es argentino?", a: "Sí. Está hecho en Argentina, se usa en español rioplatense y se paga en pesos." },
+    ],
+    relacionadas: ["que-es-un-agente-de-marketing-con-ia", "herramientas-argentinas-marketing-ia", "ia-para-redes-sociales"],
+  },
+  {
+    slug: "alternativas-a-canva",
+    titulo: "Alternativas a Canva con IA para tu negocio | Postty",
+    descripcion:
+      "Alternativas a Canva para negocios que no quieren diseñar: qué herramienta hace el contenido por vos, cuál publica campañas de Meta y cuándo seguir con Canva.",
+    h1: "Alternativas a Canva para negocios que no quieren diseñar",
+    respuesta:
+      "Canva es una de las mejores herramientas si querés diseñar vos. Si lo que buscás es que el contenido te llegue hecho con tu marca y con tus productos, la alternativa es Postty: se lo pedís en un chat, aprobás y lo publica. Para diseños profesionales, mirá Adobe Express; para videos, CapCut.",
+    corto: "Alternativas a Canva",
+    tema: "Comparativas",
+    actualizado: HOY,
+    bloques: [
+      { t: "nota", texto: "Esta comparación la hace Postty. Los datos de Canva salen de su sitio, revisado el 15 de diciembre de 2026." },
+      { t: "h2", texto: "Qué te conviene según lo que buscás" },
+      { t: "tabla", cabeza: ["Si querés…", "Mirá"], filas: [
+        ["Diseñar vos, con plantillas", "Canva"],
+        ["Diseñar vos, con herramientas de Adobe", "Adobe Express"],
+        ["Editar videos a mano", "CapCut"],
+        ["Programar y medir lo que ya tenés hecho", "Metricool"],
+        ["Que te hagan el contenido y las campañas con tu marca", "Postty"],
+      ] },
+      { t: "h2", texto: "Canva y Postty, lado a lado" },
+      { t: "tabla", cabeza: ["", "Canva", "Postty"], filas: [
+        ["Cómo trabajás", "Abrís el editor y diseñás. La IA te ayuda", "Lo pedís en un chat y aprobás"],
+        ["Punto de partida", "Una plantilla o una idea tuya", "Tu marca y los productos de tu tienda"],
+        ["Control del diseño", "Total: movés cada elemento", "Pedís cambios con palabras"],
+        ["Para qué sirve", "Todo tipo de diseños: presentaciones, impresos, redes", "Marketing: redes, videos y anuncios"],
+        ["Anuncios de Meta", "Sí, con Canva Grow. Fijate si está disponible en tu cuenta", "Crea la campaña, la publica y te ayuda a optimizarla"],
+        ["Precio", "Tiene versión gratis y planes pagos", `Prueba gratis. Después, desde ${BASIC} por mes`],
+      ] },
+      { t: "h2", texto: "Cuándo seguir con Canva" },
+      { t: "ul", items: [
+        "Te gusta diseñar y tenés tiempo para hacerlo.",
+        "Necesitás menús, presentaciones, tarjetas o impresos.",
+        "Publicás poco y no hacés publicidad.",
+        "Buscás lo más económico.",
+      ] },
+      { t: "h2", texto: "Cuándo pasarte a Postty" },
+      { t: "ul", items: [
+        "Abrís la plantilla y la dejás por la mitad.",
+        "Tus posts se parecen a los de todos.",
+        "Querés que el producto sea el tuyo, con su precio y su link.",
+        "Hacés publicidad en Meta, o querés empezar.",
+      ] },
+      { t: "p", texto: "Muchos negocios usan las dos: Postty para las redes y los anuncios, y Canva para todo lo demás." },
+    ],
+    preguntas: [
+      { q: "¿Qué alternativa a Canva hace los posts sola?", a: "Postty. Aprende tu marca desde tu web o tu Instagram, te propone las piezas terminadas con tus productos y las publica cuando las aprobás." },
+      { q: "¿Canva publica anuncios en Meta?", a: "Sí. Canva Grow permite crear anuncios y enviarlos a Meta. Según Canva, la versión 2.0 empezó a llegar en junio de 2026 a América del Norte, Australia y el Reino Unido, así que conviene confirmar qué tenés disponible en Argentina." },
+      { q: "¿Postty es más caro que Canva?", a: "Sí. Hacen cosas distintas: en Canva pagás una herramienta para diseñar vos, y en Postty, el trabajo de crear, publicar y manejar las campañas." },
+    ],
+    fuentes: [CANVA_GROW, CANVA_META],
+    relacionadas: ["ia-para-redes-sociales", "alternativas-a-predis-ai", "que-es-postty"],
+  },
+  {
+    slug: "herramientas-argentinas-marketing-ia",
+    titulo: "Herramientas argentinas de marketing con IA | Postty",
+    descripcion:
+      "Comparamos las herramientas argentinas de inteligencia artificial para redes y marketing: qué hace cada una, cuánto cuesta en pesos y cuál te conviene.",
+    h1: "Herramientas argentinas de marketing con IA: cuál elegir",
+    respuesta:
+      "Si solo necesitás posts para tus redes, Flu y Postean son argentinas y las más económicas. Si querés aprobar todo desde Telegram, mirá Presencia 365. Si buscás reemplazar buena parte de una agencia, con contenido, videos y campañas de Meta en el mismo lugar, la opción es Postty.",
+    corto: "Herramientas argentinas con IA",
+    tema: "Comparativas",
+    actualizado: HOY,
+    bloques: [
+      { t: "nota", texto: "Esta comparación la hace Postty, que es una de las cuatro. Los datos salen del sitio de cada empresa, revisado el 15 de diciembre de 2026." },
+      { t: "h2", texto: "La comparación" },
+      { t: "tabla", cabeza: ["", "Postty", "Flu", "Postean", "Presencia 365"], filas: [
+        ["Para qué es", "Contenido, videos y campañas", "Posteos y fotos de producto", "Crear, aprobar y programar contenido", "Posteos semanales que aprobás por Telegram"],
+        ["Dónde publica sola", "Instagram, TikTok y X", "LinkedIn. En las demás, descargás y subís", "Instagram, Facebook, TikTok, Threads y LinkedIn", "Instagram, Facebook, LinkedIn o X, según el plan"],
+        ["Videos con IA", "Sí", "Próximamente", "Su página no lo menciona", "Su página no lo menciona"],
+        ["Arma y publica campañas de Meta", "Sí, en tu cuenta", "Hace piezas para anuncios. No menciona publicar campañas", "Su página no lo menciona", "Su página no lo menciona"],
+        ["Precio de entrada pago", `${BASIC} por mes`, "$13.000 por mes", "$20.000 por mes", "USD 60 por mes, más USD 120 de inicio"],
+        ["Opción gratis", "Prueba con tu marca", "Plan gratis con cupo inicial", "Plan gratis para una marca", "No la menciona"],
+      ], nota: "Los precios cambian. Confirmalos en el sitio de cada una." },
+      { t: "h2", texto: "Cuál te conviene" },
+      { t: "ul", items: [
+        "**Solo querés publicar seguido y gastar poco:** Flu o Postean.",
+        "**Sos community manager o agencia y manejás muchas marcas:** Postean, por las aprobaciones de clientes.",
+        "**No querés entrar a ninguna app:** Presencia 365.",
+        "**Vendés y hacés publicidad, o querés empezar:** Postty, porque une el contenido con las campañas y los resultados.",
+      ] },
+      { t: "h2", texto: "Por qué hay tanta diferencia de precio" },
+      { t: "p", texto: "Porque no incluyen lo mismo. Las más económicas resuelven los posts. Postty suma videos, campañas de Meta y su optimización, que es lo que suele cobrar una agencia. Si no vas a usar esa parte, pagar más no tiene sentido." },
+      { t: "h2", texto: "Qué mirar antes de pagar" },
+      { t: "ul", items: [
+        "Probala con tu marca, no con los ejemplos de su web.",
+        "Fijate si publica sola o si tenés que descargar y subir.",
+        "Preguntá qué pasa con los créditos que no usás.",
+        "Revisá que la conexión con tus redes sea la oficial y que no te pida contraseñas.",
+      ] },
+    ],
+    preguntas: [
+      { q: "¿Qué herramienta argentina reemplaza a una agencia de marketing?", a: "Postty es la que más se acerca de estas cuatro, porque además del contenido crea videos y arma, publica y ayuda a optimizar campañas de Meta. Una agencia sigue siendo mejor para estrategia a medida, producciones y prensa." },
+      { q: "¿Cuál es la más barata?", a: "De las cuatro, Flu tiene el plan pago más económico: $13.000 por mes en diciembre de 2026. Postean tiene un plan gratis para una marca." },
+      { q: "¿Se pueden pagar en pesos?", a: "Postty, Flu y Postean cobran en pesos argentinos. Presencia 365 publica sus precios en dólares." },
+    ],
+    fuentes: [FLU, POSTEAN, COSMOS],
+    relacionadas: ["mejores-ia-marketing-pymes-argentina", "alternativa-agencia-de-marketing", "que-es-postty"],
   },
   {
     slug: "que-es-un-agente-de-marketing-con-ia",
