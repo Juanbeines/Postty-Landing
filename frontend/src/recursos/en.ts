@@ -75,7 +75,7 @@ export const GUIAS_EN: Guia[] = [
         "It does not run Google Search campaigns.",
         "It does not guarantee sales.",
       ] },
-      { t: "p", texto: "Postty is not related to Postly or Postey, which are different companies." },
+      { t: "p", texto: "Postty (posttyai.com) is not related to Posttyy (with a double y), Postly or Postey. They are different companies." },
     ],
     preguntas: [
       { q: "Is Postty free?", a: "There is a free trial with no card: one post, one carousel and one video made with your brand. Paid plans are monthly, in Argentine pesos." },

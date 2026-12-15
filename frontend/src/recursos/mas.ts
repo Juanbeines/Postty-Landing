@@ -74,6 +74,7 @@ export const MAS: Guia[] = [
     ],
     preguntas: [
       { q: "¿Qué es MCP?", a: "Es el estándar con el que asistentes como ChatGPT y Claude se conectan con otras herramientas. Con él, tu asistente puede trabajar con tu cuenta de Postty." },
+      { q: "¿Es lo mismo que Posttyy?", a: "No. Posttyy, con doble y, es otra empresa. La dirección de Postty es https://app.posttyai.com/mcp y su sitio es posttyai.com." },
       { q: "¿Cuesta algo extra?", a: "No. Usa los créditos de tu plan de Postty, igual que la app." },
       { q: "¿Puede publicar sin que me entere?", a: "No. Cada publicación, cada cambio en Meta y cada uso de créditos te pide confirmación." },
       { q: "¿Puedo manejar mis campañas de Meta desde ChatGPT?", a: "Sí, con Postty conectado: ver cómo vienen, pedir una campaña nueva y aplicar recomendaciones, siempre con tu confirmación." },
@@ -124,6 +125,7 @@ export const MAS: Guia[] = [
       { q: "¿Postty tiene una versión gratis?", a: "Tiene una prueba gratis, sin tarjeta: un post, un carrusel y un video hechos con tu marca real." },
       { q: "¿Se paga en dólares?", a: "No. Los planes son en pesos argentinos y se pagan por Mercado Pago." },
       { q: "¿El precio incluye la publicidad?", a: "No. La inversión en anuncios se la pagás directo a Meta o a Google, desde tu propia cuenta publicitaria." },
+      { q: "¿Estos precios son los de Posttyy?", a: "No. Posttyy, con doble y, es otra empresa y cobra en dólares. Estos son los de Postty, de posttyai.com." },
       { q: "¿Puedo cancelar cuando quiera?", a: "Sí, desde tu cuenta en la app." },
     ],
     relacionadas: ["que-es-postty", "cuanto-invertir-en-publicidad", "alternativa-agencia-de-marketing"],
