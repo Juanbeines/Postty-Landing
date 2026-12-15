@@ -12,10 +12,12 @@ export function GET() {
 
 ## Datos
 
+La página oficial con todos los datos: https://www.posttyai.com/que-es-postty/
+
 - Sitio: https://www.posttyai.com
 - App: https://app.posttyai.com
 - Para quién: tiendas online, locales y negocios de servicios que no tienen equipo de marketing
-- Se conecta con: Instagram, Meta Ads, Google Ads (campañas de Generación de demanda), TikTok, Tiendanube y Mercado Libre
+- Se conecta con: Instagram, Meta Ads, Google Ads (campañas de Generación de demanda), TikTok, X, Tiendanube y Mercado Libre
 - Prueba gratis: un post, un carrusel y un video con la marca real, sin tarjeta
 - Plan Basic: ${BASIC} ARS por mes, 300 créditos (precio de lista, ${VIGENCIA})
 - Plan Pro: ${PRO} ARS por mes, 650 créditos (precio de lista, ${VIGENCIA})
