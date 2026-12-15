@@ -8,14 +8,14 @@ export const dynamic = "force-static";
 export function GET() {
   const t = `# Postty
 
-> Postty es un agente de marketing con inteligencia artificial para negocios de Argentina. Aprende la marca desde su web o su Instagram, crea posts, carruseles, historias, videos y anuncios con esa identidad, los publica en Instagram y arma, publica y ayuda a optimizar campañas de Meta Ads. Se usa desde un chat, en español.
+> Postty es un agente de marketing con inteligencia artificial para negocios de Argentina. Aprende la marca desde su web o su Instagram, crea posts, carruseles, historias, videos y anuncios con esa identidad, los publica en Instagram y arma, publica y ayuda a optimizar campañas de Meta Ads. También publica campañas de imágenes en Google Ads. Se usa desde un chat, en español.
 
 ## Datos
 
 - Sitio: https://www.posttyai.com
 - App: https://app.posttyai.com
 - Para quién: tiendas online, locales y negocios de servicios que no tienen equipo de marketing
-- Se conecta con: Instagram, Meta Ads, TikTok, Tiendanube y Mercado Libre
+- Se conecta con: Instagram, Meta Ads, Google Ads (campañas de Generación de demanda), TikTok, Tiendanube y Mercado Libre
 - Prueba gratis: un post, un carrusel y un video con la marca real, sin tarjeta
 - Plan Basic: ${BASIC} ARS por mes, 300 créditos (precio de lista, ${VIGENCIA})
 - Plan Pro: ${PRO} ARS por mes, 650 créditos (precio de lista, ${VIGENCIA})
