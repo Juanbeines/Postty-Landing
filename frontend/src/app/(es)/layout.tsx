@@ -80,7 +80,7 @@ export default function RootLayout({
           { "@type": "Person", name: "Juan Beines", jobTitle: "CEO" },
           { "@type": "Person", name: "Dario Soria", jobTitle: "CTO" },
         ],
-        sameAs: ["https://www.instagram.com/posttyai/", "https://x.com/Posttyai"],
+        sameAs: ["https://www.instagram.com/posttyai/", "https://x.com/Posttyai", "https://www.youtube.com/@PosttyAI"],
         contactPoint: {
           "@type": "ContactPoint",
           email: "soporte@posttyai.com",

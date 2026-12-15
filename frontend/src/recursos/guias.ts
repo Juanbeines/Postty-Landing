@@ -451,6 +451,7 @@ const BASE: Guia[] = [
         "Ves las piezas, pedís cambios y aprobás.",
         "Se publican, o quedan programadas.",
       ] },
+      { t: "p", texto: "Lo podés ver en video: [cómo crear posts para Instagram](https://www.youtube.com/watch?v=SGzmQ1-YWgs) y [cómo crear un video](https://www.youtube.com/watch?v=lYRw09BZXnU), en el [canal de Postty en YouTube](https://www.youtube.com/@PosttyAI)." },
       { t: "h2", texto: "Cuánto cuesta" },
       PLANES,
       { t: "p", texto: "La inversión en publicidad va aparte: se la pagás directo a Meta o a Google." },
