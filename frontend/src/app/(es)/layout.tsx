@@ -99,7 +99,7 @@ export default function RootLayout({
         description:
           "Agente de marketing con IA que crea ads y contenido para Meta Ads y Google Ads listos para publicar.",
         featureList: [
-          "Generación de ads con IA para Meta (Facebook e Instagram) y Google Ads (próximamente)",
+          "Generación de ads con IA para Meta (Facebook e Instagram) y Google Ads",
           "Análisis automático de la identidad de marca (Brand DNA)",
           "Creación de carruseles, posts, historias y UGC",
           "Edición y redimensión de creativos",

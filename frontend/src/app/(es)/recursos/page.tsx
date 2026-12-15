@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const TEMAS = ["Redes", "Publicidad", "Comparativas"] as const;
-const NOMBRE = { Redes: "Contenido para redes", Publicidad: "Campañas de Meta", Comparativas: "Comparaciones" };
+const NOMBRE = { Redes: "Contenido para redes", Publicidad: "Campañas y publicidad", Comparativas: "Para elegir bien" };
 
 export default function Page() {
   const jsonLd = {

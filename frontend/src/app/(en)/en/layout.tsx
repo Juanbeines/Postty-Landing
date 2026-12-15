@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RootDocument from "@/components/RootDocument";
+import { BASIC_VALOR, PRO_VALOR } from "@/recursos/precios";
 import "../../globals.css";
 
 /* English root layout — the /en/ copy of the site, served to US visitors
@@ -96,18 +97,17 @@ export default function EnglishRootLayout({
         description:
           "AI marketing agent that creates ready-to-publish ads and content for Meta Ads and Google Ads.",
         featureList: [
-          "AI ad generation for Meta (Facebook and Instagram) and Google Ads (coming soon)",
+          "AI ad generation for Meta (Facebook and Instagram) and Google Ads",
           "Automatic brand identity analysis (Brand DNA)",
           "Carousels, posts, stories and UGC",
           "Creative editing and resizing",
           "Campaign publishing on Meta Ads and Google Ads",
         ],
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-        },
+        offers: [
+          { "@type": "Offer", name: "Free trial", price: 0, priceCurrency: "ARS", availability: "https://schema.org/InStock" },
+          { "@type": "Offer", name: "Basic, per month", price: BASIC_VALOR, priceCurrency: "ARS", availability: "https://schema.org/InStock" },
+          { "@type": "Offer", name: "Pro, per month", price: PRO_VALOR, priceCurrency: "ARS", availability: "https://schema.org/InStock" },
+        ],
       },
       {
         "@type": "WebSite",
