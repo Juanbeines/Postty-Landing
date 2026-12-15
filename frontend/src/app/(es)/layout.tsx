@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RootDocument from "@/components/RootDocument";
+import { BASIC_VALOR, PRO_VALOR } from "@/recursos/precios";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -72,7 +73,14 @@ export default function RootLayout({
         url: "https://www.posttyai.com",
         logo: "https://www.posttyai.com/mascot.png",
         description:
-          "Postty es tu agente de marketing con IA. Creá contenido y campañas publicitarias profesionales para Meta y Google Ads en 5 minutos.",
+          "Postty es un agente de marketing con IA para negocios de Argentina. Creá contenido y campañas publicitarias profesionales para Meta y Google Ads en 5 minutos.",
+        alternateName: "Postty AI",
+        areaServed: "AR",
+        employee: [
+          { "@type": "Person", name: "Juan Beines", jobTitle: "CEO" },
+          { "@type": "Person", name: "Dario Soria", jobTitle: "CTO" },
+        ],
+        sameAs: ["https://www.instagram.com/posttyai/"],
         contactPoint: {
           "@type": "ContactPoint",
           email: "soporte@posttyai.com",
@@ -97,12 +105,11 @@ export default function RootLayout({
           "Edición y redimensión de creativos",
           "Publicación de campañas en Meta Ads y Google Ads",
         ],
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-        },
+        offers: [
+          { "@type": "Offer", name: "Prueba gratis", price: 0, priceCurrency: "ARS", availability: "https://schema.org/InStock" },
+          { "@type": "Offer", name: "Basic, por mes", price: BASIC_VALOR, priceCurrency: "ARS", availability: "https://schema.org/InStock" },
+          { "@type": "Offer", name: "Pro, por mes", price: PRO_VALOR, priceCurrency: "ARS", availability: "https://schema.org/InStock" },
+        ],
       },
       {
         "@type": "WebSite",

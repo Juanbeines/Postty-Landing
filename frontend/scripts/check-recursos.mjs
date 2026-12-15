@@ -1,0 +1,39 @@
+/* Control de las guías, sobre el HTML publicado (`npm run build` primero):
+   precios iguales a los de la landing, títulos y descripciones del largo que
+   se muestra, links internos que existen, y todo en el sitemap y llms.txt. */
+import { readFileSync, existsSync } from "node:fs";
+
+const fallas = [];
+const ok = (c, m) => c || fallas.push(m);
+const leer = (p) => readFileSync(p, "utf8");
+const guias = leer("src/recursos/guias.ts");
+const landing = leer("src/components/Landing.tsx");
+const precios = leer("src/recursos/precios.ts");
+const slugs = [...guias.matchAll(/^ {4}slug: "([^"]+)"/gm)].map((m) => m[1]);
+
+ok(slugs.length >= 10 && new Set(slugs).size === slugs.length, "slugs repetidos o faltantes");
+for (const [plan, nombre] of [["basic", "BASIC"], ["pro", "PRO"]]) {
+  const enLanding = landing.match(new RegExp(`${plan}: \\{\\s+monthly: \\{ list: "([^"]+)"[^}]*listValue: (\\d+)`));
+  const texto = precios.match(new RegExp(`${nombre} = "([^"]+)"`))?.[1];
+  const valor = precios.match(new RegExp(`${nombre}_VALOR = (\\d+)`))?.[1];
+  ok(enLanding && enLanding[1] === texto && enLanding[2] === valor, `el precio de ${nombre} no coincide con la landing`);
+}
+const sitemap = leer("out/sitemap.xml");
+const llms = leer("out/llms.txt");
+const desc = (h) => h.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+for (const s of ["recursos", ...slugs]) {
+  const archivo = `out/${s}/index.html`;
+  if (!existsSync(archivo)) { fallas.push(`falta ${archivo}`); continue; }
+  const h = leer(archivo);
+  const titulo = h.match(/<title>([^<]*)/)?.[1] ?? "";
+  ok(titulo.length > 25 && titulo.length <= 65, `${s}: título de ${titulo.length}`);
+  ok(desc(h).length > 70 && desc(h).length <= 185, `${s}: descripción de ${desc(h).length}`);
+  ok((h.match(/<h1[ >]/g) || []).length === 1, `${s}: tiene que haber un h1`);
+  ok(h.includes(`rel="canonical" href="https://www.posttyai.com/${s}/"`), `${s}: canonical`);
+  ok(sitemap.includes(`https://www.posttyai.com/${s}/`) && (s === "recursos" || llms.includes(`/${s}/`)), `${s}: falta en sitemap o llms`);
+  ok(!/\*\*|[«»]/.test(h.replace(/<script.*?<\/script>/gs, "")), `${s}: quedaron marcas o comillas angulares a la vista`);
+  for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(m[1]);
+  for (const [, href] of h.matchAll(/<a [^>]*href="(\/[^"#]*)/g)) ok(existsSync(`out${href}index.html`), `${s}: link roto ${href}`);
+}
+if (fallas.length) { console.error(fallas.join("\n")); process.exit(1); }
+console.log(`Guías bien: ${slugs.length}`);

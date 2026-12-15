@@ -1941,6 +1941,10 @@ export default function Landing() {
             <div>
               <p className="mb-2 font-medium text-[#0D1522]/40">{t.footer.resources}</p>
               <a href="#faq" className="block text-[#0D1522]/60 transition hover:text-[#0D1522]">FAQ</a>
+              {/* Las guías están sólo en español. */}
+              {locale === "es" && (
+                <a href="/recursos/" className="mt-1 block text-[#0D1522]/60 transition hover:text-[#0D1522]">Guías</a>
+              )}
             </div>
           </div>
         </div>

@@ -21,3 +21,14 @@ Lo que se muestra es lo que se cobra. La app cobra en pesos por Mercado Pago, as
 ## Idiomas
 
 El sitio se publica en español en `/` y en inglés en `/en/`. Son dos layouts raíz (`src/app/(es)` y `src/app/(en)/en`) que renderizan el mismo `src/components/Landing.tsx`. Cada componente tiene sus textos en un objeto `{ es, en }` y los elige con `useCopy` (`src/i18n/locale.tsx`). Si cambiás un texto en español, actualizá también el inglés.
+
+## Guías (/recursos/ y una URL por guía)
+
+Son públicas y están hechas para que Google y las IA (ChatGPT, Gemini, Claude, Grok) encuentren a Postty cuando alguien pregunta por contenido, automatización o campañas. No van en el menú: se llega por el pie, por buscadores y entre ellas.
+
+- El contenido vive en `frontend/src/recursos/guias.ts`. Una guía nueva es un objeto más en esa lista: la página, el índice, `sitemap.xml` y `llms.txt` salen solos.
+- Lo que ve la persona es lo mismo que lee el robot. Nunca texto escondido ni páginas distintas para robots.
+- Cada dato de Postty tiene que ser cierto en el producto hoy. Cada dato de otra empresa lleva fuente y fecha, y se dice que la comparación la hace Postty.
+- Nada de testimonios ni números de clientes sin su permiso.
+- Los precios están en `frontend/src/recursos/precios.ts` y tienen que coincidir con `PRICING_COPY`. `npm run build && npm run check:recursos` lo controla, junto con links, títulos y sitemap.
+- Al cambiar una guía, actualizar su fecha `actualizado`.
