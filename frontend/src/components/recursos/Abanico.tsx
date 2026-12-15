@@ -22,6 +22,13 @@ const PIEZAS: Record<Guia["tema"], Pieza[]> = {
     { src: ADS + "ad-07b.webp", alt: "Anuncio de café en grano hecho con Postty" },
     { src: ADS + "ad-04b.webp", alt: "Anuncio de una botella térmica hecho con Postty" },
   ],
+  Videos: [
+    { src: HERO + "sneaker-diseno.webp", alt: "Post de una marca de zapatillas hecho con Postty" },
+    { src: HERO + "beauty-rimel.webp", alt: "Historia de una marca de maquillaje hecha con Postty" },
+    { src: HERO + "perfume-lumina.webp", alt: "Post de un perfume hecho con Postty" },
+    { src: ADS + "ad-03b.webp", alt: "Anuncio de zapatillas hecho con Postty" },
+    { src: POSTS + "post-09.webp", alt: "Historia de una heladería hecha con Postty" },
+  ],
   Rubros: [
     { src: HERO + "beauty-rimel.webp", alt: "Historia de una marca de maquillaje hecha con Postty" },
     { src: ADS + "ad-05.webp", alt: "Anuncio de un jean hecho con Postty" },

@@ -9,7 +9,7 @@ const leer = (p) => readFileSync(p, "utf8");
 const deArchivo = (f) => [...leer(`src/recursos/${f}.ts`).matchAll(/^ {4}slug: "([^"]+)"/gm)].map((m) => m[1]);
 const landing = leer("src/components/Landing.tsx");
 const precios = leer("src/recursos/precios.ts");
-const slugs = [...["guias", "mas", "rubros"].flatMap(deArchivo), ...deArchivo("en").map((s) => `en/${s}`)];
+const slugs = [...["guias", "videos", "mas", "rubros"].flatMap(deArchivo), ...deArchivo("en").map((s) => `en/${s}`)];
 
 ok(slugs.length >= 10 && new Set(slugs).size === slugs.length, "slugs repetidos o faltantes");
 for (const [plan, nombre] of [["basic", "BASIC"], ["pro", "PRO"]]) {
