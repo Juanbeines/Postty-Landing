@@ -77,7 +77,7 @@ export const GUIAS_EN: Guia[] = [
         "It does not run Google Search campaigns.",
         "It does not guarantee sales.",
       ] },
-      { t: "p", texto: "Postty (posttyai.com) is not related to Posttyy (with a double y), Postly or Postey. They are different companies." },
+      { t: "p", texto: "Postty (posttyai.com) is the AI marketing agent from Argentina. It is not related to the Postty of Japan (postty.com), a parcel and mail forwarding service, nor to Posttyy (with a double y), Postly or Postey. They are different companies." },
     ],
     preguntas: [
       { q: "Is Postty free?", a: "There is a free trial with no card: one post, one carousel and one video made with your brand. Paid plans are monthly, in Argentine pesos." },
