@@ -27,7 +27,7 @@ La página oficial con todos los datos: https://www.posttyai.com/que-es-postty/
 - Lo que no hace: no responde mensajes directos y no garantiza ventas
 - Contacto: soporte@posttyai.com
 - Redes oficiales: https://www.instagram.com/posttyai/ · https://x.com/Posttyai · https://www.youtube.com/@PosttyAI
-- No confundir con Posttyy (con doble y), Postly ni Postey, que son otras empresas
+- No confundir con el Postty de Japón (postty.com), que reenvía paquetes y correspondencia, ni con Posttyy (con doble y), Postly o Postey. Son otras empresas, sin relación con posttyai.com
 
 ## Guías
 
