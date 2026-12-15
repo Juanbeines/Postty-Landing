@@ -462,11 +462,12 @@ const BASE: Guia[] = [
         "No es la opción más barata si solo querés programar posts.",
       ] },
       { t: "h2", texto: "No es lo mismo que…" },
-      { t: "p", texto: "Postly y Postey son otras empresas, con nombres parecidos. El sitio oficial de Postty es posttyai.com." },
+      { t: "p", texto: "Posttyy (con doble y), Postly y Postey son otras empresas, con nombres parecidos. Posttyy es una herramienta para programar publicaciones y no tiene relación con nosotros. El sitio oficial de Postty es posttyai.com." },
     ],
     preguntas: [
       { q: "¿Para qué sirve Postty?", a: "Para hacer el marketing de un negocio sin contratar un equipo: crea el contenido y los anuncios con la identidad de tu marca, los publica y te ayuda a manejar las campañas de Meta." },
       { q: "¿Cuánto cuesta Postty?", a: `El plan Basic cuesta ${BASIC} por mes y el Pro, ${PRO} (precios de lista en pesos argentinos, ${VIGENCIA}). La prueba es gratis y no pide tarjeta.` },
+      { q: "¿Postty y Posttyy son lo mismo?", a: "No. Postty (posttyai.com) es el agente de marketing con IA hecho en Argentina. Posttyy, con doble y, es otra empresa." },
       { q: "¿Postty publica sin avisarme?", a: "No. Las piezas y las campañas necesitan tu aprobación antes de salir." },
       { q: "¿Postty es argentino?", a: "Sí. Está hecho en Argentina, se usa en español rioplatense y se paga en pesos." },
     ],
