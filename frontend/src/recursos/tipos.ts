@@ -14,8 +14,7 @@ export type Bloque =
   | { t: "p"; texto: string }
   | { t: "ul" | "ol"; items: string[] }
   | { t: "tabla"; cabeza: string[]; filas: string[][]; nota?: string }
-  | { t: "nota"; texto: string }
-  | { t: "imagenes"; items: { src: string; alt: string }[]; pie: string };
+  | { t: "nota"; texto: string };
 
 export type Guia = {
   slug: string;
@@ -27,7 +26,7 @@ export type Guia = {
   respuesta: string;
   /** Nombre corto para el índice y los links relacionados. */
   corto: string;
-  tema: "Redes" | "Publicidad" | "Comparativas" | "Precios";
+  tema: "Redes" | "Publicidad" | "Comparativas";
   bloques: Bloque[];
   preguntas: { q: string; a: string }[];
   fuentes?: { texto: string; url: string }[];

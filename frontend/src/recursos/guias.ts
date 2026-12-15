@@ -2,7 +2,6 @@ import { BASIC, PRO, VIGENCIA } from "./precios";
 import type { Guia } from "./tipos";
 
 const HOY = "2026-12-15";
-const P = "/creatives-v3/posts/";
 const PREDIS = { texto: "Predis.ai: planes y precios", url: "https://predis.ai/pricing/" };
 const METRICOOL = { texto: "Metricool: planes y precios", url: "https://metricool.com/pricing/" };
 const ADCREATIVE = { texto: "AdCreative.ai: sitio oficial", url: "https://www.adcreative.ai/" };
@@ -43,11 +42,6 @@ export const GUIAS: Guia[] = [
     tema: "Redes",
     actualizado: HOY,
     bloques: [
-      { t: "imagenes", items: [
-        { src: P + "post-04.webp", alt: "Historia de una panadería hecha con Postty: medialunas con la pregunta ¿de manteca o de grasa?" },
-        { src: "/hero-posts/sneaker-diseno.webp", alt: "Post de una marca de zapatillas hecho con Postty" },
-        { src: P + "post-09.webp", alt: "Historia de una heladería hecha con Postty: dos helados y una votación" },
-      ], pie: "Piezas hechas con Postty." },
       { t: "h2", texto: "Qué tiene que hacer una buena IA para redes" },
       { t: "p", texto: "Generar una imagen linda es la parte fácil. Lo que hace que el contenido sirva para un negocio es lo demás:" },
       { t: "ul", items: [
@@ -142,11 +136,6 @@ export const GUIAS: Guia[] = [
     tema: "Publicidad",
     actualizado: HOY,
     bloques: [
-      { t: "imagenes", items: [
-        { src: "/creatives-v3/ads/ad-01b.webp", alt: "Anuncio de un mate hecho con Postty" },
-        { src: "/creatives-v3/ads/ad-03b.webp", alt: "Anuncio de zapatillas hecho con Postty" },
-        { src: "/creatives-v3/ads/ad-07b.webp", alt: "Anuncio de café en grano hecho con Postty" },
-      ], pie: "Anuncios hechos con Postty." },
       { t: "h2", texto: "Las cuatro partes de una campaña" },
       { t: "tabla", cabeza: ["Parte", "Meta Advantage+", "Postty"], filas: [
         ["Crear los anuncios", "Varía lo que vos subís", "Los crea con tu marca, tus productos y distintos ángulos de venta"],

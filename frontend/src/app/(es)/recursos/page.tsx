@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SITIO, urlGuia } from "@/components/recursos/GuiaPage";
-import Marco from "@/components/recursos/Marco";
+import Abanico from "@/components/recursos/Abanico";
+import Marco, { VIDRIO } from "@/components/recursos/Marco";
 import { GUIAS } from "@/recursos/guias";
 
 const TITULO = "Guías de marketing con IA para tu negocio | Postty";
@@ -30,16 +31,19 @@ export default function Page() {
   return (
     <Marco origen="indice">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto w-full max-w-5xl px-5 pt-14 sm:pt-20">
-        <h1 className="font-heading text-balance text-[36px] font-semibold leading-[1.08] tracking-tight sm:text-[52px]">Guías de marketing con IA</h1>
-        <p className="mt-4 max-w-2xl text-[18px] leading-relaxed text-[#0D1522]/70">Cómo hacer el contenido de tus redes y tus campañas de Meta con inteligencia artificial, sin vueltas.</p>
+      <section className="px-5 pt-32 text-center sm:pt-40">
+        <h1 className="font-heading text-balance text-[38px] font-semibold leading-[1.06] tracking-tight sm:text-[60px]">Guías de marketing con IA</h1>
+        <p className="mx-auto mt-4 max-w-xl text-balance text-[17px] leading-relaxed text-[#0D1522]/65 sm:text-lg">Cómo hacer el contenido de tus redes y tus campañas de Meta con inteligencia artificial.</p>
+        <Abanico tema="Redes" />
+      </section>
+      <div className="mx-auto w-full max-w-5xl px-4 pt-14 sm:px-6">
         {TEMAS.map((t) => (
-          <section key={t} className="mt-12">
-            <h2 className="font-heading text-[22px] font-semibold tracking-tight">{NOMBRE[t]}</h2>
-            <ul className="mt-4 grid gap-4 md:grid-cols-2">
+          <section key={t} className="pt-12">
+            <h2 className="font-heading text-center text-2xl font-semibold tracking-tight sm:text-3xl">{NOMBRE[t]}</h2>
+            <ul className="mt-6 flex flex-wrap justify-center gap-4">
               {GUIAS.filter((g) => g.tema === t).map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/${g.slug}/`} className="block h-full rounded-3xl bg-white p-6 shadow-[0_2px_18px_rgba(13,21,34,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(13,21,34,0.1)]">
+                <li key={g.slug} className="w-full md:w-[calc(50%-0.5rem)]">
+                  <Link href={`/${g.slug}/`} className={`block h-full p-6 transition hover:-translate-y-0.5 hover:bg-white/80 ${VIDRIO}`}>
                     <span className="font-heading block text-balance text-lg font-semibold leading-snug">{g.h1}</span>
                     <span className="mt-2 block text-[15px] leading-relaxed text-[#0D1522]/65">{g.descripcion}</span>
                   </Link>

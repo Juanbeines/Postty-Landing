@@ -4,8 +4,9 @@ import type { ReactNode } from "react";
 import { guiaPorSlug } from "@/recursos/guias";
 import { inline, plano } from "@/recursos/texto";
 import type { Bloque, Guia } from "@/recursos/tipos";
+import Abanico from "./Abanico";
 import CtaPrueba from "./CtaPrueba";
-import Marco from "./Marco";
+import Marco, { VIDRIO } from "./Marco";
 
 export const SITIO = "https://www.posttyai.com";
 export const urlGuia = (slug: string) => `${SITIO}/${slug}/`;
@@ -23,7 +24,7 @@ function Tabla({ b }: { b: Extract<Bloque, { t: "tabla" }> }) {
   return (
     <figure className="my-7">
       {/* En la compu, tabla. En el celular, una ficha por fila: sin deslizar al costado. */}
-      <div className="overflow-hidden rounded-2xl bg-white shadow-[0_2px_18px_rgba(13,21,34,0.06)]">
+      <div className="overflow-hidden rounded-2xl bg-white/75 shadow-[0_2px_18px_rgba(13,21,34,0.05)]">
         <table className="block w-full border-collapse text-left text-[15px] leading-snug md:table">
           <thead className="hidden md:table-header-group">
             <tr className="bg-[#0D1522]/[0.04]">
@@ -73,18 +74,7 @@ function pintar(b: Bloque, i: number): ReactNode {
         </ol>
       );
     case "nota":
-      return <p key={i} className="my-7 rounded-2xl bg-[#D6F951]/30 px-5 py-4 text-[15.5px] leading-relaxed text-[#0D1522]/80">{inline(b.texto)}</p>;
-    case "imagenes":
-      return (
-        <figure key={i} className="my-8">
-          <div className="grid grid-cols-3 gap-3 sm:gap-4">
-            {b.items.map((im, j) => (
-              <Image key={j} src={im.src} alt={im.alt} width={400} height={711} className="aspect-[9/16] w-full rounded-2xl object-cover shadow-[0_10px_30px_-12px_rgba(13,21,34,0.3)]" />
-            ))}
-          </div>
-          <figcaption className="mt-3 text-[13.5px] text-[#0D1522]/55">{b.pie}</figcaption>
-        </figure>
-      );
+      return <p key={i} className="my-7 rounded-2xl bg-[#D6F951]/40 px-5 py-4 text-[15.5px] leading-relaxed text-[#0D1522]/80">{inline(b.texto)}</p>;
     case "tabla":
       return <Tabla key={i} b={b} />;
   }
@@ -132,55 +122,60 @@ export default function GuiaPage({ guia }: { guia: Guia }) {
   return (
     <Marco origen={guia.slug}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <article className="mx-auto w-full max-w-[760px] px-5 pt-12 text-[17px] leading-[1.7] text-[#0D1522]/80 sm:pt-16">
-        <nav aria-label="Ruta" className="text-sm text-[#0D1522]/50">
-          <Link href="/" className="hover:text-[#0D1522]">Inicio</Link> / <Link href="/recursos/" className="hover:text-[#0D1522]">Guías</Link>
-        </nav>
-        <h1 className="font-heading mt-4 text-balance text-[34px] font-semibold leading-[1.1] tracking-tight text-[#0D1522] sm:text-[46px]">{guia.h1}</h1>
-        <p className="mt-4 text-sm text-[#0D1522]/50">Por el equipo de Postty · Actualizado el <time dateTime={guia.actualizado}>{fechaLarga(guia.actualizado)}</time></p>
-
-        <section aria-label="Respuesta corta" className="mt-8 rounded-3xl bg-white p-6 shadow-[0_4px_30px_rgba(13,21,34,0.07)] sm:p-8">
-          <p className="text-[13.5px] font-semibold text-[#0B63D6]">La respuesta corta</p>
-          <p className="mt-2 text-[17.5px] leading-[1.65] text-[#0D1522]/90">{guia.respuesta}</p>
+      <article>
+        <section className="px-5 pt-32 text-center sm:pt-40">
+          <h1 className="font-heading mx-auto max-w-[840px] text-balance text-[34px] font-semibold leading-[1.08] tracking-tight sm:text-[54px]">{guia.h1}</h1>
+          <p className="mt-4 text-sm text-[#0D1522]/55">Por el equipo de Postty · <time dateTime={guia.actualizado}>{fechaLarga(guia.actualizado)}</time></p>
+          <div className="mt-7"><CtaPrueba origen={`${guia.slug}_hero`} /></div>
+          <Abanico tema={guia.tema} />
         </section>
 
-        {guia.bloques.map(pintar)}
-
-        <h2 className="font-heading mb-5 mt-14 text-[24px] font-semibold tracking-tight text-[#0D1522] sm:text-[28px]">Preguntas frecuentes</h2>
-        <div className="space-y-7">
-          {guia.preguntas.map((p) => (
-            <div key={p.q}>
-              <h3 className="font-heading text-lg font-semibold text-[#0D1522]">{p.q}</h3>
-              <p className="mt-1.5">{inline(p.a)}</p>
+        <div className="mx-auto w-full max-w-[820px] px-4 text-[17px] leading-[1.7] text-[#0D1522]/80 sm:px-6">
+          <section aria-label="Respuesta corta" className="relative mt-24 sm:mt-28">
+            <Image src="/mascot.png" alt="" width={120} height={120} className="absolute -top-[68px] left-1/2 -translate-x-1/2 drop-shadow-xl" />
+            <div className={`relative p-6 sm:p-9 ${VIDRIO}`}>
+              <h2 className="font-heading text-center text-xl font-semibold text-[#0D1522] sm:text-2xl">La respuesta corta</h2>
+              <p className="mt-3 text-[17.5px] leading-[1.65] text-[#0D1522]/85">{guia.respuesta}</p>
             </div>
-          ))}
-        </div>
+          </section>
 
-        <aside className="mt-14 rounded-3xl p-7 text-center sm:p-10" style={{ background: "linear-gradient(135deg, #E3F1FF 0%, #E9FBFF 55%, #F3FDCB 100%)" }}>
-          <p className="font-heading text-balance text-[25px] font-semibold leading-tight tracking-tight text-[#0D1522] sm:text-[30px]">Mirá qué hace Postty con tu marca</p>
-          <p className="mx-auto mt-2 max-w-md text-balance text-base text-[#0D1522]/70">Un post, un carrusel y un video gratis. Sin tarjeta y sin conectar ninguna cuenta.</p>
-          <CtaPrueba origen={guia.slug} className="mt-6" />
-        </aside>
+          <div className={`mt-6 px-6 pb-9 pt-1 sm:px-10 sm:pb-12 [&>h2:first-child]:mt-9 ${VIDRIO}`}>{guia.bloques.map(pintar)}</div>
 
-        {guia.fuentes && (
-          <section className="mt-12 text-[14.5px] text-[#0D1522]/60">
-            <h2 className="font-semibold text-[#0D1522]">Fuentes</h2>
-            <ul className="mt-2 space-y-1">
-              {guia.fuentes.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noopener" className="underline decoration-[#0D1522]/20 underline-offset-4 hover:text-[#0D1522]">{f.texto}</a></li>)}
+          <section className="mx-auto max-w-2xl pt-20">
+            <h2 className="font-heading text-center text-2xl font-semibold text-[#0D1522] sm:text-3xl">Preguntas frecuentes</h2>
+            <div className="mt-8">
+              {guia.preguntas.map((p) => (
+                <details key={p.q} className="group border-b border-[#0D1522]/10">
+                  <summary className="font-heading flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[16px] font-semibold leading-snug text-[#0D1522] [&::-webkit-details-marker]:hidden">
+                    <h3>{p.q}</h3>
+                    <span aria-hidden className="shrink-0 text-xl text-[#1881F1] transition-transform duration-300 group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="pb-5 text-[15.5px] leading-relaxed text-[#0D1522]/70">{inline(p.a)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section className="pt-20">
+            <h2 className="font-heading text-center text-2xl font-semibold text-[#0D1522]">Seguí leyendo</h2>
+            <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
+              {relacionadas.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/${g.slug}/`} className="inline-flex rounded-full border border-white/70 bg-white/55 px-5 py-3 text-[15px] font-medium leading-snug text-[#0D1522]/80 shadow-[0_6px_24px_rgba(13,21,34,0.07),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl transition hover:bg-white/80 hover:text-[#0D1522]">{g.corto}</Link>
+                </li>
+              ))}
             </ul>
           </section>
-        )}
 
-        <section className="mt-12">
-          <h2 className="font-heading text-lg font-semibold text-[#0D1522]">Seguí leyendo</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-            {relacionadas.map((g) => (
-              <li key={g.slug}>
-                <Link href={`/${g.slug}/`} className="flex h-full items-center rounded-2xl bg-white px-5 py-4 text-[15px] font-medium leading-snug text-[#0D1522] shadow-[0_2px_14px_rgba(13,21,34,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(13,21,34,0.1)]">{g.corto}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+          {guia.fuentes && (
+            <section className="pt-12 text-center text-[14px] text-[#0D1522]/60">
+              <h2 className="font-semibold text-[#0D1522]/80">Fuentes</h2>
+              <ul className="mt-2 space-y-1">
+                {guia.fuentes.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noopener" className="underline decoration-[#0D1522]/20 underline-offset-4 hover:text-[#0D1522]">{f.texto}</a></li>)}
+              </ul>
+            </section>
+          )}
+        </div>
       </article>
     </Marco>
   );
