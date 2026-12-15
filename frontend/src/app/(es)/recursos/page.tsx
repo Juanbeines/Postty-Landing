@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   openGraph: { title: TITULO, description: DESCRIPCION, url: URL, siteName: "Postty", locale: "es_AR", type: "website", images: ["https://www.posttyai.com/og-image.png"] },
 };
 
-const TEMAS = ["Redes", "Publicidad", "Comparativas"] as const;
-const NOMBRE = { Redes: "Contenido para redes", Publicidad: "Campañas y publicidad", Comparativas: "Para elegir bien" };
+const TEMAS = ["Redes", "Publicidad", "Rubros", "Comparativas"] as const;
+const NOMBRE = { Redes: "Contenido para redes", Publicidad: "Campañas y publicidad", Rubros: "Según tu negocio", Comparativas: "Para elegir bien" };
 
 export default function Page() {
   const jsonLd = {

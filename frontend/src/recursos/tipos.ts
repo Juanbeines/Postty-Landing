@@ -16,6 +16,8 @@ export type Bloque =
   | { t: "tabla"; cabeza: string[]; filas: string[][]; nota?: string }
   | { t: "nota"; texto: string };
 
+export type Idioma = "es" | "en";
+
 export type Guia = {
   slug: string;
   /** <title>, hasta ~60 caracteres. */
@@ -26,7 +28,7 @@ export type Guia = {
   respuesta: string;
   /** Nombre corto para el índice y los links relacionados. */
   corto: string;
-  tema: "Redes" | "Publicidad" | "Comparativas";
+  tema: "Redes" | "Publicidad" | "Comparativas" | "Rubros";
   bloques: Bloque[];
   preguntas: { q: string; a: string }[];
   fuentes?: { texto: string; url: string }[];

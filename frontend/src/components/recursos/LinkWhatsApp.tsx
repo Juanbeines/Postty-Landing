@@ -2,16 +2,17 @@
 
 import { trackEvent } from "@/lib/pixel";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import type { Idioma } from "@/recursos/tipos";
 
 /** WhatsApp de la cabecera y del pie, con el mismo evento que en la landing. */
-export default function LinkWhatsApp({ lugar }: { lugar: "cabecera" | "pie" }) {
+export default function LinkWhatsApp({ lugar, idioma = "es" }: { lugar: "cabecera" | "pie"; idioma?: Idioma }) {
   const pie = lugar === "pie";
   return (
     <a
-      href={buildWhatsAppUrl("es")}
+      href={buildWhatsAppUrl(idioma)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Escribinos por WhatsApp"
+      aria-label={idioma === "en" ? "Message us on WhatsApp" : "Escribinos por WhatsApp"}
       onClick={() => trackEvent("Lead", { content_name: pie ? "recursos_footer_whatsapp" : "recursos_header_whatsapp", content_category: "contacto_whatsapp" })}
       className={pie
         ? "inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/45 px-4 py-2 text-sm font-medium text-[#0D1522] shadow-[0_2px_12px_rgba(13,21,34,0.05),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl backdrop-saturate-150 transition hover:bg-white/65"
