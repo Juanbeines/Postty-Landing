@@ -64,61 +64,6 @@ export const HUECOS: Guia[] = [
     relacionadas: ["crear-videos-con-ia-desde-una-foto", "crear-contenido-con-ia", "marketing-para-ecommerce-con-ia"],
   },
   {
-    slug: "generador-de-anuncios-con-ia",
-    titulo: "Generador de anuncios con IA: cómo usarlo bien | Postty",
-    descripcion:
-      "Qué es un generador de anuncios con IA, qué creativos conviene pedir, ocho ángulos para probar con ejemplos y cómo pasar de la imagen a una campaña que funcione.",
-    h1: "Generador de anuncios con IA: qué pedirle y cómo elegir",
-    respuesta:
-      "Un generador de anuncios con IA crea imágenes, videos y textos publicitarios a partir de tu producto. La diferencia está en lo que pasa después: algunos te dan el archivo y otros publican la campaña. Postty hace las dos cosas. Crea los creativos con tu marca y los publica en tu cuenta de Meta cuando los aprobás.",
-    corto: "Generador de anuncios con IA",
-    tema: "Publicidad",
-    actualizado: HOY,
-    bloques: [
-      { t: "h2", texto: "Dos tipos de generador" },
-      { t: "tabla", cabeza: ["", "Solo crea la pieza", "Crea y publica"], filas: [
-        ["Qué recibís", "Una imagen o un video", "La campaña armada en tu cuenta"],
-        ["Quién elige el público", "Vos, en el administrador de anuncios", "Te lo propone y lo ajustás"],
-        ["Quién mira los resultados", "Vos", "La herramienta te dice qué cambiar"],
-        ["Ejemplos", "AdCreative.ai, Canva, Photoroom", "Postty, Adwize, AdAmigo"],
-      ] },
-      { t: "h2", texto: "Ocho ángulos para pedir" },
-      { t: "p", texto: "Pedir diez anuncios iguales con otro fondo no sirve. Pedí motivos distintos para comprar. Con una mochila de ejemplo:" },
-      { t: "tabla", cabeza: ["Ángulo", "El anuncio"], filas: [
-        ["Problema", "*La notebook, el mate y la muda. Todo en la misma mochila*"],
-        ["Detalle", "*El cierre que no se traba*"],
-        ["Comparación", "*Una de $40.000 por año, o esta por cinco*"],
-        ["Objeción", "*Sí, entra como equipaje de mano*"],
-        ["Uso", "*De la oficina a la cancha*"],
-        ["Prueba", "Una reseña real, tal cual"],
-        ["Regalo", "*Para el que nunca sabe qué quiere*"],
-        ["Oferta", "*20% hasta el domingo*, si es verdad"],
-      ] },
-      { t: "h2", texto: "Cómo leer lo que pasó" },
-      { t: "ul", items: [
-        "Un anuncio se queda con casi toda la plata: es normal en Meta. Mirá si también trae ventas.",
-        "Ninguno funciona: el problema suele estar en la oferta o en la página, no en el diseño.",
-        "El mejor se gasta: hacé otro con el mismo ángulo y otra escena.",
-      ] },
-      { t: "h2", texto: "Cinco controles antes de publicar" },
-      { t: "ol", items: [
-        "El producto es igual al que vendés.",
-        "El precio y la promo existen en la página.",
-        "El texto se lee en un celular.",
-        "El link lleva al producto, no al inicio.",
-        "No promete algo que Meta rechaza: plata, curas o cambios físicos.",
-      ] },
-      { t: "h2", texto: "Cuánto cuesta" },
-      PLANES,
-    ],
-    preguntas: [
-      { q: "¿Cuál es el mejor generador de anuncios con IA en español?", a: "Si además de la pieza querés la campaña publicada y optimizada, en español de Argentina y en pesos, Postty. Si solo necesitás la imagen, AdCreative.ai o Canva." },
-      { q: "¿Los anuncios hechos con IA funcionan?", a: "Pueden funcionar igual que los otros. Lo que decide es el ángulo, la oferta y que el producto se vea real. Probá varios y mirá los números." },
-      { q: "¿Cuántos creativos necesito por campaña?", a: "Para un negocio chico, entre 3 y 5 con ángulos distintos. Más piezas con poco presupuesto no llegan a mostrarse." },
-    ],
-    relacionadas: ["ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "anuncios-en-video-con-ia", "cuanto-invertir-en-publicidad"],
-  },
-  {
     slug: "inteligencia-artificial-para-emprendedores",
     titulo: "Inteligencia artificial para emprendedores y pymes | Postty",
     descripcion:
@@ -264,6 +209,6 @@ export const HUECOS: Guia[] = [
       { q: "¿Qué IA arma un calendario de contenido?", a: "ChatGPT te arma la lista de temas. Postty arma la lista, crea las piezas con tu marca y las programa." },
       { q: "¿Con cuánta anticipación lo armo?", a: "Dos semanas alcanzan para lo habitual. Para fechas fuertes, un mes." },
     ],
-    relacionadas: ["ideas-de-contenido-para-instagram", "contenido-automatico-para-redes", "fechas-comerciales-argentina-2027"],
+    relacionadas: ["ideas-de-contenido-para-instagram", "ia-para-redes-sociales", "fechas-comerciales-argentina-2027"],
   },
 ];

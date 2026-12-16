@@ -127,7 +127,7 @@ export const RUBROS: Guia[] = [
       { q: "¿Sirve si solo tengo Instagram?", a: "Sí. Postty puede aprender tu marca desde tu Instagram, sin página web." },
       PREGUNTA_PRECIO,
     ],
-    relacionadas: ["ideas-de-contenido-para-instagram", "cuanto-invertir-en-publicidad", "automatizar-instagram"],
+    relacionadas: ["ideas-de-contenido-para-instagram", "cuanto-invertir-en-publicidad", "ia-para-redes-sociales"],
   },
   {
     slug: "ia-para-peluquerias-y-estetica",
@@ -276,7 +276,7 @@ export const RUBROS: Guia[] = [
       { q: "¿Qué publica una inmobiliaria además de propiedades?", a: "Requisitos para alquilar, diferencias entre boleto y escritura, el barrio, operaciones cerradas y avances de obra. Es lo que construye confianza antes de la búsqueda." },
       PREGUNTA_PRECIO,
     ],
-    relacionadas: ["ia-para-estudios-profesionales", "automatizar-instagram", "videos-con-ia-para-instagram-y-tiktok"],
+    relacionadas: ["ia-para-estudios-profesionales", "ia-para-redes-sociales", "videos-para-mi-marca"],
   },
   {
     slug: "ia-para-gimnasios-y-deportes",
@@ -324,7 +324,7 @@ export const RUBROS: Guia[] = [
       { q: "¿La IA sirve para un club de pádel?", a: "Sí: para avisar turnos libres, comunicar torneos, dar consejos de juego y mostrar los productos de la tienda." },
       PREGUNTA_PRECIO,
     ],
-    relacionadas: ["cuanto-invertir-en-publicidad", "videos-con-ia-para-instagram-y-tiktok", "automatizar-campanas-meta"],
+    relacionadas: ["cuanto-invertir-en-publicidad", "videos-para-mi-marca", "automatizar-campanas-meta"],
   },
   {
     slug: "ia-para-estudios-profesionales",

@@ -28,5 +28,85 @@
     "target": "/en/terms/",
     "status": "302",
     "condition": "<US>"
+  },
+  {
+    "source": "/automatizar-instagram",
+    "target": "/ia-para-redes-sociales/",
+    "status": "301"
+  },
+  {
+    "source": "/automatizar-instagram/",
+    "target": "/ia-para-redes-sociales/",
+    "status": "301"
+  },
+  {
+    "source": "/contenido-automatico-para-redes",
+    "target": "/ia-para-redes-sociales/",
+    "status": "301"
+  },
+  {
+    "source": "/contenido-automatico-para-redes/",
+    "target": "/ia-para-redes-sociales/",
+    "status": "301"
+  },
+  {
+    "source": "/herramientas-argentinas-marketing-ia",
+    "target": "/mejores-ia-marketing-pymes-argentina/",
+    "status": "301"
+  },
+  {
+    "source": "/herramientas-argentinas-marketing-ia/",
+    "target": "/mejores-ia-marketing-pymes-argentina/",
+    "status": "301"
+  },
+  {
+    "source": "/reemplazar-agencia-de-marketing-con-ia",
+    "target": "/alternativa-agencia-de-marketing/",
+    "status": "301"
+  },
+  {
+    "source": "/reemplazar-agencia-de-marketing-con-ia/",
+    "target": "/alternativa-agencia-de-marketing/",
+    "status": "301"
+  },
+  {
+    "source": "/generador-de-anuncios-con-ia",
+    "target": "/ia-que-crea-y-publica-anuncios-de-facebook-e-instagram/",
+    "status": "301"
+  },
+  {
+    "source": "/generador-de-anuncios-con-ia/",
+    "target": "/ia-que-crea-y-publica-anuncios-de-facebook-e-instagram/",
+    "status": "301"
+  },
+  {
+    "source": "/videos-con-ia-para-instagram-y-tiktok",
+    "target": "/videos-para-mi-marca/",
+    "status": "301"
+  },
+  {
+    "source": "/videos-con-ia-para-instagram-y-tiktok/",
+    "target": "/videos-para-mi-marca/",
+    "status": "301"
+  },
+  {
+    "source": "/alternativas-a-canva",
+    "target": "/alternativas-a-metricool/",
+    "status": "301"
+  },
+  {
+    "source": "/alternativas-a-canva/",
+    "target": "/alternativas-a-metricool/",
+    "status": "301"
+  },
+  {
+    "source": "/alternativas-a-predis-ai",
+    "target": "/alternativas-a-metricool/",
+    "status": "301"
+  },
+  {
+    "source": "/alternativas-a-predis-ai/",
+    "target": "/alternativas-a-metricool/",
+    "status": "301"
   }
 ]
