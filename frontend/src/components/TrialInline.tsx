@@ -24,8 +24,9 @@ type Paso = 'inicio' | 'marca' | 'canal' | 'listo' | 'usada';
 const BARRA =
   'relative flex items-center h-[52px] rounded-full bg-white/80 shadow-[0_4px_16px_rgba(13,21,34,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] border border-white/80';
 
-export default function TrialInline({ titulo, sub }: { titulo: string; sub: string }) {
-  const [paso, setPaso] = useState<Paso>('inicio');
+/** `abierto`: arranca con los dos campos a la vista, sin el botón previo. */
+export default function TrialInline({ titulo, sub, abierto = false }: { titulo: string; sub: string; abierto?: boolean }) {
+  const [paso, setPaso] = useState<Paso>(abierto ? 'marca' : 'inicio');
   const [ig, setIg] = useState('');
   const [webTexto, setWebTexto] = useState('');
   const [marca, setMarca] = useState<string | null>(null);
@@ -38,8 +39,9 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
   // Cada toque en la prueba reinicia el contador del regalo: no aparece
   // mientras la hace ni al toque de terminarla.
   useEffect(() => {
-    if (paso !== 'inicio') pausarRegalo();
-  }, [paso, ig, webTexto]);
+    // Con los campos abiertos de entrada, cuenta recién cuando la persona escribe.
+    if (paso !== 'inicio' && !(abierto && paso === 'marca' && !ig && !webTexto)) pausarRegalo();
+  }, [paso, ig, webTexto, abierto]);
 
   const siguiente = async (e: FormEvent) => {
     e.preventDefault();

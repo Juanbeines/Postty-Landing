@@ -29,7 +29,6 @@ type Light = "top" | "left" | "right";
 const LIGHTS: [string, Light][] = [
   ["inicio", "top"],
   ["como-funciona", "left"],
-  ["probalo", "left"],
   ["creativos", "right"],
   ["plataformas", "left"],
   ["pricing", "top"],

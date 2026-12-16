@@ -315,3 +315,14 @@ html[data-oscuro] .regalo-cartel {
 html[data-oscuro] .cabecera svg {
   fill: #fff;
 }
+
+/* Las burbujas del chat de «¿Cómo funciona?» entran de a una. */
+.burbuja {
+  animation: burbuja 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+@keyframes burbuja {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}

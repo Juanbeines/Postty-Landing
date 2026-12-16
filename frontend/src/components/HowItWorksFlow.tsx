@@ -141,7 +141,7 @@ const LATAM_ONLY = new Set(["mercadolibre", "tiendanube"]);
 /* `outputs` follows OUTPUTS order. */
 const COPY = {
   es: {
-    title: "Probalo con tu marca",
+    title: "Cómo funciona",
     sub: "De tu producto o servicio a cientos de piezas y campañas publicitarias",
     stepIn: "Conectás Postty con tu tienda y redes",
     stepOut: "Postty optimiza tus redes y campañas",
@@ -150,7 +150,7 @@ const COPY = {
     outputs: ["Campañas en Meta", "Posts para feed", "Videos UGC", "Ads profesionales"],
   },
   en: {
-    title: "Try it with your brand",
+    title: "How it works",
     sub: "From your product or service to hundreds of assets and ad campaigns",
     stepIn: "Connect Postty to your store and socials",
     stepOut: "Postty optimizes your socials and campaigns",
@@ -302,7 +302,7 @@ export default function HowItWorksFlow() {
   const { ref: mobSizer, scale: mobScale } = useStageScale(M_W);
 
   return (
-    <section id="probalo" className="px-4 py-16 md:py-24">
+    <section id="como-funciona" className="px-4 py-16 md:py-24">
       <motion.h2
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

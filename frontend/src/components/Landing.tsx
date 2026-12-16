@@ -15,7 +15,6 @@ import CreativeSphereSection from "@/components/CreativeSphereSection";
 import BrandContentModal from "@/components/BrandContentModal";
 import Confetti from "@/components/Confetti";
 import ComoFunciona from "@/components/ComoFunciona";
-import HowItWorksFlow from "@/components/HowItWorksFlow";
 import HeroFan from "@/components/HeroFan";
 import StudioBackdrop from "@/components/StudioBackdrop";
 import BusinessCloud from "@/components/BusinessCloud";
@@ -1674,15 +1673,10 @@ export default function Landing() {
           come back. */}
 
       {/* ── ¿Cómo funciona? ──
-          Los tres pasos, con la pantalla quieta y la cámara moviéndose con
-          el scroll. */}
+          Una sola toma que se mueve con el scroll y termina en la prueba
+          gratis. El diagrama anterior (HowItWorksFlow) quedó fuera de la
+          página, en src/components. */}
       <ComoFunciona />
-
-      {/* ── Probalo con tu marca ──
-          Flow diagram: connected platforms ride into the glass card, the
-          generated formats ride back out. The previous three-card version
-          is archived at _extras/HowItWorksCardsSection.tsx. */}
-      <HowItWorksFlow />
 
       {/* Creatives wheel — Ads / Posts / Videos on a turning ring. The 3D
           sphere it replaced is archived at _extras/CreativeSphereSection.tsx. */}
