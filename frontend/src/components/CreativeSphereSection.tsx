@@ -423,9 +423,7 @@ export default function CreativeSphereSection() {
       </div>
 
       {/* The ring's sides run off the bottom of the section. A mask fades
-          the cards out over the last FADE px so there is no hard crop line,
-          and a blur band over the same strip (below) softens them as they
-          go — a progressive blur rather than a cut. */}
+          the cards out over the last FADE px so there is no hard crop line. */}
       <div
         className="relative mt-6 cursor-grab select-none active:cursor-grabbing md:mt-10"
         onPointerDown={onPointerDown}
@@ -504,18 +502,6 @@ export default function CreativeSphereSection() {
           )}
         </AnimatePresence>
       </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 backdrop-blur-[10px]"
-        style={{
-          height: FADE,
-          // Faded out at BOTH ends. A backdrop blur that is still on at the
-          // section's bottom edge leaves a visible seam where blurred studio
-          // meets sharp studio; tapering it to zero there removes the line.
-          maskImage: "linear-gradient(to top, transparent, #000 40%, #000 60%, transparent)",
-          WebkitMaskImage: "linear-gradient(to top, transparent, #000 40%, #000 60%, transparent)",
-        }}
-      />
     </section>
   );
 }

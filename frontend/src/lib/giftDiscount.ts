@@ -274,10 +274,10 @@ export const ESPERA_TRAS_PRUEBA_MS = 35000;
 const PAUSA_KEY = "postty_gift_desde";
 const PAUSA_EVENT = "postty:gift-pausado";
 
-/** Reinicia el contador del regalo (cada toque en la prueba). */
-export function pausarRegalo(): void {
+/** Reinicia el contador del regalo (cada toque en la prueba). Con `ms`, una pausa corta que nunca acorta la que ya corría. */
+export function pausarRegalo(ms = ESPERA_TRAS_PRUEBA_MS): void {
   if (typeof window === "undefined") return;
-  try { sessionStorage.setItem(PAUSA_KEY, String(Date.now() + ESPERA_TRAS_PRUEBA_MS)); } catch { /* ignore */ }
+  try { sessionStorage.setItem(PAUSA_KEY, String(Math.max(Number(sessionStorage.getItem(PAUSA_KEY) || 0), Date.now() + ms))); } catch { /* ignore */ }
   window.dispatchEvent(new Event(PAUSA_EVENT));
 }
 

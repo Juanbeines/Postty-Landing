@@ -54,7 +54,16 @@ const VERT = `varying vec2 n; void main(){ n = position.xy; gl_Position = vec4(p
 const FRAG = `
 precision highp float;
 varying vec2 n; uniform sampler2D v0, v1; uniform vec2 centro, medio; uniform vec4 f0, f1; uniform float k, tiempo;
-uniform sampler2D chat; uniform mat3 aChat; uniform float oChat;
+uniform sampler2D chat; uniform mat3 aChat; uniform float oChat; uniform vec3 borde;
+/* Con qué borde aparece y se va la escena. Lo hace la placa y no una máscara de
+   CSS: recalcularla en cada cuadro, a pantalla completa, trababa la página. */
+float mancha(vec2 p, vec2 c, vec2 r, float lleno){ return 1. - smoothstep(lleno, 1., length((p - c)/r)); }
+float bordeDe(vec2 p){
+  float e = borde.x, s = borde.y, a = 1.;
+  if (e < 1.) { float g = .46*min(1., e*5.), h = e*e*.74; a = max(mancha(p, vec2(.5, 1.06-e*.36), vec2(1.3*e+g, 1.68*e+.02), h), max(mancha(p, vec2(.26, 1.12-e*.24), vec2(.8*e+g, 1.2*e+.02), h), mancha(p, vec2(.78, 1.1-e*.3), vec2(.78*e+g, 1.38*e+.02), h))); }
+  if (s > 0.) { float k = 1. - min(1., s*22.), y = (1. - s*.5)*borde.z; a *= mancha(p, vec2(.5, 0.), vec2(1.5+2.6*k, y*1.02+1.5*k), .56 + .12*k); }
+  return a;
+}
 vec3 lineal(vec3 c){ return mix(c/12.92, pow((c+.055)/1.055, vec3(2.4)), step(.04045, c)); }
 void main(){
   vec2 u = centro + vec2(n.x, -n.y)*medio;
@@ -66,6 +75,7 @@ void main(){
   float l = dot(c, vec3(.3,.59,.11)); c += g*.034*(.45 + .55*sin(3.1416*clamp(l,0.,1.)));
   gl_FragColor = vec4(lineal(clamp(c,0.,1.)), 1.);
   #include <colorspace_fragment>
+  gl_FragColor *= bordeDe(vec2(n.x*.5+.5, .5-n.y*.5));
 }`;
 
 /** La homografía que lleva una caja de w×h a cuatro puntos. */
@@ -85,21 +95,24 @@ function proyectar(w: number, h: number, p: [number, number][]) {
 export type Textos = { colores: string; letra: string; letras: [string, string]; productos: string; posteos: string; rivales: [string, string][]; campania: [string, string]; reels: string; dias: string; gusta: [string, string]; venta: [string, string]; mejor: [string, string] };
 /** La inclinación de un objeto en pantalla: hacia dónde van su ancho y su alto (para que el texto de al lado vaya paralelo). */
 export type Ejes = [ax: number, ay: number, bx: number, by: number];
-export type Escena = { dibujar(u: number, parte: number, tiempo: number): { chat: { m: string; o: number } | null; ejes: { tel: Ejes | null } };
+export type Escena = { /** `entra` y `sale` (0 a 1) son el borde con el que aparece y se va. */
+  dibujar(u: number, parte: number, tiempo: number, entra: number, sale: number): { chat: { m: string; o: number } | null; ejes: { tel: Ejes | null } };
   /** Lleva una caja de texto (en px de la escena) al plano de los paneles de ese lado. */
   enPlano(lado: "izq" | "der", x: number, y: number, w: number, h: number): string | null;
   /** La película todavía no llegó al segundo que le toca (se está bajando). */
   atrasada(): boolean;
   /** A qué velocidad anda sola en ese punto, en pantallas por segundo. */
   ritmo(u: number): number;
+  /** Deja listos los dibujos y las texturas, de a poco: si se hace recién al aparecer, la entrada pega un salto. */
+  calentar(): Promise<void>;
   /** Cambia cuando cambia el tamaño: ahí hay que volver a pedir los planos. */
   version(): number;
   soltar(): void };
 
 
 export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[]; textos: Textos; caja: [number, number]; chico: boolean; chat: string }): Promise<Escena> {
-  const rend = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: "high-performance" });
-  rend.toneMapping = THREE.NoToneMapping; rend.autoClear = false;
+  const rend = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+  rend.toneMapping = THREE.NoToneMapping; rend.autoClear = false; rend.setClearColor(0, 0);
   const cam = new THREE.PerspectiveCamera(50, 1, 0.005, 60);
   const base = DIR + (o.chico ? "m/" : "");
   const tex = async (n: string) => { const t = await new THREE.TextureLoader().loadAsync(n); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t; };
@@ -116,11 +129,11 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   const uni: Record<string, THREE.IUniform> = {
     v0: { value: inicio }, v1: { value: inicio }, centro: { value: new THREE.Vector2(0.5, 0.5) }, medio: { value: new THREE.Vector2(0.5, 0.5) },
     f0: { value: new THREE.Vector4(0, 1) }, f1: { value: new THREE.Vector4(0, 1) }, k: { value: 0 }, tiempo: { value: 0 },
-    chat: { value: pantalla }, aChat: { value: new THREE.Matrix3() }, oChat: { value: 0 },
+    chat: { value: pantalla }, aChat: { value: new THREE.Matrix3() }, oChat: { value: 0 }, borde: { value: new THREE.Vector3(1, 0, 1) },
   };
   const geoF = new THREE.PlaneGeometry(2, 2);
   const capa = () => {
-    const m = new THREE.Mesh(geoF, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: uni, depthTest: false, depthWrite: false }));
+    const m = new THREE.Mesh(geoF, new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: uni, depthTest: false, depthWrite: false, blending: THREE.NoBlending }));
     m.frustumCulled = false; return m;
   };
   const mundo = new THREE.Scene(), cuadro = capa();
@@ -171,7 +184,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   };
 
   /* La cámara respira: apenas se mueve aunque la película espere. */
-  const AIRE = 1.022; let aire = [0, 0], atrasada = true;
+  const AIRE = 1.022; let aire = [0, 0], atrasada = true, dibujado = "";
   const respira = (w: Vista): Vista => { const hw = w.hw / AIRE, hh = w.hh / AIRE; return { cx: w.cx + aire[0] * (w.hw - hw) * 0.9, cy: w.cy + aire[1] * (w.hh - hh) * 0.9, hw, hh }; };
   /** Qué rectángulo del cuadro se ve: centro y medio tamaño, de 0 a 1. */
   type Vista = { cx: number; cy: number; hw: number; hh: number };
@@ -235,8 +248,16 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   };
 
   return {
+    async calentar() {
+      const pausa = () => new Promise<void>((r) => setTimeout(r, 30));
+      medir(); await rend.compileAsync(solaFoto, cam).catch(() => {}); rend.initTexture(inicio); await pausa(); rend.initTexture(pantalla); await pausa();
+      const todos = [...iconos, ...estilo, ...logros], antes_ = todos.map((m) => m.visible); todos.forEach((m) => { m.visible = true; });
+      await rend.compileAsync(mundo, cam).catch(() => {}); todos.forEach((m, i) => { m.visible = antes_[i]; });
+      for (const m of todos) { Object.values(m.material.uniforms).forEach((x_) => { const t = (x_ as THREE.IUniform).value; if (t instanceof THREE.Texture && t.image && !(t as { isRenderTargetTexture?: boolean }).isRenderTargetTexture) rend.initTexture(t); }); await pausa(); }
+      rend.setRenderTarget(detras); rend.clear(); rend.render(solaFoto, cam); rend.setRenderTarget(null); rend.clear(); rend.render(solaFoto, cam);
+    },
     enPlano: (l, x_, y, w, h) => enPlano(l, x_, y, w, h), version: () => versionC, atrasada: () => atrasada, ritmo: (u) => ritmo(u, chico(), espera),
-    dibujar(u, parte, tiempo) {
+    dibujar(u, parte, tiempo, entra, sale) {
       if (Math.abs(parte - aLaVista) > 0.01) { aLaVista = parte; W = 0; }
       medir(); if (!W || !H) return { chat: null, ejes };
       /* Si la máquina no llega, baja la resolución una sola vez por escalón. */
@@ -246,8 +267,13 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
       const hay0 = tomas[0].listo(), hay1 = tomas[1].listo(), k = hay1 ? suave(TOMA1, TOMA1 + 0.1, meta_) : 0;
       const s0 = hay0 ? tomas[0].en() : 0, s1 = hay1 ? tomas[1].en() : 0, s = k > 0.5 ? TOMA1 + s1 : s0;
       atrasada = !hay0 || meta_ - (meta_ > TOMA1 ? (hay1 ? TOMA1 + s1 : 0) : s0) > 0.6;
-      aire = [Math.sin(tiempo * 0.43) * 0.7 + Math.sin(tiempo * 0.71 + 1) * 0.3, Math.sin(tiempo * 0.37 + 2) * 0.65 + Math.sin(tiempo * 0.59) * 0.35];
-      uni.v0.value = hay0 ? tomas[0].tex() : inicio; uni.v1.value = hay1 ? tomas[1].tex() : inicio; uni.k.value = k; uni.tiempo.value = lienzo.dataset.quieto ? 0 : (tiempo * 24 | 0) % 97;
+      /* En la prueba gratis el cuadro queda congelado: ni respira ni tiene grano
+         en vivo. Si nada cambió, tampoco se vuelve a dibujar. */
+      const vive = 1 - suave(TRAMOS.G[0], TRAMOS.G[1], u), huella = vive || atrasada ? "" : `${W}|${H}|${s.toFixed(3)}|${entra.toFixed(4)}|${sale.toFixed(4)}`;
+      if (huella && huella === dibujado) return { chat: null, ejes };
+      dibujado = huella; (uni.borde.value as THREE.Vector3).set(entra, sale, parte);
+      aire = [Math.sin(tiempo * 0.43) * 0.7 + Math.sin(tiempo * 0.71 + 1) * 0.3, Math.sin(tiempo * 0.37 + 2) * 0.65 + Math.sin(tiempo * 0.59) * 0.35].map((a) => a * vive);
+      uni.v0.value = hay0 ? tomas[0].tex() : inicio; uni.v1.value = hay1 ? tomas[1].tex() : inicio; uni.k.value = k; uni.tiempo.value = lienzo.dataset.quieto || !vive ? 0 : (tiempo * 24 | 0) % 97;
       const p0 = paneo(0, s0), p1 = paneo(1, s1), pan = p0 + (p1 - p0) * k;
       if (o.chico) { uni.f0.value.set(p0 - FRANJA / 2, FRANJA, 0, 0); uni.f1.value.set(p1 - FRANJA / 2, FRANJA, 0, 0); }
       const c = poner(s, vistaEn(u, pan)); uni.centro.value.set(c.cx, c.cy); uni.medio.value.set(c.hw, c.hh);

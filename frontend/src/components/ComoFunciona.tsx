@@ -71,19 +71,8 @@ const IAS: [string, string][] = [["whatsapp", "WhatsApp"], ["claude", "Claude"],
 const PANTALLA = 72; // svh de scroll por cada «pantalla» del recorrido
 const CAJA: [number, number] = [360, 794];
 
-/** El borde con el que la escena aparece adentro de la página (e: 0 nada, 1 toda). */
-function portal(e: number) {
-  const b = (x: number, y: number, rx: number, ry: number) => `radial-gradient(${(rx * e + 46 * Math.min(1, e * 5)).toFixed(1)}% ${(ry * e + 2).toFixed(1)}% at ${x}% ${y}%, #000 ${(e * e * 74).toFixed(1)}%, rgba(0,0,0,.5) ${(34 + e * 46).toFixed(1)}%, transparent 100%)`;
-  return [b(50, 106 - e * 36, 130, 168), b(26, 112 - e * 24, 80, 120), b(78, 110 - e * 30, 78, 138)].join(",");
-}
-
-/** El borde con el que se va (s: 0 toda, 1 nada): se cierra de abajo hacia
-    arriba, al ritmo en que sube lo que sigue. */
-const SUBE = 0.5; // la escena sube a la mitad de la velocidad de la página
-function cierre(s: number, parte: number) {
-  const y = (1 - s * (1 - SUBE)) * 100 * parte, ido = Math.min(1, s * 22), k = 1 - ido; // y: dónde empieza lo que sigue, en % de la escena
-  return `radial-gradient(${(150 + 260 * k).toFixed(1)}% ${(y * 1.02 + 150 * k).toFixed(1)}% at 50% 0%, #000 ${(62 + 6 * k).toFixed(1)}%, rgba(0,0,0,.5) ${(81 + 2 * k).toFixed(1)}%, transparent 100%)`;
-}
+/** Al irse, la escena sube a la mitad de la velocidad de la página (el borde con el que entra y sale lo dibuja la escena). */
+const SUBE = 0.5;
 
 function Prueba({ titulo }: { titulo: string }) {
   return (
@@ -103,7 +92,7 @@ export default function ComoFunciona() {
   const escena = useRef<HTMLDivElement>(null);
   const zona = useRef<HTMLDivElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
-  const velo = useRef<HTMLDivElement>(null);
+  const foto = useRef<HTMLDivElement>(null);
   const telefono = useRef<HTMLDivElement>(null);
   const textos = useRef<(HTMLDivElement | null)[]>([]);
   const prueba = useRef<HTMLDivElement>(null);
@@ -133,7 +122,7 @@ export default function ComoFunciona() {
     if (!sec || !esc || !cv || !zon) return;
     const raiz = document.documentElement;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.createElement("canvas").getContext("webgl2")) { setQuieto(true); return; }
-    let raf = 0, vivo = true, visible = false, pidio = false, u = -1, marco = "";
+    let raf = 0, vivo = true, visible = false, pidio = false, u = -1, hayFoto = true;
     let mundo: Escena | null = null, ultimaPausa = 0;
     /* La película no se para nunca: avanza a su ritmo y, si nadie mueve la
        página, la página la acompaña. `pos` es el lugar exacto, aparte del scroll:
@@ -155,6 +144,7 @@ export default function ComoFunciona() {
       try {
         const { crearEscena } = await import("./comoFuncionaEscena");
         const m = await crearEscena(cv, { logos: LOGOS, textos: textosEscena, caja: CAJA, chico: innerWidth < 768, chat: textosEscena.pantalla });
+        if (vivo) await m.calentar();
         if (!vivo) { m.soltar(); return; }
         mundo = m;
       } catch (e) { console.warn("[como-funciona]", e); if (vivo) setQuieto(true); }
@@ -206,10 +196,7 @@ export default function ComoFunciona() {
 
       /* Entrar: la escena ya está quieta detrás y se abre. Salir: se desvanece por abajo. */
       const entra = limitar(1 - r.top / alto), sale = limitar(1 - r.bottom / alto), abriendo = r.top > 0;
-      const m = abriendo ? portal(limitar((entra - 0.12) / 0.88) ** 1.5) : sale > 0 ? cierre(sale, parte) : "none";
-      if (m !== marco) { marco = m; esc.style.maskImage = m; esc.style.setProperty("-webkit-mask-image", m); }
       esc.style.position = "fixed"; esc.style.transform = sale > 0 ? `translate3d(0, ${(-sale * SUBE * alto).toFixed(1)}px, 0)` : "none";
-      if (velo.current) { velo.current.style.opacity = suave(0, 0.12, sale).toFixed(3); velo.current.style.height = `${(38 + sale * 34).toFixed(1)}%`; velo.current.style.visibility = sale > 0 ? "visible" : "hidden"; }
       esc.style.pointerEvents = abriendo ? "none" : "auto";
       mostrar(entra > 0.12 && sale < 1);
       raiz.toggleAttribute("data-oscuro", entra > 0.86 && sale < 0.5);
@@ -217,8 +204,11 @@ export default function ComoFunciona() {
       // El cartel del regalo espera: no corta la historia por la mitad.
       if (entra > 0.4 && r.bottom > alto && ahora - ultimaPausa > 1500) { ultimaPausa = ahora; pausarRegalo(); }
 
+      /* Hasta que la película llega, la foto: aparece y se va con un fundido. */
+      if (hayFoto && foto.current) foto.current.style.opacity = (suave(0.12, 0.9, entra) * (1 - sale)).toFixed(3);
       if (mundo) {
-        const { chat, ejes } = mundo.dibujar(u, parte, ahora / 1000);
+        const { chat, ejes } = mundo.dibujar(u, parte, ahora / 1000, abriendo ? limitar((entra - 0.12) / 0.88) ** 1.5 : 1, sale);
+        if (hayFoto && foto.current) { hayFoto = false; foto.current.style.display = "none"; }
         /* Los textos del paso 2 van en el plano de los paneles; el del 3, paralelo al celular. En pantallas chicas, derechos. */
         const ancha = innerWidth >= 768, v = mundo.version();
         inclinados.forEach((el) => {
@@ -250,7 +240,7 @@ export default function ComoFunciona() {
       });
 
       if (prueba.current) {
-        const o = suave(TRAMOS.G[0] + 0.28, TRAMOS.G[1] + 0.06, u) * (1 - suave(0, 0.3, sale));
+        const o = suave(TRAMOS.G[1] - 0.06, TRAMOS.G[1] + 0.28, u) * (1 - suave(0, 0.3, sale));
         /* Cada parte con su opacidad: si se apaga el conjunto, el vidrio se queda sin nada que esmerilar y se ve pelado. */
         prueba.current.style.setProperty("--ve", o > 0.995 ? "1" : o.toFixed(3)); prueba.current.style.visibility = o < 0.01 ? "hidden" : "visible";
         prueba.current.style.transform = o > 0.995 ? "none" : `translate3d(0, ${((1 - o) * 60).toFixed(1)}px, 0)`;
@@ -306,8 +296,8 @@ export default function ComoFunciona() {
 
   return (
     <section ref={seccion} id="como-funciona" className="pointer-events-none relative z-10" style={{ height: `calc(100svh + ${Math.round(FIN * PANTALLA)}svh)` }}>
-      <div ref={escena} className="sticky inset-x-0 top-0 h-[100lvh] w-full overflow-hidden bg-[#B99A78]" style={{ visibility: "hidden" }}>
-        <div className="absolute inset-0" aria-hidden="true">
+      <div ref={escena} className="sticky inset-x-0 top-0 h-[100lvh] w-full overflow-hidden" style={{ visibility: "hidden" }}>
+        <div ref={foto} className="absolute inset-0" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/como-funciona/A-foto.webp" alt="" loading="lazy" className="h-full w-full object-cover" />
         </div>
@@ -355,9 +345,6 @@ export default function ComoFunciona() {
 
         <div ref={prueba} className="absolute inset-0 flex items-center justify-center px-5 pt-[4svh]" style={{ visibility: "hidden" }}><Prueba titulo={c.prueba} /></div>
         </div>
-
-        {/* Lo de abajo se va poniendo borroso a medida que la escena se cierra. */}
-        <div ref={velo} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 backdrop-blur-[18px] [mask-image:linear-gradient(0deg,#000_35%,transparent)]" style={{ visibility: "hidden" }} />
       </div>
     </section>
   );

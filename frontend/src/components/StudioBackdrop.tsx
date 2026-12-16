@@ -32,6 +32,7 @@ const LIGHTS: [string, Light][] = [
   ["creativos", "right"],
   ["plataformas", "left"],
   ["pricing", "top"],
+  ["comparacion", "left"],
   ["equipo", "right"],
   ["faq", "left"],
   ["empezar", "top"],
@@ -83,12 +84,8 @@ export default function StudioBackdrop() {
   const scale = useTransform(s, (v) => 1.08 + Math.sin(v / 2600) * 0.025);
 
   /* A soft beam sweeping across the set, back and forth as you scroll. */
-  const beamX = useTransform(s, (v) => `${50 + Math.sin(v / 1100) * 38}%`);
-  const beamY = useTransform(s, (v) => `${36 + Math.cos(v / 1700) * 14}%`);
-  const beam = useTransform(
-    [beamX, beamY],
-    ([bx, by]) => `radial-gradient(ellipse 42% 55% at ${bx} ${by}, rgba(255,255,255,0.55), rgba(255,255,255,0) 70%)`,
-  );
+  const beamX = useTransform(s, (v) => `${Math.sin(v / 1100) * 19}%`);
+  const beamY = useTransform(s, (v) => `${(Math.cos(v / 1700) * 14 - 14) / 2}%`);
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#EDEDED]">
@@ -115,7 +112,13 @@ export default function StudioBackdrop() {
           />
         ))}
       </motion.div>
-      <motion.div style={{ backgroundImage: beam }} className="absolute inset-0" />
+      {/* The gradient is painted once on a layer twice the screen and only the
+          layer moves. Moving the gradient itself repainted the whole viewport
+          on every scroll frame. */}
+      <motion.div
+        style={{ x: beamX, y: beamY, backgroundImage: "radial-gradient(ellipse 21% 27.5% at 50% 50%, rgba(255,255,255,0.55), rgba(255,255,255,0) 70%)" }}
+        className="absolute -inset-1/2 will-change-transform"
+      />
     </div>
   );
 }
