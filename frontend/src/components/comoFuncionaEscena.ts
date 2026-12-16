@@ -16,6 +16,7 @@ import { CELULAR, ELLA, camaraEn } from "./comoFuncionaCamara";
 import { LLEGA, SALE } from "./comoFuncionaPantalla";
 import { crearPanel, dibujos, imagen, soltarPanel, type Panel } from "./comoFuncionaVidrio";
 import { crearTramo } from "./comoFuncionaTramo";
+import { INDICES } from "./comoFuncionaIndice";
 
 const DIR = "/como-funciona/";
 const REF = 16 / 9, FRANJA = 608 / 1920;
@@ -97,7 +98,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
     ...["300 60px Outfit", "400 16px Outfit", "500 24px Outfit", "600 13px Outfit"].map((f) => document.fonts?.load(f).catch(() => {})),
   ]) as unknown as [THREE.Texture, HTMLImageElement[], HTMLImageElement[], HTMLImageElement[], HTMLImageElement, HTMLImageElement];
 
-  const tomas = [crearTramo(`${base}toma1.mp4`), crearTramo(`${base}toma2.mp4`)] as const;
+  const tomas = (["toma1", "toma2"] as const).map((n) => crearTramo(`${base}${n}-48.mp4`, INDICES[`${o.chico ? "m/" : ""}${n}`]));
   const uni: Record<string, THREE.IUniform> = {
     v0: { value: inicio }, v1: { value: inicio }, centro: { value: new THREE.Vector2(0.5, 0.5) }, medio: { value: new THREE.Vector2(0.5, 0.5) },
     f0: { value: new THREE.Vector4(0, 1) }, f1: { value: new THREE.Vector4(0, 1) }, k: { value: 0 }, tiempo: { value: 0 },
@@ -224,9 +225,9 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
       const dt = tiempo - antes; antes = tiempo; if (dt < 0.2) { lentos = dt > 0.028 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 45 && nitidez > 1) { nitidez = Math.max(1, nitidez - 0.4); lentos = 0; W = 0; medir(); } }
       tomas[0].pedir(); if (u > 1.2) tomas[1].pedir();
       const meta_ = segundo(u, chico(), espera); tomas[0].ir(Math.min(TOMA1, meta_)); tomas[1].ir(Math.max(0, meta_ - TOMA1));
-      const hay0 = tomas[0].listo(), hay1 = tomas[1].listo(), k = hay1 ? suave(TOMA1, TOMA1 + 0.3, meta_) : 0;
+      const hay0 = tomas[0].listo(), hay1 = tomas[1].listo(), k = hay1 ? suave(TOMA1, TOMA1 + 0.1, meta_) : 0;
       const s0 = hay0 ? tomas[0].en() : 0, s1 = hay1 ? tomas[1].en() : 0, s = k > 0.5 ? TOMA1 + s1 : s0;
-      uni.v0.value = hay0 ? tomas[0].tex : inicio; uni.v1.value = tomas[1].tex; uni.k.value = k; uni.tiempo.value = lienzo.dataset.quieto ? 0 : (tiempo * 24 | 0) % 97;
+      uni.v0.value = hay0 ? tomas[0].tex() : inicio; uni.v1.value = hay1 ? tomas[1].tex() : inicio; uni.k.value = k; uni.tiempo.value = lienzo.dataset.quieto ? 0 : (tiempo * 24 | 0) % 97;
       const p0 = paneo(0, s0), p1 = paneo(1, s1), pan = p0 + (p1 - p0) * k;
       if (o.chico) { uni.f0.value.set(p0 - FRANJA / 2, FRANJA, 0, 0); uni.f1.value.set(p1 - FRANJA / 2, FRANJA, 0, 0); }
       const c = poner(s, vistaEn(u, pan)); uni.centro.value.set(c.cx, c.cy); uni.medio.value.set(c.hw, c.hh);
