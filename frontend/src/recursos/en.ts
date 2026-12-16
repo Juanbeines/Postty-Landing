@@ -25,8 +25,8 @@ const PLANS: Bloque = {
   cabeza: ["Plan", "Price", "What you get"],
   filas: [
     ["Trial", "Free, no card", "One post, one carousel and one video made with your real brand"],
-    ["Basic", `${B} per month`, "300 credits: for example, five 8-second videos and 25 images"],
-    ["Pro", `${P} per month`, "650 credits: for example, twelve 8-second videos and 42 images, plus Pro video models"],
+    ["Basic", `${B} per month`, "300 credits: for example, ten 8-second videos and 25 images"],
+    ["Pro", `${P} per month`, "650 credits: for example, twenty-four 8-second videos and 42 images, plus Pro video models"],
   ],
   nota: "List prices in Argentine pesos, December 2026. Paid through Mercado Pago. Ad spend is separate and goes straight to Meta or Google.",
 };
@@ -215,7 +215,7 @@ export const GUIAS_EN: Guia[] = [
         "An AI person does not claim to be a real customer.",
       ] },
       { t: "h2", texto: "Cost with Postty" },
-      { t: "p", texto: "A video with a person uses 5 credits per second." },
+      { t: "p", texto: "An 8-second video with a person uses 20 credits." },
       PLANS,
     ],
     preguntas: [
@@ -281,7 +281,7 @@ export const GUIAS_EN: Guia[] = [
     bloques: [
       { t: "h2", texto: "Human creator or AI" },
       { t: "tabla", cabeza: ["", "UGC creator", "AI with Postty"], filas: [
-        ["Cost", "US$33 to US$230 per base video, ad rights not included", "5 credits per second. Basic has 300 credits per month"],
+        ["Cost", "US$33 to US$230 per base video, ad rights not included", "20 credits for an 8-second video. Basic has 300 credits per month"],
         ["Best for", "Real opinions, food, fit and texture", "Testing hooks, weekly content, explaining a service"],
         ["Language", "Depends on the creator", "Argentine Spanish, with voseo"],
         ["Can it be a testimonial?", "Yes, if the experience is real", "No. An AI person presents, it does not claim to be a customer"],
