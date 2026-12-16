@@ -26,6 +26,7 @@ vec3 mira(vec2 u, float l){
 void main(){
   float sd = caja(p, radio), aa = fwidth(sd);
   float ad = smoothstep(aa, -aa, sd), so = exp(-max(caja(p+vec2(0.,20.), radio)+14., 0.)/30.)*.36;
+  vec2 hb = tam*.5 + 70. - abs(p); so *= smoothstep(0., 42., min(hb.x, hb.y)); // se apaga antes de que termine la lámina (MARGEN)
   if (ad < .001) { if (so*op < .004) discard; gl_FragColor = vec4(.035,.016,.006, so*op); return; }
   vec2 g = vec2(dFdx(sd), dFdy(sd)); g /= max(length(g), 1e-5);
   float canto = smoothstep(-30., 0., sd), dobla = canto*canto*.045;

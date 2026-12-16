@@ -29,7 +29,7 @@ export function curva(P: Punto[], x: number) {
 }
 /** Qué segundo de la película toca en cada punto del scroll; `tel` es dónde espera el celular. */
 export const segundo = (u: number, chico: boolean, tel: number) => curva([
-  [0, 0], [0.8, 0.9], [2.05, 3.1], [3.65, 8.2], [5, 8.5], [5.55, tel], [chico ? 6.46 : TRAMOS.F[0] - 0.02, tel], [TRAMOS.F[0], TOMA1],
+  [0, 0], [0.8, 0.9], [2.05, 2.9], [3.5, 7.95], [3.7, 8.15], [5, 8.6], [5.55, tel], [chico ? 6.46 : TRAMOS.F[0] - 0.02, tel], [TRAMOS.F[0], TOMA1],
   // El paso 4 no espera: ella se para, se pone el saco y camina mientras aparecen los vidrios.
   [TRAMOS.F[1], TOMA1 + 1.9], [8.95, TOMA1 + 6.9], [TRAMOS.G[0], TOMA1 + 8.5], [TRAMOS.G[1], TOMA1 + TOMA2 - 0.1],
 ], u);
@@ -46,9 +46,15 @@ export function paneo(toma: 0 | 1, s: number) {
   return P[P.length - 1][1];
 }
 /**
- * A qué velocidad anda sola, en pantallas por segundo: la película va cerca de
- * su tiempo real y cada texto queda lo que se tarda en leerlo. En el chat (5,5 a
- * 6,65) da lo que duran el audio, el envío y la respuesta. Entera, unos 37 s.
+ * A qué velocidad anda sola: por cuánto multiplica el tiempo real de la película
+ * en cada punto del recorrido. 1,25 y 0,625 no son a ojo: con los cuadros que
+ * hay ahí dan justo uno nuevo por refresco de una pantalla de 60. El viaje del
+ * escritorio al celular va más rápido y el paso 2, en cámara lenta.
  */
-const RITMO: Punto[] = [[0, 0.4], [0.9, 0.36], [2.1, 0.32], [3.6, 0.28], [5, 0.28], [5.3, 0.3], [5.5, 0.15], [6.62, 0.15], [6.75, 0.2], [7.1, 0.26], [7.4, 0.33], [9.3, 0.33], [9.6, 0.19], [10, 0.19], [10.2, 0.3], [FIN, 0.3]];
-export const ritmo = (u: number) => curva(RITMO, u) * limitar((HASTA - u) * 5, 0.04, 1);
+const VELOCIDAD: Punto[] = [[0, 1.25], [0.65, 1.25], [0.95, 0.625], [1.95, 0.625], [2.35, 2], [3.2, 2], [3.45, 1], [3.68, 0.125], [4.95, 0.125], [5.2, 1.25], [FIN, 1.25]];
+/** En pantallas por segundo. En el chat (5,5 a 6,65) la película espera: da lo que duran el audio, el envío y la respuesta. */
+export function ritmo(u: number, chico: boolean, tel: number) {
+  const frena = limitar((HASTA - u) * 5, 0.04, 1); if (u > 5.5 && u < 6.64) return 0.15;
+  const pasa = (segundo(u + 0.01, chico, tel) - segundo(u - 0.01, chico, tel)) / 0.02;
+  return Math.min(u > 5.2 && u < 7 ? 0.35 : u > 9.9 ? 0.3 : 0.8, curva(VELOCIDAD, u) / Math.max(0.1, pasa)) * frena;
+}

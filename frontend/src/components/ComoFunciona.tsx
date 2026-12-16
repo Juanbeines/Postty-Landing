@@ -23,7 +23,7 @@ import TrialInline from "@/components/TrialInline";
 import { pausarRegalo } from "@/lib/giftDiscount";
 import ComoFuncionaChat, { Pulpo, type FaseChat } from "./ComoFuncionaChat";
 import type { Escena } from "./comoFuncionaEscena";
-import { FIN, HASTA, TRAMOS, limitar, ritmo, suave } from "./comoFuncionaRecorrido";
+import { FIN, HASTA, TRAMOS, limitar, suave } from "./comoFuncionaRecorrido";
 
 const COPY = {
   es: {
@@ -37,7 +37,7 @@ const COPY = {
     chat: { vacio: "¿Qué hacemos hoy?", pedido: "Postty, publicá 10 reels y lanzá mi campaña en Meta", enviar: "Enviar", listo: "Listo. Programé los 10 reels y tu campaña ya está en Meta.", aviso: "Te aviso cómo rinden tus nuevos posteos." },
     ias: "También por WhatsApp o desde la IA que uses",
     escena: {
-      colores: "Tus colores", letra: "Tu tipografía", letras: ["Principal", "Secundaria"] as [string, string], productos: "Tus productos", posteos: "Tus posteos",
+      pantalla: "chat-es", colores: "Tus colores", letra: "Tu tipografía", letras: ["Principal", "Secundaria"] as [string, string], productos: "Tus productos", posteos: "Tus posteos",
       rivales: [["Su posteo número 1", "Lo que más les rinde"], ["Sus promos", "2x1 y cuotas sin interés"], ["Su anuncio destacado", "Activo hace 4 meses"]] as [string, string][],
       campania: ["Campaña publicada", "Meta Ads"] as [string, string], reels: "10 reels programados", dias: "LMMJVSD", gusta: ["+1.000", "me gusta"] as [string, string],
       venta: ["Nueva venta", "Llegó desde tu campaña"] as [string, string], mejor: ["Tu mejor anuncio", "Ya preparo más así"] as [string, string],
@@ -55,7 +55,7 @@ const COPY = {
     chat: { vacio: "What are we doing today?", pedido: "Postty, publish 10 reels and launch my Meta campaign", enviar: "Send", listo: "Done. The 10 reels are scheduled and your campaign is on Meta.", aviso: "I'll let you know how your new posts do." },
     ias: "Also on WhatsApp or from the AI you already use",
     escena: {
-      colores: "Your colors", letra: "Your type", letras: ["Primary", "Secondary"] as [string, string], productos: "Your products", posteos: "Your posts",
+      pantalla: "chat-en", colores: "Your colors", letra: "Your type", letras: ["Primary", "Secondary"] as [string, string], productos: "Your products", posteos: "Your posts",
       rivales: [["Their number 1 post", "What works best"], ["Their offers", "2 for 1, installments"], ["Their top ad", "Running for 4 months"]] as [string, string][],
       campania: ["Campaign published", "Meta Ads"] as [string, string], reels: "10 reels scheduled", dias: "MTWTFSS", gusta: ["+1,000", "likes"] as [string, string],
       venta: ["New sale", "It came from your campaign"] as [string, string], mejor: ["Your best ad", "Making more like it"] as [string, string],
@@ -88,10 +88,10 @@ function cierre(s: number, parte: number) {
 function Prueba({ titulo }: { titulo: string }) {
   return (
     <div className="mx-auto w-full max-w-[560px] text-center">
-      <h3 className="mx-auto max-w-[12ch] text-balance font-heading text-[clamp(2.2rem,9.4vw,3rem)] font-medium leading-[1.02] tracking-[-0.035em] text-white [text-shadow:0_0_2px_rgba(44,25,8,.28),0_1px_18px_rgba(44,25,8,.42)] md:max-w-none md:text-[clamp(2.4rem,min(4vw,7svh),4.2rem)]">{titulo}</h3>
+      <h3 style={{ opacity: "var(--ve, 1)" }} className="mx-auto max-w-[12ch] text-balance font-heading text-[clamp(2.2rem,9.4vw,3rem)] font-medium leading-[1.02] tracking-[-0.035em] text-white [text-shadow:0_0_2px_rgba(44,25,8,.28),0_1px_18px_rgba(44,25,8,.42)] md:max-w-none md:text-[clamp(2.4rem,min(4vw,7svh),4.2rem)]">{titulo}</h3>
       <div className="relative mx-auto mt-[104px] max-w-[440px]">
-        <Pulpo ancho={172} alto={76} />
-        <div className="vidrio-claro relative z-10 rounded-[32px] p-4 md:p-5"><TrialInline titulo={titulo} sub="" abierto /></div>
+        <div style={{ opacity: "var(--ve, 1)" }}><Pulpo ancho={172} alto={76} /></div>
+        <div style={{ opacity: "var(--ve, 1)" }} className="vidrio-claro vidrio-prueba relative z-10 rounded-[32px] p-4 md:p-5"><TrialInline titulo={titulo} sub="" abierto /></div>
       </div>
     </div>
   );
@@ -136,9 +136,10 @@ export default function ComoFunciona() {
     let raf = 0, vivo = true, visible = false, pidio = false, u = -1, marco = "";
     let mundo: Escena | null = null, ultimaPausa = 0;
     /* La película no se para nunca: avanza a su ritmo y, si nadie mueve la
-       página, la página la acompaña. `deriva` es lo avanzado que todavía no se
-       pasó al scroll (con el dedo apoyado o en plena inercia no se lo toca). */
-    let deriva = 0, vel = 0, antes = 0, ultimoY = scrollY, mano = -1e9, baja = true, dedo = false, cargando = 0;
+       página, la página la acompaña. `pos` es el lugar exacto, aparte del scroll:
+       el navegador lo redondea a píxeles y con eso la película temblaría. Con el
+       dedo apoyado o en plena inercia al scroll no se lo toca: se lo alcanza después. */
+    let pos = 0, medida = 0, vel = 0, antes = 0, ultimoY = scrollY, mano = -1e9, baja = true, dedo = false, cargando = 0, entrando = 0, resto = 0, marcha = 0, refresco = 1 / 60;
     const conDedo = (e: TouchEvent) => { dedo = e.touches.length > 0; if (!dedo) mano = performance.now(); };
     const DEDO = ["touchstart", "touchend", "touchcancel"] as const;
     DEDO.forEach((e) => addEventListener(e, conDedo, { passive: true }));
@@ -153,7 +154,7 @@ export default function ComoFunciona() {
       if (pidio) return; pidio = true;
       try {
         const { crearEscena } = await import("./comoFuncionaEscena");
-        const m = await crearEscena(cv, { logos: LOGOS, textos: textosEscena, caja: CAJA, chico: innerWidth < 768 });
+        const m = await crearEscena(cv, { logos: LOGOS, textos: textosEscena, caja: CAJA, chico: innerWidth < 768, chat: textosEscena.pantalla });
         if (!vivo) { m.soltar(); return; }
         mundo = m;
       } catch (e) { console.warn("[como-funciona]", e); if (vivo) setQuieto(true); }
@@ -169,31 +170,38 @@ export default function ComoFunciona() {
          escena mide más y cubre también lo que aparece cuando se esconden. */
       if (innerHeight > esc.offsetHeight) esc.style.height = `${innerHeight}px`;
       const r = sec.getBoundingClientRect(), alto = zon.offsetHeight, parte = alto / esc.offsetHeight;
-      const dt = Math.min(0.05, antes ? (ahora - antes) / 1000 : 0); antes = ahora;
+      /* El tiempo avanza de a refrescos enteros de la pantalla: con el reloj
+         crudo, que tiembla, la película repite un cuadro y saltea el otro. */
+      const pasaron = antes ? (ahora - antes) / 1000 : 0; antes = ahora;
+      if (pasaron > 0.004 && pasaron < 0.03) refresco += (pasaron - refresco) * 0.04;
+      const dt = Math.min(0.05, pasaron ? Math.max(1, Math.round(pasaron / refresco)) * refresco : 0);
       const movio = scrollY - ultimoY; ultimoY = scrollY;
       if (Math.abs(movio) > 0.5) { mano = ahora; baja = movio > 0; }
       const suelta = !dedo && ahora - mano > 140 && !escribe(), tramo = Math.max(1, r.height - alto) / FIN, lugar = -r.top / tramo;
+      const aMano = Math.abs(movio) > 0.5 ? movio / tramo : 0;
       if (r.top > 0.5) {
         /* A medio abrir: termina de entrar sola, salvo que se esté yendo para arriba. */
-        deriva += suelta && baja && r.top < alto * 0.5 ? (Math.min(r.top, alto * 0.45 * dt) / tramo) : 0;
-        deriva -= llevar(Math.min(r.top, deriva * tramo)) / tramo; if (!suelta || !baja) deriva = 0;
-      } else if (r.bottom < alto - 0.5) deriva = 0;
-      else {
+        pos = 0; if (suelta && baja && r.top < alto * 0.5) { entrando += Math.min(r.top, alto * 0.45 * dt); entrando -= llevar(entrando); } else entrando = 0;
+      } else {
+        pos = medida !== tramo || lugar > HASTA ? Math.max(0, lugar) : pos + aMano; medida = tramo;
         /* Mientras baja la película, espera (un máximo de 4 s). */
         cargando = mundo?.atrasada() ? cargando + dt : 0;
-        const anda = !!mundo && !escribe() && (cargando < 0.15 || cargando > 4) && (baja || suelta);
-        if (anda) deriva += ritmo(lugar + deriva) * dt;
-        deriva = Math.max(0, Math.min(deriva, HASTA - lugar));
-        if (suelta) deriva -= llevar(deriva * tramo) / tramo;
+        const anda = !!mundo && !escribe() && pos < HASTA && (cargando < 0.15 || cargando > 4) && (baja || suelta);
+        marcha = Math.max(0, Math.min(1, marcha + (anda ? dt / 0.35 : -dt / 0.12)));
+        if (mundo && marcha && pos < HASTA) pos = Math.min(HASTA, pos + mundo.ritmo(pos) * marcha * dt);
+        pos = Math.max(0, pos);
+        if (suelta && pos <= HASTA) llevar((pos - lugar) * tramo);
       }
-      /* Un resorte sin rebote: entre scrollear y soltar no hay escalón. */
-      const meta = limitar(lugar + (r.top > 0.5 ? 0 : deriva), 0, FIN), falta = meta - u;
-      if (u < 0 || Math.abs(falta) > 6) { u = meta; vel = 0; }
-      else {
-        const w = 7, x = -falta, b = vel + w * x, k = Math.exp(-w * dt), tope = 1.9 + 2 * Math.max(0, Math.abs(falta) - 1);
-        const v = (vel - w * b * dt) * k;
-        if (Math.abs(v) > tope) { vel = Math.sign(v) * tope; u += vel * dt; } else { vel = v; u = meta + (x + b * dt) * k; }
+      /* Lo que se mueve con la mano llega con un resorte sin rebote (`resto` es
+         lo que falta); lo que avanza sola va exacto, sin pasar por él. */
+      const meta = limitar(pos, 0, FIN);
+      resto = u < 0 || Math.abs(aMano) > 6 ? 0 : limitar(resto + aMano, meta - FIN, meta);
+      if (resto || vel) {
+        const w = 7, b = vel + w * resto, k = Math.exp(-w * dt), tope = 1.9 + 2 * Math.max(0, Math.abs(resto) - 1), v = (vel - w * b * dt) * k;
+        if (Math.abs(v) > tope) { vel = Math.sign(v) * tope; resto += vel * dt; } else { resto = (resto + b * dt) * k; vel = v; }
+        if (Math.abs(resto) < 0.0004 && Math.abs(vel) < 0.002) resto = vel = 0;
       }
+      u = limitar(meta - resto, 0, FIN);
       lugarU.current = u;
 
       /* Entrar: la escena ya está quieta detrás y se abre. Salir: se desvanece por abajo. */
@@ -231,7 +239,7 @@ export default function ComoFunciona() {
       }
       /* El chat empieza de cero cada vez que se llega desde arriba. */
       if (u < 5.1 && faseAhora.current !== "espera") ponerFase("espera");
-      if (u > 5.48 && u < TRAMOS.F[0] - 0.05 && faseAhora.current === "espera") ponerFase("graba");
+      if (u > 5.54 && u < TRAMOS.F[0] - 0.05 && faseAhora.current === "espera") ponerFase("graba");
       if (u > TRAMOS.F[0] - 0.05 && faseAhora.current !== "enviado") ponerFase("enviado");
 
       TIEMPOS.forEach(([a, b], i) => {
@@ -243,7 +251,8 @@ export default function ComoFunciona() {
 
       if (prueba.current) {
         const o = suave(TRAMOS.G[0] + 0.28, TRAMOS.G[1] + 0.06, u) * (1 - suave(0, 0.3, sale));
-        prueba.current.style.opacity = o > 0.995 ? "1" : o.toFixed(3); prueba.current.style.visibility = o < 0.01 ? "hidden" : "visible";
+        /* Cada parte con su opacidad: si se apaga el conjunto, el vidrio se queda sin nada que esmerilar y se ve pelado. */
+        prueba.current.style.setProperty("--ve", o > 0.995 ? "1" : o.toFixed(3)); prueba.current.style.visibility = o < 0.01 ? "hidden" : "visible";
         prueba.current.style.transform = o > 0.995 ? "none" : `translate3d(0, ${((1 - o) * 60).toFixed(1)}px, 0)`;
         prueba.current.style.pointerEvents = o > 0.6 ? "auto" : "none";
       }
@@ -316,11 +325,11 @@ export default function ComoFunciona() {
         <div ref={ref(1)} className="pointer-events-none absolute inset-x-6 bottom-[15svh] md:left-[5%] md:right-auto md:bottom-[11svh] md:w-[44%]" style={{ opacity: 0 }}>
           {paso(1, p1.t, <p className={`mt-3 text-[15px] md:mt-4 md:text-xl ${bajada}`}>{p1.s}</p>)}
         </div>
-        <div ref={ref(2)} className="pointer-events-none absolute inset-x-6 top-[10svh] md:left-[6.5%] md:right-[4.5%] md:top-[11.5svh] md:flex md:justify-between" style={{ opacity: 0 }}>
+        <div ref={ref(2)} className="pointer-events-none absolute inset-x-6 top-[max(12svh,92px)] md:left-[6.5%] md:right-[4.5%] md:top-[11.5svh] md:flex md:justify-between" style={{ opacity: 0 }}>
           <div className="md:w-[36%]" data-eje="izq">{paso(2, <><span className="md:hidden">{p2.corto}</span><span className="hidden md:inline">{p2.t}<span className="sr-only">. {p2.t2}</span></span></>, <p className={`mt-2 hidden text-lg md:block ${bajada}`}>{p2.s}</p>, mediano)}</div>
           <div className={`hidden md:block md:w-max md:max-w-[36%] ${mediano}`} data-eje="der"><p aria-hidden="true" className={`${letra} whitespace-nowrap leading-[1.02]`}>{p2.t2}</p><p className={`mt-2 text-lg ${bajada}`}>{p2.s2}</p></div>
         </div>
-        <div ref={ref(3)} className="pointer-events-none absolute inset-x-6 bottom-[3svh] md:bottom-auto md:left-[57%] md:right-[3%] md:top-1/2 md:mt-[-11rem]" style={{ opacity: 0 }}>
+        <div ref={ref(3)} className="pointer-events-none absolute inset-x-6 bottom-[9svh] md:bottom-auto md:left-[57%] md:right-[3%] md:top-1/2 md:mt-[-11rem]" style={{ opacity: 0 }}>
           {/* Paralelo al celular. */}
           <div data-eje="tel">
           {paso(3, p3.t, (
@@ -340,11 +349,11 @@ export default function ComoFunciona() {
           ))}
           </div>
         </div>
-        <div ref={ref(4)} className="pointer-events-none absolute inset-x-6 bottom-[4svh] md:left-[5%] md:right-auto md:bottom-[10svh] md:w-[40%]" style={{ opacity: 0 }}>
+        <div ref={ref(4)} className="pointer-events-none absolute inset-x-6 bottom-[11svh] md:left-[5%] md:right-auto md:bottom-[10svh] md:w-[40%]" style={{ opacity: 0 }}>
           {paso(4, p4.t, <p className={`mt-3 max-w-[25rem] text-[15px] md:mt-5 md:text-xl ${bajada}`}>{p4.s}</p>)}
         </div>
 
-        <div ref={prueba} className="absolute inset-0 flex items-center justify-center px-5 pt-[4svh]" style={{ opacity: 0, visibility: "hidden" }}><Prueba titulo={c.prueba} /></div>
+        <div ref={prueba} className="absolute inset-0 flex items-center justify-center px-5 pt-[4svh]" style={{ visibility: "hidden" }}><Prueba titulo={c.prueba} /></div>
         </div>
 
         {/* Lo de abajo se va poniendo borroso a medida que la escena se cierra. */}
