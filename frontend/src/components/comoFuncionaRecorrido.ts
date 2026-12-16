@@ -8,9 +8,10 @@
  */
 /** Los viajes de cámara entre un paso y el siguiente. */
 export const TRAMOS = { C: [2.05, 3.65], F: [6.7, 7.1], G: [9.55, 10] } as const;
-export const FIN = 10.6;
+/** El final queda pegado a la prueba gratis: con ella puesta, el primer scroll ya baja. */
+export const FIN = 10.14;
 /** Hasta dónde anda sola: la prueba gratis, en el centro. */
-export const HASTA = FIN - 0.05;
+export const HASTA = FIN - 0.02;
 /** Cuánto dura cada toma. */
 export const TOMA1 = 10, TOMA2 = 11.02;
 export const limitar = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
