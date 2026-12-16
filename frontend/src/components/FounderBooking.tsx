@@ -14,14 +14,19 @@
  * grows with its text. `hl` pins the language so the wrapping is the one
  * measured.
  *
- * Tracking (Juan, 2026-11-18): the first click into the calendar fires the
- * standard `Contact` event, once per page view — never `Lead`, so it does
+ * On phones there is no embed: Google's page inside a 340px frame is cramped,
+ * scrolls inside the page and leaves blank space when its layout shifts. A
+ * button opens the same schedule full screen instead.
+ *
+ * Tracking (Juan, 2026-11-18): the first click into the calendar (or on the
+ * phone button) fires the standard `Contact` event, once per page view — never `Lead`, so it does
  * not dilute the signal the campaigns optimise against.
  */
 
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import BotonPostty from "@/components/BotonPostty";
 import { useCopy, useLocale } from "@/i18n/locale";
 import { trackEvent } from "@/lib/pixel";
 
@@ -47,11 +52,13 @@ const COPY = {
     title: "Agendá 30 minutos con Juan",
     ticks: ["Demostración en vivo de Postty con tu marca", "Adaptamos el plan a tu presupuesto"],
     frameTitle: "Agenda de Juan Beines",
+    elegir: "Elegir día y hora",
   },
   en: {
     title: "Book 30 minutes with Juan",
     ticks: ["Live demo of Postty with your brand", "We fit the plan to your budget"],
     frameTitle: "Juan Beines' calendar",
+    elegir: "Pick a day and time",
   },
 };
 
@@ -169,6 +176,13 @@ const reveal = {
 
 export default function FounderBooking() {
   const t = useCopy(COPY);
+  const locale = useLocale();
+  const avisado = useRef(false);
+  const alElegir = () => {
+    if (avisado.current) return;
+    avisado.current = true;
+    trackEvent("Contact", { content_name: "founder_call", content_category: "agenda_juan" });
+  };
   return (
     <section id="agenda" className="px-4 pt-20 sm:px-6">
       <motion.div
@@ -181,8 +195,9 @@ export default function FounderBooking() {
             <h2 className="font-heading text-2xl font-semibold tracking-tight text-[#0D1522] sm:text-3xl">{t.title}</h2>
           </div>
           <Ticks items={t.ticks} />
+          <BotonPostty href={`${BOOKING_BASE}&hl=${locale}`} nueva onClick={alElegir} className="mt-1 w-full justify-center text-[17px] sm:!hidden">{t.elegir}</BotonPostty>
         </div>
-        <div className="border-t border-[#0D1522]/[0.06] bg-white px-2 pt-2 sm:px-4 sm:pt-4">
+        <div className="hidden border-t border-[#0D1522]/[0.06] bg-white px-2 pt-2 sm:block sm:px-4 sm:pt-4">
           <BookingFrame />
         </div>
       </motion.div>
