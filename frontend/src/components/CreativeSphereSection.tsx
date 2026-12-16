@@ -304,7 +304,17 @@ export default function CreativeSphereSection() {
         m.vel += (cruise - m.vel) * Math.min(1, dt * 1.4);
         m.angle += m.vel * dt;
       }
-      if (wheelRef.current) wheelRef.current.style.transform = `rotate(${m.angle}deg)`;
+      const wheel = wheelRef.current;
+      if (wheel) {
+        wheel.style.transform = `rotate(${m.angle}deg)`;
+        /* Only the cards near the top are ever visible. The rest of the circle
+           hangs below the section and still took graphics memory. */
+        const cards = wheel.children, paso = 360 / cards.length;
+        for (let i = 0; i < cards.length; i++) {
+          const a = (((i * paso + m.angle) % 360) + 540) % 360 - 180, v = Math.abs(a) < 64 ? "visible" : "hidden", el = cards[i] as HTMLElement;
+          if (el.style.visibility !== v) el.style.visibility = v;
+        }
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);

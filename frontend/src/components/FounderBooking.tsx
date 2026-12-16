@@ -14,19 +14,20 @@
  * grows with its text. `hl` pins the language so the wrapping is the one
  * measured.
  *
- * On phones there is no embed: Google's page inside a 340px frame is cramped,
- * scrolls inside the page and leaves blank space when its layout shifts. A
- * button opens the same schedule full screen instead.
+ * On phones it is never scaled: the iframe is as wide as the card, so the
+ * text is Google's normal size, and the crop is looked up by width (Google's
+ * header wraps into more lines the narrower it gets).
+ * Chrome's device simulator draws embeds at 2/3 size when it fakes a 3x
+ * screen on a 2x one; real phones don't. Check this block on a phone.
  *
- * Tracking (Juan, 2026-11-18): the first click into the calendar (or on the
- * phone button) fires the standard `Contact` event, once per page view — never `Lead`, so it does
+ * Tracking (Juan, 2026-11-18): the first click into the calendar fires the
+ * standard `Contact` event, once per page view — never `Lead`, so it does
  * not dilute the signal the campaigns optimise against.
  */
 
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import BotonPostty from "@/components/BotonPostty";
 import { useCopy, useLocale } from "@/i18n/locale";
 import { trackEvent } from "@/lib/pixel";
 
@@ -44,21 +45,26 @@ const BOOKING_BASE =
    the whole form. */
 const LAYOUTS = {
   wide: { width: 900, crop: { es: 258, en: 239 }, dialog: 640, closed: 470 },
-  narrow: { width: 380, crop: { es: 353, en: 353 }, dialog: 720, closed: 720 },
+  narrow: { width: 0, crop: { es: 0, en: 0 }, dialog: 720, closed: 720 },
 } as const;
+
+/* Narrow layout: where the picker box starts, by iframe width (measured on
+   the live page, 2026-12-16), minus 6px of air. */
+const NARROW_CROP: Record<"es" | "en", [from: number, crop: number][]> = {
+  es: [[425, 325], [372, 353], [305, 373], [0, 393]],
+  en: [[425, 325], [0, 353]],
+};
 
 const COPY = {
   es: {
     title: "Agendá 30 minutos con Juan",
     ticks: ["Demostración en vivo de Postty con tu marca", "Adaptamos el plan a tu presupuesto"],
     frameTitle: "Agenda de Juan Beines",
-    elegir: "Elegir día y hora",
   },
   en: {
     title: "Book 30 minutes with Juan",
     ticks: ["Live demo of Postty with your brand", "We fit the plan to your budget"],
     frameTitle: "Juan Beines' calendar",
-    elegir: "Pick a day and time",
   },
 };
 
@@ -100,8 +106,10 @@ export function BookingFrame({ layout = "auto" }: { layout?: "auto" | "wide" | "
 
   const kind = layout === "auto" ? (boxWidth >= 620 ? "wide" : "narrow") : layout;
   const L = LAYOUTS[kind];
-  const crop = L.crop[locale];
-  const scale = boxWidth ? boxWidth / L.width : 1;
+  const narrow = kind === "narrow";
+  const width = narrow ? Math.round(boxWidth) : L.width;
+  const crop = narrow ? NARROW_CROP[locale].find(([from]) => width >= from)![1] : L.crop[locale];
+  const scale = boxWidth && !narrow ? boxWidth / L.width : 1;
   const height = open ? L.dialog : L.closed;
 
   return (
@@ -119,7 +127,7 @@ export function BookingFrame({ layout = "auto" }: { layout?: "auto" | "wide" | "
           loading="lazy"
           className="absolute left-0 top-0 border-0 bg-white"
           style={{
-            width: L.width,
+            width,
             height: 2 * crop + L.dialog,
             transform: `translateY(${-crop * scale}px) scale(${scale})`,
             transformOrigin: "top left",
@@ -176,13 +184,6 @@ const reveal = {
 
 export default function FounderBooking() {
   const t = useCopy(COPY);
-  const locale = useLocale();
-  const avisado = useRef(false);
-  const alElegir = () => {
-    if (avisado.current) return;
-    avisado.current = true;
-    trackEvent("Contact", { content_name: "founder_call", content_category: "agenda_juan" });
-  };
   return (
     <section id="agenda" className="px-4 pt-20 sm:px-6">
       <motion.div
@@ -195,9 +196,8 @@ export default function FounderBooking() {
             <h2 className="font-heading text-2xl font-semibold tracking-tight text-[#0D1522] sm:text-3xl">{t.title}</h2>
           </div>
           <Ticks items={t.ticks} />
-          <BotonPostty href={`${BOOKING_BASE}&hl=${locale}`} nueva onClick={alElegir} className="mt-1 w-full justify-center text-[17px] sm:!hidden">{t.elegir}</BotonPostty>
         </div>
-        <div className="hidden border-t border-[#0D1522]/[0.06] bg-white px-2 pt-2 sm:block sm:px-4 sm:pt-4">
+        <div className="border-t border-[#0D1522]/[0.06] bg-white pt-2 sm:px-4 sm:pt-4">
           <BookingFrame />
         </div>
       </motion.div>

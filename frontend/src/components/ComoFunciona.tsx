@@ -240,7 +240,7 @@ export default function ComoFunciona() {
       });
 
       if (prueba.current) {
-        const o = suave(TRAMOS.G[1] - 0.06, TRAMOS.G[1] + 0.28, u) * (1 - suave(0, 0.3, sale));
+        const o = suave(TRAMOS.G[1] - 0.14, TRAMOS.G[1] + 0.1, u) * (1 - suave(0, 0.3, sale));
         /* Cada parte con su opacidad: si se apaga el conjunto, el vidrio se queda sin nada que esmerilar y se ve pelado. */
         prueba.current.style.setProperty("--ve", o > 0.995 ? "1" : o.toFixed(3)); prueba.current.style.visibility = o < 0.01 ? "hidden" : "visible";
         prueba.current.style.transform = o > 0.995 ? "none" : `translate3d(0, ${((1 - o) * 60).toFixed(1)}px, 0)`;

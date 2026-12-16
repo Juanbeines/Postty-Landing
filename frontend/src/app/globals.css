@@ -61,6 +61,10 @@ body {
   font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
 }
 
+/* La landing tiene su propio fondo (StudioBackdrop): este quedaba tapado, pero
+   igual ocupaba memoria de la placa a lo largo de toda la página. */
+html:has(.estudio) body { background-image: none; }
+
 .font-heading {
   font-family: "Outfit", Arial, Helvetica, sans-serif;
 }

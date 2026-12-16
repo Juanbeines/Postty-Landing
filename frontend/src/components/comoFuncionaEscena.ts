@@ -317,6 +317,8 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
         });
       } else logros.forEach((m) => { m.visible = false; });
 
+      /* Si se baja de golpe, los vidrios se apagan con la escena: no quedan flotando sobre lo que sigue. */
+      if (sale > 0) { const q = 1 - suave(0, 0.14, sale); [...iconos, ...estilo, ...logros].forEach((m) => { if (m.visible) { m.material.uniforms.op.value *= q; m.visible = q > 0.01; } }); }
       if (hay) { rend.setRenderTarget(detras); rend.clear(); rend.render(solaFoto, cam); }
       rend.setRenderTarget(null); rend.clear(); rend.render(solaFoto, cam); if (hay) rend.render(mundo, cam);
 
