@@ -30,7 +30,7 @@ const COPY = {
     titulo: "¿Cómo funciona?",
     pasos: [
       { t: "Conectás tus redes y tu tienda", s: "Postty entra con tu permiso y conoce tu marca." },
-      { t: "Aprende tu estilo", t2: "Analiza tu competencia", s: "Tus colores, tu audiencia y tus productos.", s2: "Qué publican y qué les funciona." },
+      { t: "Aprende tu estilo", t2: "Analiza tu competencia", corto: "Aprende tu estilo y mira a tu competencia", s: "Tus colores, tu audiencia y tus productos.", s2: "Qué publican y qué les funciona." },
       { t: "Publicás con un audio o un clic", s: "Se lo decís al chat, como a alguien de tu equipo." },
       { t: "Postty aprende qué funcionó", s: "Y mejora tus campañas y tus redes mientras vos te dedicás a tu negocio." },
     ],
@@ -48,7 +48,7 @@ const COPY = {
     titulo: "How does it work?",
     pasos: [
       { t: "Connect your socials and your store", s: "Postty comes in with your permission and gets to know your brand." },
-      { t: "It learns your style", t2: "It studies your competitors", s: "Your colors, your audience and your products.", s2: "What they post and what works for them." },
+      { t: "It learns your style", t2: "It studies your competitors", corto: "It learns your style and watches your competitors", s: "Your colors, your audience and your products.", s2: "What they post and what works for them." },
       { t: "Publish with a voice note or a click", s: "Tell the chat, like you would tell someone on your team." },
       { t: "Postty learns what worked", s: "And improves your campaigns and socials while you run your business." },
     ],
@@ -293,7 +293,7 @@ export default function ComoFunciona() {
           {paso(1, p1.t, <p className={`mt-3 text-[15px] md:mt-4 md:text-xl ${bajada}`}>{p1.s}</p>)}
         </div>
         <div ref={ref(2)} className="pointer-events-none absolute inset-x-6 top-[10svh] md:left-[6.5%] md:right-[4.5%] md:top-[11.5svh] md:flex md:justify-between" style={{ opacity: 0 }}>
-          <div className="md:w-[36%]" data-eje="izq">{paso(2, <>{p2.t}<span className="md:sr-only"><br />{p2.t2}</span></>, <p className={`mt-2 hidden text-lg md:block ${bajada}`}>{p2.s}</p>, mediano)}</div>
+          <div className="md:w-[36%]" data-eje="izq">{paso(2, <><span className="md:hidden">{p2.corto}</span><span className="hidden md:inline">{p2.t}<span className="sr-only">. {p2.t2}</span></span></>, <p className={`mt-2 hidden text-lg md:block ${bajada}`}>{p2.s}</p>, mediano)}</div>
           <div className={`hidden md:block md:w-max md:max-w-[36%] ${mediano}`} data-eje="der"><p aria-hidden="true" className={`${letra} whitespace-nowrap leading-[1.02]`}>{p2.t2}</p><p className={`mt-2 text-lg ${bajada}`}>{p2.s2}</p></div>
         </div>
         <div ref={ref(3)} className="pointer-events-none absolute inset-x-6 top-[10svh] md:left-[57%] md:right-[3%] md:top-1/2 md:mt-[-11rem]" style={{ opacity: 0 }}>
@@ -302,7 +302,7 @@ export default function ComoFunciona() {
           {paso(3, p3.t, (
             <div className="md:max-w-[26rem]">
               <p className={`mt-4 hidden text-xl md:block ${bajada}`}>{p3.s}</p>
-              <p className={`mt-2 text-[13px] leading-snug md:mt-8 md:text-[17px] ${bajada}`}>{c.ias}</p>
+              <p className={`sr-only md:not-sr-only md:mt-8 md:text-[17px] md:leading-snug ${bajada}`}>{c.ias}</p>
               {/* Dos arriba, tres abajo, al mismo ancho que el texto. */}
               <ul className="mt-2 flex gap-2 md:mt-4 md:grid md:grid-cols-6 md:gap-2.5">
                 {IAS.map(([f, n], i) => (

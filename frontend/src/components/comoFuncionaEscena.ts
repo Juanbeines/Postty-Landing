@@ -29,16 +29,16 @@ const INCLINA = { C: 9, F: 21 };
 const ESTILO: Record<"ancho" | "alto", (Lugar | null)[]> = {
   // paleta, tipografía, producto ×3, competencia ×3
   ancho: [[-0.72, 0.2, 0.86, 24, 0.96], [-0.36, 0.22, 1.08, 20, 0.9], [-0.78, -0.42, 0.72, 28, 1], [-0.53, -0.28, 0.88, 22, 0.94], [-0.29, -0.42, 1.06, 18, 0.96], [0.33, -0.14, 1.12, -20, 1], [0.56, -0.2, 0.92, -25, 1], [0.79, -0.22, 0.76, -30, 1.02]],
-  alto: [[-0.5, 0.5, 0.9, 16, 0.56], null, [-0.62, -0.46, 0.85, 18, 0.56], null, [-0.62, 0.08, 0.96, 16, 0.6], [0.63, 0.32, 1, -16, 0.6], [0.63, -0.22, 0.85, -20, 0.6], null],
+  alto: [[-0.53, 0.42, 0.9, 16, 0.58], null, null, null, [-0.6, -0.2, 0.92, 16, 0.78], null, [0.6, 0.02, 0.9, -18, 0.72], null],
 };
 const LOGROS: Record<"ancho" | "alto", (Lugar | null)[]> = {
   // campaña, reels, me gusta, venta, mejor anuncio. Sólo una punta queda tapada.
   ancho: [[0.7, 0.46, 1.1, -20, 0.86], [0.02, 0.33, 1.12, 12, 0.86], [0.68, -0.26, 0.76, -24, 0.84], [0.11, -0.36, 0.95, 8, 0.94], [0.25, 0.72, 1.16, 4, 0.76]],
-  alto: [[-0.5, 0.7, 1.05, 10, 0.5], [-0.58, 0.02, 1, 12, 0.46], [0.62, 0.1, 0.7, -18, 0.5], [-0.55, -0.3, 0.95, 8, 0.5], null],
+  alto: [[-0.52, 0.63, 1.05, 10, 0.47], null, [0.62, 0.1, 0.7, -18, 0.5], [-0.55, -0.3, 0.95, 8, 0.5], null],
 };
 
 /** En qué segundo de la toma entra cada uno: primero se publica, después llegan los resultados. */
-const LLEGADA = [3.2, 2.2, 4.2, 5.2, 6.2];
+const LLEGADA = { ancho: [3.2, 2.2, 4.2, 5.2, 6.2], alto: [5, 2.2, 2.4, 3.8, 6.2] };
 
 /** Qué se miró de cada posteo de la competencia (x, y, ancho, alto; 0–1). */
 const FOCO: [number, number, number, number][] = [[0.36, 0.22, 0.48, 0.66], [0.06, 0.87, 0.88, 0.1], [0.22, 0.2, 0.56, 0.66]];
@@ -243,7 +243,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
         poner(TOMA1 + Math.max(0, s4 - 0.35), c); qAntes.copy(cam.quaternion); poner(s, c); qAntes.slerp(cam.quaternion, 0.45);
         const z = Math.min(5.2, Math.max(2, lejosDe(ella3))), corre = chico() ? 0 : (2 * curva(ELLA_X, s4) - 1 - 0.46) * 0.8, L = LOGROS[modo()];
         logros.forEach((m, i) => {
-          const l = L[i], e = limitar((s4 - LLEGADA[i]) / 1.1), p = (1 - (1 - e) ** 3) * (1 - suave(8.1, 8.6, s4)); if (!l) { m.visible = false; return; }
+          const l = L[i], e = limitar((s4 - LLEGADA[modo()][i]) / 1.1), p = (1 - (1 - e) ** 3) * (1 - suave(8.1, 8.6, s4)); if (!l) { m.visible = false; return; }
           const S: Sitio = { a: enVista(l[0] + corre, l[1] + Math.sin(tiempo * 0.7 + i * 1.7) * 0.006, l[2] * z, c), s: pxDe(c, l[2] * z) * l[4], q: qAntes.clone().multiply(giro.setFromAxisAngle(eje.set(1, 0, 0), rad(INCLINA.F))).multiply(giro.setFromAxisAngle(eje.set(0, 1, 0), rad(l[3]))) };
           hay = colgar(m, S, null, p, tiempo, i) || hay;
         });
