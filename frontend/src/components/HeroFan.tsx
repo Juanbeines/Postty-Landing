@@ -23,7 +23,7 @@
  * raw wheel input arrives in steps, and without the smoothing it ratchets.
  */
 
-import LuzBorde from "./LuzBorde";
+import BotonPostty from "./BotonPostty";
 import {
   animate,
   AnimatePresence,
@@ -315,20 +315,20 @@ export default function HeroFan({ appUrl }: { appUrl: string }) {
   const centre = mod(base);
 
   const cta = (extra: string) => (
-    <motion.a
-      href={appUrl}
-      onClick={() => trackEvent("Lead", { content_name: "hero_cta_probar_gratis", content_category: "trial_intent" })}
+    <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.55 }}
-      whileHover={{ y: -2, scale: 1.015 }}
-      whileTap={{ scale: 0.98 }}
-      className={`group pointer-events-auto items-center gap-2.5 boton-azul rounded-full px-9 py-4 text-base font-semibold text-white md:px-8 md:py-3.5 md:text-base ${extra}`}
+      className={`pointer-events-auto ${extra}`}
     >
-      <LuzBorde />
-      {t.cta}
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 ease-out group-hover:translate-x-[2px]"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-    </motion.a>
+      <BotonPostty
+        href={appUrl}
+        onClick={() => trackEvent("Lead", { content_name: "hero_cta_probar_gratis", content_category: "trial_intent" })}
+        className="text-base md:text-[17px]"
+      >
+        {t.cta}
+      </BotonPostty>
+    </motion.div>
   );
 
   return (

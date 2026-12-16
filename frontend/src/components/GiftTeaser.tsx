@@ -48,7 +48,9 @@ export default function GiftTeaser() {
   useEffect(() => {
     const ver = () => {
       const film = window.innerWidth < 768 ? document.getElementById("como-funciona") : null;
-      setTurno(!film ? "normal" : film.getBoundingClientRect().bottom < window.innerHeight * 0.4 ? "ya" : "espera");
+      /* Tampoco tapa la comparación ni los contactos del pie. */
+      const tapa = film && ["comparacion", "pie"].some((id) => { const r = document.getElementById(id)?.getBoundingClientRect(); return !!r && r.top < window.innerHeight * 0.7 && r.bottom > window.innerHeight * 0.5; });
+      setTurno(tapa ? "espera" : !film ? "normal" : film.getBoundingClientRect().bottom < window.innerHeight * 0.4 ? "ya" : "espera");
     };
     ver();
     window.addEventListener("scroll", ver, { passive: true }); window.addEventListener("resize", ver);

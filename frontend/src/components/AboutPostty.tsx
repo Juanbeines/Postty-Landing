@@ -38,10 +38,10 @@ const COPY = {
 export default function AboutPostty() {
   const t = useCopy(COPY);
   const locale = useLocale();
-  const link = "underline underline-offset-2 transition hover:text-[#0D1522]";
+  const link = "underline underline-offset-2 transition hover:text-white";
 
   return (
-    <div className="mx-auto mt-10 max-w-6xl space-y-2 text-xs leading-relaxed text-[#0D1522]/45">
+    <div className="space-y-2 text-xs leading-relaxed text-white/55">
       <p>
         {t.youtube}{" "}
         <a href={localePath(locale, "/privacy/")} className={link}>{t.privacy}</a>{" "}

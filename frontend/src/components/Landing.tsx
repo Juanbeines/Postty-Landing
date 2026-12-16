@@ -17,13 +17,13 @@ import Confetti from "@/components/Confetti";
 import ComoFunciona from "@/components/ComoFunciona";
 import HeroFan from "@/components/HeroFan";
 import StudioBackdrop from "@/components/StudioBackdrop";
-import BusinessCloud from "@/components/BusinessCloud";
+import Cierre from "@/components/Cierre";
+import Facturas from "@/components/Facturas";
 import AppsBento from "@/components/AppsBento";
-import AboutPostty from "@/components/AboutPostty";
+import Pie from "@/components/Pie";
 import { EMPEZAR_URL, trackEvent, useAppUrl, useCheckoutUrl } from "@/lib/pixel";
 import { onGiftJustClosed, useGiftDiscount } from "@/lib/giftDiscount";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { localePath } from "@/i18n/config";
 import { useCopy, useLocale } from "@/i18n/locale";
 // Untitled UI icons (MIT) — the credit allowance lines.
 import { Image01 as ImageIcon, VideoRecorder as VideoIcon } from "@untitledui/icons";
@@ -1416,17 +1416,6 @@ const PAGE_COPY = {
     whySub: "Tu equipo",
     linkedin: (name: string) => `LinkedIn de ${name}`,
     faqTitle: "Preguntas frecuentes",
-    finalTitle: "¿Listo para dejar de pagar una agencia?",
-    finalCta: "Empezar gratis",
-    footer: {
-      legal: "Legal",
-      privacy: "Política de privacidad",
-      terms: "Términos de servicio",
-      company: "Empresa",
-      resources: "Recursos",
-      learn: "Aprendé",
-      rights: "Todos los derechos reservados.",
-    },
     modal: {
       privacy: "Política de Privacidad",
       terms: "Términos y Condiciones de Uso",
@@ -1442,17 +1431,6 @@ const PAGE_COPY = {
     whySub: "Your team",
     linkedin: (name: string) => `${name} on LinkedIn`,
     faqTitle: "Frequently asked questions",
-    finalTitle: "Ready to stop paying an agency?",
-    finalCta: "Start free",
-    footer: {
-      legal: "Legal",
-      privacy: "Privacy policy",
-      terms: "Terms of service",
-      company: "Company",
-      resources: "Resources",
-      learn: "Learn",
-      rights: "All rights reserved.",
-    },
     modal: {
       privacy: "Privacy Policy",
       terms: "Terms and Conditions of Use",
@@ -1693,9 +1671,10 @@ export default function Landing() {
       {/* ── Pricing ── */}
       <PricingSection />
 
-      {/* ── Business types ── */}
-      {/* Emoji-pill version (BusinessTypesSection) is still defined above. */}
-      <BusinessCloud />
+      {/* ── Compará las facturas ──
+          Replaced "Hecho para marcas que ya venden" (archived at
+          _extras/BusinessCloud.tsx). */}
+      <Facturas />
 
       {/* ── Tu equipo / ¿Por qué Postty? ──
           One white glass card per person: framed photo on top (name + role
@@ -1845,146 +1824,12 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── Final CTA ── */}
-      <section id="empezar" className="px-6 py-20 sm:px-10 md:px-16">
-        <div className="relative mx-auto aspect-[9/16] overflow-hidden rounded-3xl sm:aspect-video">
-          {/* Mobile portrait image */}
-          <Image
-            src="/end-mobile.webp"
-            alt="Relax with Postty"
-            fill
-            sizes="(max-width: 639px) 100vw, 0px"
-            className="object-cover object-center sm:hidden"
-          />
-          {/* Desktop landscape image */}
-          <Image
-            src="/end.png"
-            alt="Relax with Postty"
-            fill
-            sizes="(min-width: 640px) 100vw, 0px"
-            className="hidden object-cover object-center sm:block sm:[transform:scale(2)_translate(57.5px,-15px)]"
-          />
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
-            <h2 className="font-heading text-xl font-semibold text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.4)] sm:text-2xl md:text-3xl lg:text-4xl">
-              {t.finalTitle}
-            </h2>
-            <div className="mt-5">
-              <motion.a
-                href={EMPEZAR_URL}
-                onClick={() => trackEvent("Lead", { content_name: "final_cta_empezar_gratis", content_category: "trial_intent" })}
-                className="group inline-flex items-center gap-2 rounded-full bg-white/15 px-8 py-3.5 text-base font-semibold text-white shadow-[0_6px_20px_rgba(0,0,0,0.07),inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-[6px]"
-                whileHover={{ y: -2, scale: 1.015 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ type: "spring", stiffness: 340, damping: 22 }}
-              >
-                {t.finalCta}
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 ease-out group-hover:translate-x-[2px]"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </motion.a>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ── Final CTA ── las piezas corren arriba y abajo, la frase al medio. */}
+      <Cierre />
 
       </main>
 
-      {/* ── Footer ── */}
-      <footer className="px-4 py-12">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 sm:flex-row sm:justify-between">
-          <div>
-            <p className="font-heading text-xl font-extrabold tracking-[-0.08em] text-[#0D1522]">Postty</p>
-            <p className="mt-2 text-sm text-[#0D1522]/50">soporte@posttyai.com</p>
-            {/* Contact pills — glass, stacked, same language as the ones
-                under pricing and the team grid. Both are brand-coloured icon
-                + label; the footer versions are sized down to meta scale.
-                items-start so each pill hugs its own label instead of
-                stretching to the column width. */}
-            <div className="mt-3 flex flex-col items-start gap-2">
-              <a
-                href={buildWhatsAppUrl(locale)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("Lead", { content_name: "footer_whatsapp", content_category: "contacto_whatsapp" })}
-                className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/45 px-4 py-2 text-sm font-medium text-[#0D1522] shadow-[0_2px_12px_rgba(13,21,34,0.05),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl backdrop-saturate-150 transition hover:bg-white/65 hover:shadow-[0_6px_20px_rgba(13,21,34,0.09),inset_0_1px_0_rgba(255,255,255,0.8)]"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/>
-                </svg>
-                WhatsApp
-              </a>
-              <a
-                href="https://www.instagram.com/posttyai/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/45 px-4 py-2 text-sm font-medium text-[#0D1522] shadow-[0_2px_12px_rgba(13,21,34,0.05),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl backdrop-saturate-150 transition hover:bg-white/65 hover:shadow-[0_6px_20px_rgba(13,21,34,0.09),inset_0_1px_0_rgba(255,255,255,0.8)]"
-              >
-                <svg
-                  width="16" height="16" viewBox="0 0 24 24" fill="none"
-                  stroke="url(#ig-gradient-footer)" strokeWidth="2"
-                  strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="ig-gradient-footer" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stopColor="#FFD521" />
-                      <stop offset="30%" stopColor="#F50000" />
-                      <stop offset="62%" stopColor="#B900B4" />
-                      <stop offset="100%" stopColor="#4C68D7" />
-                    </linearGradient>
-                  </defs>
-                  <rect x="2" y="2" width="20" height="20" rx="5.5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
-                  <path d="M17.5 6.5h.01" />
-                </svg>
-                @posttyai
-              </a>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-10 text-sm">
-            <div>
-              <p className="mb-2 font-medium text-[#0D1522]/40">{t.footer.legal}</p>
-              <a
-                href={localePath(locale, "/privacy/")}
-                onClick={(e) => { e.preventDefault(); setLegalModal("privacy"); }}
-                className="block text-[#0D1522]/60 transition hover:text-[#0D1522]"
-              >
-                {t.footer.privacy}
-              </a>
-              <a
-                href={localePath(locale, "/terms/")}
-                onClick={(e) => { e.preventDefault(); setLegalModal("tyc"); }}
-                className="mt-1 block text-[#0D1522]/60 transition hover:text-[#0D1522]"
-              >
-                {t.footer.terms}
-              </a>
-            </div>
-            <div>
-              <p className="mb-2 font-medium text-[#0D1522]/40">{t.footer.company}</p>
-              <a href="#como-funciona" className="block text-[#0D1522]/60 transition hover:text-[#0D1522]">{t.howItWorks}</a>
-            </div>
-            <div>
-              <p className="mb-2 font-medium text-[#0D1522]/40">{t.footer.resources}</p>
-              <a href="#faq" className="block text-[#0D1522]/60 transition hover:text-[#0D1522]">FAQ</a>
-              {locale === "es" && (
-                <a href="/recursos/" className="mt-1 block text-[#0D1522]/60 transition hover:text-[#0D1522]">Guías</a>
-              )}
-            </div>
-            <div>
-              <p className="mb-2 font-medium text-[#0D1522]/40">{t.footer.learn}</p>
-              {LEARN[locale].map(([href, texto]) => (
-                <a key={href} href={href} className="mt-1 block text-[#0D1522]/60 transition hover:text-[#0D1522]">{texto}</a>
-              ))}
-            </div>
-          </div>
-        </div>
-        {/* YouTube y uso responsable de la IA: Google lo pide a la vista en la home */}
-        <AboutPostty />
-        <div className="mx-auto mt-8 max-w-6xl pt-6 text-center text-xs text-[#0D1522]/40">
-          © {new Date().getFullYear()} Postty. {t.footer.rights}
-        </div>
-        <p className="mx-auto mt-3 w-full max-w-6xl text-center text-xs text-[#0D1522]/45">
-          {locale === "es" ? "Página web desarrollada por" : "Website developed by"}{" "}
-          <a href="mailto:dario@ellosduermen.com.ar" className="transition hover:text-[#0D1522]">dario@ellosduermen.com.ar</a>
-        </p>
-      </footer>
+      <Pie aprende={LEARN[locale]} abrirLegal={setLegalModal} />
 
       {/* ── Legal Modals ── */}
       <LegalModal open={legalModal === "privacy"} onClose={() => setLegalModal(null)} title={t.modal.privacy} notice={t.modal.notice}>
