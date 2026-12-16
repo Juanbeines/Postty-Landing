@@ -3,6 +3,15 @@ import { BASIC, PRO, VIGENCIA } from "./precios";
 import type { Guia } from "./tipos";
 
 const METRICOOL = { texto: "Metricool: planes y precios", url: "https://metricool.com/pricing/" };
+const PREDIS = { texto: "Predis.ai: planes y precios", url: "https://predis.ai/pricing/" };
+const CANVA_GROW = { texto: "Canva: novedades de Canva Grow (junio de 2026)", url: "https://www.canva.com/newsroom/news/canva-grow/" };
+const CANVA_META = { texto: "Canva: publicar anuncios en Meta", url: "https://www.canva.com/help/publish-to-meta/" };
+const META_CONECTOR = { texto: "Meta: conectores de IA para anuncios", url: "https://www.facebook.com/business/news/meta-ads-ai-connectors" };
+const META_MCP = {
+  texto: "Meta: qué es el servidor MCP de anuncios",
+  url: "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview",
+};
+const META_BLOG = { texto: "Meta para desarrolladores: servidor MCP de anuncios (julio de 2026)", url: "https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/" };
 const ADWIZE = { texto: "Adwize: precios", url: "https://adwize.ai/es/tarifs" };
 const ADAMIGO = { texto: "AdAmigo.ai: precios", url: "https://www.adamigo.ai/pricing" };
 const ZEELY = { texto: "Zeely: sitio oficial", url: "https://zeely.ai/" };
@@ -134,13 +143,13 @@ export const MAS: Guia[] = [
     slug: "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram",
     titulo: "IA que crea y publica anuncios de Facebook e Instagram",
     descripcion:
-      "Qué IA arma y publica campañas de Facebook e Instagram Ads sin saber de publicidad: Postty, Adwize, AdAmigo, Zeely y Advantage+, con precios y diferencias.",
+      "Qué IA crea los anuncios y publica la campaña en Facebook e Instagram: cinco opciones con precios, ocho ángulos para pedir y qué controlar antes de publicar.",
     h1: "IA que crea y publica tus anuncios de Facebook e Instagram",
     respuesta:
       "Si no sabés de publicidad, necesitás una IA que haga las tres cosas: las piezas, la campaña y la lectura de los resultados. Postty las hace desde un chat en español y se paga en pesos argentinos. Adwize, AdAmigo y Zeely hacen algo parecido y cobran en moneda extranjera. Advantage+, de Meta, es gratis, pero las piezas las ponés vos.",
-    corto: "IA que publica anuncios",
+    corto: "IA que crea y publica anuncios",
     tema: "Publicidad",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
       { t: "nota", texto: "Esta comparación la hace Postty. Los datos de las demás salen de sus sitios, revisados el 15 de diciembre de 2026." },
       { t: "h2", texto: "Las opciones, lado a lado" },
@@ -151,6 +160,7 @@ export const MAS: Guia[] = [
         ["**Zeely**", "Crea y lanza anuncios estáticos y de video", "Consultá en su sitio", "Cubre varias plataformas de anuncios"],
         ["**Meta Advantage+**", "Automatiza público, ubicaciones y presupuesto", "Gratis", "Está dentro de Meta. Vos llevás las piezas y la idea"],
       ], nota: "En todos los casos la pauta se la pagás aparte a Meta." },
+      { t: "p", texto: "Si solo necesitás la imagen y la campaña la armás vos, te alcanza con un generador como AdCreative.ai, Canva o Photoroom. Si ya trabajás con ChatGPT o Claude, también existe el [conector oficial de Meta](/conector-oficial-de-meta-ads/)." },
       { t: "h2", texto: "Qué mirar antes de elegir" },
       { t: "ol", items: [
         "**Que la campaña quede en tu cuenta.** Si te vas, los datos y el historial son tuyos.",
@@ -168,16 +178,37 @@ export const MAS: Guia[] = [
         "La publicás en tu cuenta publicitaria.",
         "A los días te dice qué anuncio pausar, cuál renovar y dónde poner más presupuesto.",
       ] },
+      { t: "h2", texto: "Ocho ángulos para pedir" },
+      { t: "p", texto: "Pedir diez anuncios iguales con otro fondo no sirve. Pedí motivos distintos para comprar. Con una mochila de ejemplo:" },
+      { t: "tabla", cabeza: ["Ángulo", "El anuncio"], filas: [
+        ["Problema", "*La notebook, el mate y la muda. Todo en la misma mochila*"],
+        ["Detalle", "*El cierre que no se traba*"],
+        ["Comparación", "*Una de $40.000 por año, o esta por cinco*"],
+        ["Objeción", "*Sí, entra como equipaje de mano*"],
+        ["Uso", "*De la oficina a la cancha*"],
+        ["Prueba", "Una reseña real, tal cual"],
+        ["Regalo", "*Para el que nunca sabe qué quiere*"],
+        ["Oferta", "*20% hasta el domingo*, si es verdad"],
+      ] },
+      { t: "h2", texto: "Cinco controles antes de publicar" },
+      { t: "ol", items: [
+        "El producto es igual al que vendés.",
+        "El precio y la promo existen en la página.",
+        "El texto se lee en un celular.",
+        "El link lleva al producto, no al inicio.",
+        "No promete algo que Meta rechaza: plata, curas o cambios físicos.",
+      ] },
       { t: "h2", texto: "Cuánta plata hace falta en anuncios" },
       { t: "p", texto: "Depende del producto y del objetivo. Lo explicamos con cuentas en [cuánto invertir en publicidad](/cuanto-invertir-en-publicidad/)." },
     ],
     preguntas: [
       { q: "¿Qué IA publica campañas de Meta sin saber de publicidad?", a: "Postty: le pedís la campaña en un chat, la revisás y la publica en tu propia cuenta de Meta. Otras opciones son Adwize, AdAmigo y Zeely." },
+      { q: "¿Cuántos anuncios necesito por campaña?", a: "Para un negocio chico, entre 3 y 5 con ángulos distintos. Más piezas con poco presupuesto no llegan a mostrarse." },
       { q: "¿Es seguro conectar mi cuenta de Meta?", a: "Sí, si la conexión es la oficial de Meta. Una herramienta seria nunca te pide la contraseña." },
       { q: "¿La IA garantiza ventas?", a: "No. Mejora las piezas y el seguimiento. El resultado depende también del producto, el precio, la tienda y la inversión." },
     ],
     fuentes: [ADWIZE, ADAMIGO, ZEELY],
-    relacionadas: ["automatizar-campanas-meta", "mejorar-anuncios-meta", "cuanto-invertir-en-publicidad"],
+    relacionadas: ["conector-oficial-de-meta-ads", "mejorar-anuncios-meta", "cuanto-invertir-en-publicidad"],
   },
   {
     slug: "chatgpt-para-marketing",
@@ -221,65 +252,6 @@ export const MAS: Guia[] = [
       { q: "¿ChatGPT respeta los colores de mi marca?", a: "Si se los indicás en cada pedido se acerca. Postty los guarda una vez y los usa en todas las piezas." },
     ],
     relacionadas: ["mcp", "que-es-un-agente-de-marketing-con-ia", "ia-para-redes-sociales"],
-  },
-  {
-    slug: "videos-con-ia-para-instagram-y-tiktok",
-    titulo: "Videos con IA para Instagram y TikTok: tipos y pasos | Postty",
-    descripcion:
-      "Qué tipos de video se pueden hacer con IA para Instagram y TikTok, cuál conviene según tu negocio, cuánto tienen que durar y cómo escribir un buen comienzo.",
-    h1: "Videos con IA para Instagram y TikTok",
-    respuesta:
-      "Con IA podés hacer cuatro tipos de video: una persona que habla de tu producto, el producto en movimiento, una animación con textos, y tus propias grabaciones editadas. Postty hace los cuatro desde un chat, con tu marca. El tipo depende de qué tenés que explicar, no de cuál queda más llamativo.",
-    corto: "Videos para Instagram y TikTok",
-    tema: "Videos",
-    actualizado: HOY,
-    bloques: [
-      { t: "h2", texto: "Qué video te conviene" },
-      { t: "tabla", cabeza: ["Tipo", "Sirve para", "Qué necesitás"], filas: [
-        ["Una persona habla", "Contar un problema y cómo lo resolvés", "La foto del producto y una idea"],
-        ["Producto en movimiento", "Mostrar textura, forma y uso", "Una buena foto"],
-        ["Animado, con textos", "Servicios, pasos, promociones, explicar algo", "La idea"],
-        ["Tus videos editados", "Mostrar tu local, tu trabajo o a vos", "Lo que grabaste con el celular"],
-      ] },
-      { t: "h2", texto: "Los primeros segundos deciden" },
-      { t: "p", texto: "La gente resuelve enseguida si sigue o pasa. Empezá por lo concreto:" },
-      { t: "ul", items: [
-        "**Un problema:** *Tu perro se rasca todo el día y no son pulgas*.",
-        "**Un resultado a la vista:** la mesa terminada, el plato servido.",
-        "**Una pregunta que tu cliente se hace:** *¿Cuánto dura una batería en invierno?*",
-        "**Un error común:** *No laves la lana así*.",
-      ] },
-      { t: "p", texto: "No empieces con tu logo, ni con un saludo, ni contando hace cuántos años estás." },
-      { t: "h2", texto: "Duración y formato" },
-      { t: "ul", items: [
-        "Vertical, 9:16. El mismo archivo sirve para reels, historias y TikTok.",
-        "Una idea por video. Si tenés tres, son tres videos.",
-        "Con subtítulos: mucha gente mira sin sonido.",
-        "Textos lejos de los bordes de arriba y de abajo, que los tapan los botones.",
-      ] },
-      { t: "p", texto: "Las medidas exactas están en [medidas de imágenes y videos](/medidas-imagenes-instagram-y-anuncios/)." },
-      { t: "h2", texto: "Un guion corto que funciona" },
-      { t: "ol", items: [
-        "**El problema**, en una frase.",
-        "**El producto en uso**, resolviéndolo.",
-        "**Una prueba:** un detalle, una medida, un dato real.",
-        "**Qué hacer ahora:** *mirá los colores en el link*.",
-      ] },
-      { t: "h2", texto: "Qué cuidar con la IA" },
-      { t: "ul", items: [
-        "Que el producto no cambie de forma, de color ni de etiqueta.",
-        "Que la persona no diga que es clienta si no lo es. Una recomendación inventada engaña.",
-        "Que la voz suene de acá, si vendés acá.",
-      ] },
-      { t: "h2", texto: "Cómo se hace en Postty" },
-      { t: "p", texto: "Le pedís el video en el chat, elegís el tipo y ves el guion antes de generarlo. Podés usar un avatar, tu propia cara o tus grabaciones. Después lo publicás o lo sumás a una campaña. Un video de 10 segundos con una persona usa 20 créditos." },
-    ],
-    preguntas: [
-      { q: "¿Cuál es la mejor IA para hacer videos de productos en Argentina?", a: "Depende del trabajo. Para editar vos, CapCut. Para animar una foto suelta, Photoroom o Creatify. Para que el video salga con tu marca, en español, y además se publique o se use en una campaña, Postty." },
-      { q: "¿Puedo hacer videos sin mostrar mi cara?", a: "Sí, con un avatar, con el producto solo o con una animación." },
-      { q: "¿Se pueden usar en anuncios de Meta?", a: "Sí. Se publican como cualquier otro video." },
-    ],
-    relacionadas: ["videos-ugc-con-ia", "medidas-imagenes-instagram-y-anuncios", "ideas-de-contenido-para-instagram"],
   },
   {
     slug: "medidas-imagenes-instagram-y-anuncios",
@@ -334,7 +306,7 @@ export const MAS: Guia[] = [
       { q: "¿Qué tamaño uso para un anuncio de Meta?", a: "Lo mejor es llevar la misma pieza en 4:5, 1:1 y 9:16, para que se vea bien en cada ubicación." },
     ],
     fuentes: [BUFFER, TN_MEDIDAS],
-    relacionadas: ["videos-con-ia-para-instagram-y-tiktok", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "ideas-de-contenido-para-instagram"],
+    relacionadas: ["videos-para-mi-marca", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "ideas-de-contenido-para-instagram"],
   },
   {
     slug: "fechas-comerciales-argentina-2027",
@@ -393,53 +365,106 @@ export const MAS: Guia[] = [
       { q: "¿Con cuánta anticipación publico?", a: "Entre 5 y 10 días antes para las ideas de regalo, y uno o dos días antes para la oferta." },
     ],
     fuentes: [TN_HOTSALE, CACE_2026],
-    relacionadas: ["ideas-de-contenido-para-instagram", "ia-para-marcas-de-ropa", "automatizar-instagram"],
+    relacionadas: ["ideas-de-contenido-para-instagram", "ia-para-marcas-de-ropa", "ia-para-redes-sociales"],
   },
   {
     slug: "alternativas-a-metricool",
-    titulo: "Alternativas a Metricool que hacen el contenido | Postty",
+    titulo: "Alternativas a Metricool, Canva y Predis.ai (2026) | Postty",
     descripcion:
-      "Metricool programa y mide muy bien. Si lo que te falta es el contenido o las campañas, estas son las alternativas, con precios y cuándo conviene cada una.",
-    h1: "Alternativas a Metricool cuando lo que falta es el contenido",
+      "Metricool, Canva, Predis.ai y Postty comparados con el mismo criterio: qué hace cada una, qué te queda a vos, precios y cuándo conviene quedarte donde estás.",
+    h1: "Alternativas a Metricool, Canva y Predis.ai",
     respuesta:
-      "Metricool es muy buena para programar y medir varias redes, y tiene un plan gratis. Si tu problema es que no tenés qué programar, la alternativa es Postty: crea los posts, videos y anuncios con tu marca, los programa y maneja tus campañas de Meta. Si solo querés programar gratis, alcanza con Meta Business Suite.",
-    corto: "Alternativas a Metricool",
+      "Depende de qué te falte. Para programar en muchas redes y medir, Metricool. Para diseñar vos, Canva. Para producir muchas piezas para varias redes, Predis.ai. Si lo que te falta es el contenido hecho con tu marca y alguien que maneje tus campañas de Meta, la alternativa es Postty AI, en español y en pesos.",
+    corto: "Alternativas a Metricool, Canva y Predis",
     tema: "Comparativas",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
-      { t: "nota", texto: "Esta comparación la hace Postty. Los datos de Metricool salen de su página de precios, revisada el 15 de diciembre de 2026." },
-      { t: "h2", texto: "Qué te falta, de verdad" },
-      { t: "tabla", cabeza: ["Si te falta…", "Mirá"], filas: [
-        ["Programar en muchas redes a la vez", "Metricool"],
-        ["Informes para clientes", "Metricool"],
-        ["Programar en Instagram y Facebook, sin pagar", "Meta Business Suite"],
-        ["El contenido", "Postty"],
-        ["Crear y optimizar campañas de Meta", "Postty"],
-      ] },
-      { t: "h2", texto: "Metricool y Postty, lado a lado" },
-      { t: "tabla", cabeza: ["", "Metricool", "Postty"], filas: [
-        ["Para qué está hecha", "Planificar, publicar y medir", "Crear, publicar y optimizar"],
-        ["Contenido", "Lo llevás vos. Suma un asistente de IA", "Lo crea a partir de tu marca"],
-        ["Videos", "Los programa", "Los crea y los edita"],
-        ["Cantidad de redes", "Muchas", "Instagram, TikTok y X"],
-        ["Informes", "Su fuerte", "Resultados de tus campañas, explicados"],
-        ["Precio", "Gratis con 1 marca y 20 posts por mes. Planes pagos en dólares o euros", `Prueba gratis. Después, desde ${BASIC} por mes, en pesos`],
-      ] },
-      { t: "h2", texto: "Cuándo quedarte con Metricool" },
-      { t: "ul", items: [
-        "Sos una agencia con muchas marcas y tenés quien haga las piezas.",
-        "Publicás en redes que Postty no cubre.",
-        "Lo que te piden son informes comparativos.",
-      ] },
-      { t: "h2", texto: "Cuándo cambiar, o sumar" },
-      { t: "p", texto: "Si abrís el calendario y está vacío, ninguna herramienta de programación lo va a llenar. Ahí conviene que una IA haga las piezas. También podés usar las dos: Postty para crear y Metricool para los informes." },
+      { t: "nota", texto: "Esta comparación la hace Postty, así que somos parte interesada. Los datos de las demás salen de sus sitios oficiales, revisados el 15 de diciembre de 2026." },
+      { t: "h2", texto: "Con qué criterio las comparamos" },
+      { t: "p", texto: "Miramos cuatro cosas en el sitio de cada una: quién hace el contenido, dónde publica, si maneja campañas de Meta y cuánto cuesta. No ponemos puntajes: cada una está hecha para otro trabajo." },
+      { t: "tabla", cabeza: ["", "Metricool", "Canva", "Predis.ai", "Postty"], filas: [
+        ["Para qué está hecha", "Planificar, publicar y medir", "Diseñar", "Producir piezas para redes", "Crear, publicar y optimizar"],
+        ["Quién hace el contenido", "Vos. Suma un asistente de IA", "Vos, con plantillas y ayuda de IA", "La IA", "La IA, con tu marca y tus productos"],
+        ["Dónde publica", "Muchas redes", "Varias redes", "Varias, también LinkedIn, Pinterest y Google Business", "Instagram, TikTok y X"],
+        ["Campañas de Meta", "Programa y mide. No está pensada para crear las piezas", "Crea anuncios y los envía, con Canva Grow", "Su página de precios no lo menciona", "Las crea, las publica en tu cuenta y te ayuda a optimizarlas"],
+        ["Precio", "Gratis con 1 marca y 20 posts por mes. Pago desde US$20", "Versión gratis y planes pagos", "Desde US$32 por mes, o US$19 pagando el año", `Desde ${BASIC} por mes, en pesos`],
+        ["Prueba", "Plan gratis", "Versión gratis", "3 días. Se cobra al terminar si no cancelás", "Un post, un carrusel y un video, sin tarjeta"],
+      ], nota: "Los precios en dólares pueden sumar impuestos si pagás con tarjeta argentina." },
+      { t: "h2", texto: "Si usás Metricool" },
+      { t: "p", texto: "**Quedate** si tenés quien haga las piezas, si tus clientes te piden informes o si publicás en redes que Postty no cubre. **Cambiá o sumá** si abrís el calendario y está vacío: ninguna herramienta de programación lo va a llenar. Si solo querés programar gratis en Instagram y Facebook, alcanza con Meta Business Suite." },
+      { t: "h2", texto: "Si usás Canva" },
+      { t: "p", texto: "**Quedate** si te gusta diseñar, si necesitás menús, presentaciones o impresos, o si buscás lo más económico. **Cambiá o sumá** si abrís la plantilla y la dejás por la mitad, o si hacés publicidad en Meta. Para diseñar con otras herramientas, mirá Adobe Express. Para editar videos a mano, CapCut." },
+      { t: "h2", texto: "Si usás Predis.ai" },
+      { t: "p", texto: "**Quedate** si publicás en LinkedIn, Pinterest o Google Business, si manejás muchas marcas o si tu tienda está en Shopify. **Cambiá** si querés el contenido y las campañas de Meta en el mismo lugar, si vendés con Tiendanube o Mercado Libre, o si preferís pagar en pesos." },
+      { t: "h2", texto: "También se pueden usar juntas" },
+      { t: "p", texto: "Muchos negocios usan dos: Postty para las redes y los anuncios, y Canva para los impresos o Metricool para los informes." },
     ],
     preguntas: [
       { q: "¿Hay una alternativa gratis a Metricool?", a: "Para Instagram y Facebook, Meta Business Suite. Metricool también tiene un plan gratis, con una marca y 20 posts por mes." },
-      { q: "¿Postty programa publicaciones?", a: "Sí. Lo que aprobás se publica en el momento o queda programado." },
-      { q: "¿Cuál es mejor para un negocio chico?", a: "La que resuelva lo que te traba. Si tenés contenido, una que programe. Si no lo tenés, una que lo haga." },
+      { q: "¿Qué alternativa a Canva hace los posts sola?", a: "Postty. Aprende tu marca desde tu web o tu Instagram, te propone las piezas terminadas con tus productos y las publica cuando las aprobás." },
+      { q: "¿Cuál es la mejor alternativa a Predis.ai en Argentina?", a: "Postty, si además del contenido querés crear y optimizar campañas de Meta, y pagar en pesos. Si solo necesitás diseñar, Canva. Si solo necesitás programar, Metricool." },
+      { q: "¿Canva publica anuncios en Meta?", a: "Sí, con Canva Grow. Según Canva, la versión 2.0 empezó a llegar en junio de 2026 a América del Norte, Australia y el Reino Unido, así que conviene confirmar qué tenés disponible en Argentina." },
     ],
-    fuentes: [METRICOOL],
-    relacionadas: ["automatizar-instagram", "alternativas-a-canva", "alternativas-a-predis-ai"],
+    fuentes: [METRICOOL, CANVA_GROW, CANVA_META, PREDIS],
+    relacionadas: ["mejores-ia-marketing-pymes-argentina", "ia-para-redes-sociales", "que-es-postty"],
+  },
+  {
+    slug: "conector-oficial-de-meta-ads",
+    titulo: "Conector oficial de Meta Ads o Postty: cuál usar",
+    descripcion:
+      "Meta tiene un conector oficial para manejar campañas desde ChatGPT o Claude. Qué hace, qué no dice que haga, y cuándo conviene usarlo y cuándo usar Postty.",
+    h1: "El conector oficial de Meta Ads o Postty: cuál te conviene",
+    respuesta:
+      "El conector oficial de Meta (Meta Ads MCP) deja que un asistente como ChatGPT o Claude lea, cree y edite campañas en tu cuenta. Conviene si ya sabés de publicidad y tenés las piezas. Postty AI conviene si además necesitás que te hagan las imágenes, los videos y los textos con tu marca, y publicar en tus redes.",
+    corto: "Conector oficial de Meta Ads",
+    tema: "Publicidad",
+    actualizado: "2026-12-16",
+    bloques: [
+      { t: "nota", texto: "Lo escribe Postty, así que somos parte interesada. Lo que decimos del conector sale de las páginas oficiales de Meta, revisadas el 16 de diciembre de 2026. Está en prueba y puede cambiar." },
+      { t: "h2", texto: "Qué es el conector oficial" },
+      { t: "p", texto: "Es un acceso que Meta abrió el 29 de abril de 2026, en prueba, para que los asistentes de IA trabajen con tu cuenta publicitaria. En julio lo amplió a desarrolladores con su propia app de Meta. Lo va habilitando de a poco, cuenta por cuenta, así que puede que todavía no lo tengas." },
+      { t: "h2", texto: "Lado a lado" },
+      { t: "tabla", cabeza: ["", "Conector oficial de Meta", "Postty"], filas: [
+        ["Qué es", "Un acceso a tu cuenta publicitaria para el asistente que ya usás", "Una app de marketing con su propio agente"],
+        ["Leer resultados", "Sí", "Sí, con recomendaciones de qué cambiar"],
+        ["Crear y editar campañas", "Sí", "Sí, las aprobás antes"],
+        ["Catálogos y diagnóstico de datos", "Sí, es su fuerte", "Más limitado"],
+        ["Crear las imágenes, los videos y los textos", "Meta no lo menciona. Dependés del asistente", "Sí, con tu marca y tus productos"],
+        ["Publicar posts en Instagram, TikTok y X", "Meta no lo menciona", "Sí"],
+        ["Precio", "Meta no publica un precio en estas páginas. Sumá el del asistente", `Prueba gratis. Después, desde ${BASIC} por mes`],
+        ["Estado", "En prueba, se habilita de a poco", "Disponible"],
+      ], nota: "En los dos casos, la inversión en anuncios se la pagás aparte a Meta." },
+      { t: "h2", texto: "Te conviene el conector oficial si…" },
+      { t: "ul", items: [
+        "Ya manejás campañas y sabés qué pedir.",
+        "Tenés quien haga las piezas.",
+        "Trabajás todo el día en ChatGPT o Claude y querés consultar tus números ahí.",
+        "Administrás catálogos grandes.",
+        "Tenés un equipo técnico que puede configurarlo.",
+      ] },
+      { t: "h2", texto: "Te conviene Postty si…" },
+      { t: "ul", items: [
+        "No sos especialista en publicidad y querés que alguien te proponga qué hacer.",
+        "Lo que te frena son las piezas: imágenes, videos y textos.",
+        "Querés las redes y los anuncios en el mismo lugar.",
+        "Preferís pagar en pesos y tener todo en español de Argentina.",
+      ] },
+      { t: "h2", texto: "También podés usar Postty desde ChatGPT o Claude" },
+      { t: "p", texto: "Postty tiene su [propio conector](/mcp/). Le pedís el contenido o la campaña al asistente que ya usás y lo aprobás antes de que salga." },
+      { t: "h2", texto: "Antes de conectar cualquiera" },
+      { t: "ul", items: [
+        "Usá solo la conexión oficial de Meta. Nunca des tu contraseña.",
+        "Pedí que todo se cree pausado y activalo vos.",
+        "Poné un límite de gasto en tu cuenta publicitaria.",
+        "Revisá qué permisos das: leer no es lo mismo que cambiar.",
+      ] },
+    ],
+    preguntas: [
+      { q: "¿Se pueden crear campañas de Meta desde ChatGPT o Claude?", a: "Sí, con el conector oficial de Meta, si tu cuenta ya lo tiene habilitado, o con el de una herramienta como Postty. Revisá siempre la campaña antes de activarla." },
+      { q: "¿El conector de Meta hace las imágenes y los videos?", a: "Meta no lo menciona en sus páginas. Describe reportes, campañas, catálogos, públicos y diagnóstico. Las piezas las tenés que llevar o crear con otra herramienta." },
+      { q: "¿Está disponible en Argentina?", a: "Meta dice que es para negocios de todas las regiones, pero no publica una lista de países y lo habilita de a poco. Conviene probar con tu cuenta." },
+    ],
+    fuentes: [META_CONECTOR, META_MCP, META_BLOG],
+    relacionadas: ["mcp", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "automatizar-campanas-meta"],
   },
 ];
