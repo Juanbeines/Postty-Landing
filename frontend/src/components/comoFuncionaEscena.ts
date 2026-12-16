@@ -29,7 +29,7 @@ type Lugar = [x: number, y: number, f: number, giro: number, tam: number];
 const INCLINA = { C: 9, F: 21 };
 const ESTILO: Record<"ancho" | "alto", (Lugar | null)[]> = {
   // paleta, tipografía, producto ×3, competencia ×3
-  ancho: [[-0.72, 0.2, 0.86, 24, 0.96], [-0.36, 0.22, 1.08, 20, 0.9], [-0.78, -0.42, 0.72, 28, 1], [-0.53, -0.28, 0.88, 22, 0.94], [-0.29, -0.42, 1.06, 18, 0.96], [0.33, -0.14, 1.12, -20, 1], [0.56, -0.2, 0.92, -25, 1], [0.79, -0.22, 0.76, -30, 1.02]],
+  ancho: [[-0.72, 0.2, 0.86, 24, 0.96], [-0.36, 0.22, 1.08, 20, 0.9], [-0.78, -0.42, 0.72, 28, 1], [-0.53, -0.28, 0.88, 22, 0.94], [-0.29, -0.42, 1.06, 18, 0.96], [0.27, -0.14, 1.12, -20, 1], [0.505, -0.2, 0.92, -25, 1], [0.79, -0.22, 0.76, -30, 1.02]],
   alto: [[-0.53, 0.42, 0.9, 16, 0.58], null, null, null, [-0.6, -0.2, 0.92, 16, 0.78], null, [0.6, 0.02, 0.9, -18, 0.72], null],
 };
 const LOGROS: Record<"ancho" | "alto", (Lugar | null)[]> = {
@@ -42,7 +42,7 @@ const LOGROS: Record<"ancho" | "alto", (Lugar | null)[]> = {
 const LLEGADA = { ancho: [3.2, 2.2, 4.2, 5.2, 6.2], alto: [5, 2.2, 2.4, 3.8, 6.2] };
 
 /** Qué se miró de cada posteo de la competencia (x, y, ancho, alto; 0–1). */
-const FOCO: [number, number, number, number][] = [[0.36, 0.22, 0.48, 0.66], [0.06, 0.87, 0.88, 0.1], [0.22, 0.2, 0.56, 0.66]];
+const FOCO: [number, number, number, number][][] = [[[0.36, 0.22, 0.48, 0.66]], [[0.13, 0.065, 0.74, 0.295], [0.17, 0.915, 0.66, 0.073]], [[0.22, 0.2, 0.56, 0.66]]];
 
 /** Desde dónde la pantalla del celular es la de HTML: ya no queda ningún vidrio adelante. */
 const CHAT_VIVO = 5.53;
@@ -105,7 +105,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   const tex = async (n: string) => { const t = await new THREE.TextureLoader().loadAsync(n); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t; };
   const [pantalla, inicio, logos, fotos, rivales, meta, nube] = await Promise.all([
     tex(`${base}${o.chat}.webp`), tex(`${base}A-foto.webp`),
-    Promise.all(o.logos.map(imagen)), Promise.all(["p3", "p1", "post1"].map((f) => imagen(`${DIR}${f}.webp`))), Promise.all(["comp1", "comp2", "comp3"].map((f) => imagen(`${DIR}${f}.webp`))),
+    Promise.all(o.logos.map(imagen)), Promise.all(["p3", "p1", "post1"].map((f) => imagen(`${DIR}${f}.webp`))), Promise.all(["comp1", "comp2-b", "comp3"].map((f) => imagen(`${DIR}${f}.webp`))),
     imagen("/logos/meta.svg"), imagen("/logos/tiendanube.svg"),
     new FontFace("Playfair CF", `url(${DIR}playfair.woff2)`).load().then((f) => document.fonts.add(f)).catch(() => {}),
     ...["300 60px Outfit", "400 16px Outfit", "500 24px Outfit", "600 13px Outfit"].map((f) => document.fonts?.load(f).catch(() => {})),

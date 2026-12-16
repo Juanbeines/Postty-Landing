@@ -1980,6 +1980,10 @@ export default function Landing() {
         <div className="mx-auto mt-8 max-w-6xl pt-6 text-center text-xs text-[#0D1522]/40">
           © {new Date().getFullYear()} Postty. {t.footer.rights}
         </div>
+        <p className="mx-auto mt-3 w-full max-w-6xl text-center text-xs text-[#0D1522]/45">
+          {locale === "es" ? "Página web desarrollada por" : "Website developed by"}{" "}
+          <a href="mailto:dario@ellosduermen.com.ar" className="transition hover:text-[#0D1522]">dario@ellosduermen.com.ar</a>
+        </p>
       </footer>
 
       {/* ── Legal Modals ── */}

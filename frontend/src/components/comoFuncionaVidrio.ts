@@ -106,12 +106,14 @@ export const dibujos = {
   },
   foto: (im: HTMLImageElement, pie?: string) => (x: Pluma, w: number, h: number) => { const p = pie ? 40 : 9; cubrir(x, im, 9, 9, w - 18, h - 9 - p, 22); if (pie) letra(x, pie, 20, h - 14, 15.5, 500); },
   /** Un posteo de la competencia, con la marca de lo que se miró y qué se aprendió. */
-  rival: (im: HTMLImageElement, que: string, dato: string, foco: [number, number, number, number]) => (x: Pluma, w: number, h: number) => {
+  rival: (im: HTMLImageElement, que: string, dato: string, focos: [number, number, number, number][]) => (x: Pluma, w: number, h: number) => {
     letra(x, que, 18, 32, 16, 500);
     const a = 9, b = 46, iw = w - 18, ih = h - b - 46; cubrir(x, im, a, b, iw, ih, 18);
-    const [fx, fy, fw, fh] = [a + foco[0] * iw, b + foco[1] * ih, foco[2] * iw, foco[3] * ih], r = 9, l = 10;
     x.strokeStyle = LIMA; x.lineWidth = 2.2; x.lineCap = "round"; x.shadowColor = "rgba(20,20,10,.4)"; x.shadowBlur = 5 * ESCALA; x.beginPath();
-    ([[fx, fy, 1, 1], [fx + fw, fy, -1, 1], [fx + fw, fy + fh, -1, -1], [fx, fy + fh, 1, -1]] as const).forEach(([cx, cy, sx, sy]) => { x.moveTo(cx, cy + sy * (r + l)); x.lineTo(cx, cy + sy * r); x.quadraticCurveTo(cx, cy, cx + sx * r, cy); x.lineTo(cx + sx * (r + l), cy); });
+    focos.forEach((foco) => {
+      const [fx, fy, fw, fh] = [a + foco[0] * iw, b + foco[1] * ih, foco[2] * iw, foco[3] * ih], r = Math.min(9, fh * 0.26), l = Math.min(10, fh * 0.14 + 2);
+    ([[fx, fy, 1, 1], [fx + fw, fy, -1, 1], [fx + fw, fy + fh, -1, -1], [fx, fy + fh, 1, -1]] as const).forEach(([cx, cy, sx, sy]) => { x.moveTo(cx, cy + sy * (r + l)); x.lineTo(cx, cy + sy * r); x.quadraticCurveTo(cx, cy, cx + sx * r, cy); x.lineTo(cx + sx * (r + Math.max(l, 7)), cy); });
+    });
     x.stroke(); x.shadowColor = "transparent"; x.shadowBlur = 0;
     x.beginPath(); x.arc(23, h - 23, 4, 0, 7); x.fillStyle = LIMA; x.fill(); letra(x, dato, 34, h - 18, 14.5, 400);
   },
