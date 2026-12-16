@@ -13,6 +13,7 @@
  * El pulpo no se mueve: queda asomado arriba de la caja. La validación, los
  * links y la medición son los mismos de /empezar (Empezar.tsx).
  */
+import LuzBorde from './LuzBorde';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { trackEvent } from '@/lib/pixel';
 import { instagramExiste, pruebaUsada, trackLandingEvent } from '@/lib/analytics';
@@ -24,8 +25,9 @@ type Paso = 'inicio' | 'marca' | 'canal' | 'listo' | 'usada';
 const BARRA =
   'relative flex items-center h-[52px] rounded-full bg-white/80 shadow-[0_4px_16px_rgba(13,21,34,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] border border-white/80';
 
-export default function TrialInline({ titulo, sub }: { titulo: string; sub: string }) {
-  const [paso, setPaso] = useState<Paso>('inicio');
+/** `abierto`: arranca con los dos campos a la vista, sin el botón previo. */
+export default function TrialInline({ titulo, sub, abierto = false }: { titulo: string; sub: string; abierto?: boolean }) {
+  const [paso, setPaso] = useState<Paso>(abierto ? 'marca' : 'inicio');
   const [ig, setIg] = useState('');
   const [webTexto, setWebTexto] = useState('');
   const [marca, setMarca] = useState<string | null>(null);
@@ -38,8 +40,9 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
   // Cada toque en la prueba reinicia el contador del regalo: no aparece
   // mientras la hace ni al toque de terminarla.
   useEffect(() => {
-    if (paso !== 'inicio') pausarRegalo();
-  }, [paso, ig, webTexto]);
+    // Con los campos abiertos de entrada, cuenta recién cuando la persona escribe.
+    if (paso !== 'inicio' && !(abierto && paso === 'marca' && !ig && !webTexto)) pausarRegalo();
+  }, [paso, ig, webTexto, abierto]);
 
   const siguiente = async (e: FormEvent) => {
     e.preventDefault();
@@ -75,8 +78,9 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
           type="button"
           onClick={() => setPaso('marca')}
           data-testid="trial-inline-probar"
-          className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-[#0D1522] px-6 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(13,21,34,0.22)] transition active:scale-95"
+          className="mt-4 inline-flex h-11 items-center gap-2 boton-azul rounded-full px-6 text-[15px] font-semibold text-white transition active:scale-95"
         >
+          <LuzBorde />
           Probar gratis
         </button>
       </div>
@@ -86,7 +90,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
   if (paso === 'marca') {
     return (
       <form onSubmit={siguiente} noValidate className="flex w-full flex-col gap-2.5" data-testid="trial-inline-marca">
-        <p className="mb-1 text-[15px] font-semibold text-[#0D1522]">Probá Postty gratis con tu marca</p>
+        {!abierto && <p className="mb-1 text-[15px] font-semibold text-[#0D1522]">Probá Postty gratis con tu marca</p>}
         <div className={`${BARRA} px-4 ${error.startsWith('ig') ? 'ring-2 ring-[#DC2626]/60' : ''}`}>
           <IconoInstagram />
           <input
@@ -115,18 +119,18 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
             type="submit"
             aria-label="Siguiente"
             disabled={revisando}
-            className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full text-white active:scale-95 transition-transform"
-            style={{ background: 'linear-gradient(160deg, rgba(24,129,241,0.92), rgba(73,211,248,0.85))' }}
+            className="flex h-[40px] w-[40px] shrink-0 items-center justify-center boton-azul se-menea rounded-full text-white active:scale-95 transition-transform"
           >
+            <LuzBorde />
             <Flecha />
           </button>
         </div>
-        <p className={`text-[12.5px] ${error ? 'text-[#B91C1C]' : 'text-[#52525B]'}`}>
+        {(!abierto || error) && <p className={`text-[12.5px] ${error ? 'text-[#B91C1C]' : 'text-[#52525B]'}`}>
           {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.'
             : error === 'ig_no' ? 'No encontramos ese Instagram: revisalo o tocá la flecha de nuevo.'
             : error === 'web' ? 'Escribí la dirección de tu web, la que ven tus clientes.'
             : 'Necesitamos tu Instagram y la web de tu tienda'}
-        </p>
+        </p>}
       </form>
     );
   }
@@ -154,7 +158,7 @@ export default function TrialInline({ titulo, sub }: { titulo: string; sub: stri
         <a
           href="#pricing"
           data-testid="trial-inline-ver-planes"
-          className="mt-4 inline-flex h-11 items-center rounded-full bg-[#0D1522] px-6 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(13,21,34,0.22)] transition active:scale-95"
+          className="mt-4 inline-flex h-11 items-center boton-azul rounded-full px-6 text-[15px] font-semibold text-white transition active:scale-95"
         >
           Ver planes
         </a>

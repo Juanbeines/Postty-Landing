@@ -14,7 +14,7 @@ import GiftTeaser from "@/components/GiftTeaser";
 import CreativeSphereSection from "@/components/CreativeSphereSection";
 import BrandContentModal from "@/components/BrandContentModal";
 import Confetti from "@/components/Confetti";
-import HowItWorksFlow from "@/components/HowItWorksFlow";
+import ComoFunciona from "@/components/ComoFunciona";
 import HeroFan from "@/components/HeroFan";
 import StudioBackdrop from "@/components/StudioBackdrop";
 import BusinessCloud from "@/components/BusinessCloud";
@@ -1533,7 +1533,7 @@ export default function Landing() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-6">
+      <div className="cabecera fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-6">
         {/* Layer 1: Pill (visible when not scrolled).
             On MOBILE the scroll-based fade/scale/blur is disabled —
             the pill stays mounted at full opacity through the whole
@@ -1672,11 +1672,11 @@ export default function Landing() {
           component is still defined above (WhatPosttyDoesSection) if they
           come back. */}
 
-      {/* ── How it works ──
-          Flow diagram: connected platforms ride into the glass card, the
-          generated formats ride back out. The previous three-card version
-          is archived at _extras/HowItWorksCardsSection.tsx. */}
-      <HowItWorksFlow />
+      {/* ── ¿Cómo funciona? ──
+          Una sola toma que se mueve con el scroll y termina en la prueba
+          gratis. El diagrama anterior (HowItWorksFlow) quedó fuera de la
+          página, en src/components. */}
+      <ComoFunciona />
 
       {/* Creatives wheel — Ads / Posts / Videos on a turning ring. The 3D
           sphere it replaced is archived at _extras/CreativeSphereSection.tsx. */}

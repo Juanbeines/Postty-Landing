@@ -39,7 +39,7 @@ const BOOKING_BASE =
    the whole form. */
 const LAYOUTS = {
   wide: { width: 900, crop: { es: 258, en: 239 }, dialog: 640, closed: 470 },
-  narrow: { width: 380, crop: { es: 353, en: 353 }, dialog: 720, closed: 640 },
+  narrow: { width: 380, crop: { es: 353, en: 353 }, dialog: 720, closed: 720 },
 } as const;
 
 const COPY = {
