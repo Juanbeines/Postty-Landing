@@ -9,8 +9,7 @@
 import { useEffect, useRef, useState } from "react";
 
 export type FaseChat = "espera" | "graba" | "lista" | "enviado";
-const AQUA = "linear-gradient(160deg,#1881F1,#49D3F8)";
-const MS_PALABRA = 200;
+const MS_PALABRA = 172;
 const ONDA = [0.35, 0.7, 0.45, 1, 0.6, 0.85, 0.4, 0.95, 0.55, 0.75, 0.38, 0.9, 0.5, 0.8, 0.42, 0.66, 0.48, 0.72];
 
 function Trazo({ d, t = 18, g = 2 }: { d: string[]; t?: number; g?: number }) {
@@ -26,11 +25,12 @@ export { Pulpo };
 
 export default function ComoFuncionaChat({ fase, setFase, alEnviar, c }: {
   fase: FaseChat; setFase: (f: FaseChat) => void; alEnviar: (solo: boolean) => void;
-  c: { vacio: string; pedido: string; enviar: string; listo: string };
+  c: { vacio: string; pedido: string; enviar: string; listo: string; aviso: string };
 }) {
   const palabras = c.pedido.split(" ");
-  const [n, setN] = useState(0);
-  const [ms, setMs] = useState(0);
+  const [n_, setN] = useState(0);
+  const [ms_, setMs] = useState(0);
+  const n = fase === "espera" ? 0 : n_, ms = fase === "espera" ? 0 : ms_;
   const enviar = useRef(alEnviar);
   useEffect(() => { enviar.current = alEnviar; });
 
@@ -47,30 +47,32 @@ export default function ComoFuncionaChat({ fase, setFase, alEnviar, c }: {
   // El puntero llega, espera un toque y, si nadie apretó, aprieta él.
   useEffect(() => {
     if (fase !== "lista") return;
-    const id = window.setTimeout(() => enviar.current(true), 2500);
+    const id = window.setTimeout(() => enviar.current(true), 2100);
     return () => window.clearTimeout(id);
   }, [fase]);
 
   const graba = fase === "graba" || fase === "lista", enviado = fase === "enviado", prendidas = fase === "graba" ? Math.min(18, 2 + Math.floor(ms / 230)) : 18;
   return (
     <div className="absolute inset-0 overflow-hidden rounded-[54px] bg-[#F7F7F8] text-[#0D1522]">
-      <span className="absolute left-1/2 top-[15px] h-[27px] w-[92px] -translate-x-1/2 rounded-full bg-black" />
       {enviado && (
         <div className="absolute inset-x-5 top-[84px] flex flex-col gap-3">
-          <p className="burbuja ml-auto w-fit max-w-[88%] rounded-[24px] rounded-br-lg bg-[#1881F1] px-5 py-3.5 text-[18px] leading-snug text-white">{c.pedido}</p>
-          <p className="burbuja flex w-fit items-center gap-3 rounded-[24px] rounded-bl-lg bg-white px-4 py-3 text-[18px] font-medium shadow-[0_6px_22px_rgba(13,21,34,0.06)]" style={{ animationDelay: "0.35s" }}>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#D6F951]"><Trazo d={["M20 6 9 17l-5-5"]} t={16} g={3} /></span>{c.listo}
-          </p>
+          <p className="burbuja ml-auto w-fit max-w-[86%] rounded-[24px] rounded-br-lg bg-white px-5 py-3.5 text-[19px] leading-snug shadow-[0_6px_22px_rgba(13,21,34,0.07)]">{c.pedido}</p>
+          <div className="burbuja mt-3 flex gap-3 px-1" style={{ animationDelay: "0.6s" }}>
+            <span className="mt-[2px] flex h-[25px] w-[25px] shrink-0 items-center justify-center rounded-full bg-[#D6F951]"><Trazo d={["m5.5 12.5 4.5 4.5 8.5-9.5"]} t={17} g={2.8} /></span>
+            <p className="text-[19px] leading-[1.42]">{c.listo}</p>
+          </div>
+          <p className="burbuja pl-[41px] pr-1 text-[19px] leading-[1.42]" style={{ animationDelay: "1.5s" }}>{c.aviso}</p>
         </div>
       )}
-      <div className="absolute inset-x-4 transition-[top] duration-700 ease-out" style={{ top: enviado ? 560 : 338 }}>
+      <div className="absolute inset-x-4 transition-[top] duration-700 ease-out" style={{ top: enviado ? 676 : 338 }}>
         <Pulpo ancho={172} alto={76} />
-        <div className="relative z-10 rounded-[30px] bg-white px-4 pb-3.5 pt-5 shadow-[0_14px_44px_rgba(13,21,34,0.09)]">
-          <p className={`min-h-[86px] px-1.5 text-[21px] leading-[1.36] ${n && !enviado ? "" : "text-[#9CA3AF]"}`}>
-            {n && !enviado ? palabras.slice(0, n).join(" ") : c.vacio}
+        <div className={`relative z-10 rounded-[30px] bg-white px-4 shadow-[0_14px_44px_rgba(13,21,34,0.09)] ${enviado ? "py-2.5" : "pb-3.5 pt-5"}`}>
+          {/* Enviado el pedido, la caja se achica a un renglón. */}
+          <p className={`min-h-[86px] px-1.5 text-[21px] leading-[1.36] ${enviado ? "hidden" : ""} ${n ? "" : "text-[#9CA3AF]"}`}>
+            {n ? palabras.slice(0, n).join(" ") : c.vacio}
             {fase === "graba" && <span className="ml-0.5 inline-block h-[22px] w-[2px] translate-y-[4px] animate-pulse bg-[#1881F1]" />}
           </p>
-          <div className="mt-2 flex items-center gap-2.5">
+          <div className={`flex items-center gap-2.5 ${enviado ? "" : "mt-2"}`}>
             {graba ? (
               <>
                 <span className="flex h-9 w-7 items-center justify-center text-[#4B5563]"><Trazo d={["M18 6 6 18M6 6l12 12"]} t={19} /></span>
@@ -88,8 +90,7 @@ export default function ComoFuncionaChat({ fase, setFase, alEnviar, c }: {
               </>
             )}
             <span className="relative">
-              {fase === "lista" && <span className="absolute inset-0 animate-ping rounded-full bg-[#1881F1]/45" />}
-              <button type="button" onClick={() => alEnviar(false)} disabled={!graba || !n} aria-label={c.enviar} className="relative flex h-[52px] w-[52px] items-center justify-center rounded-full text-white shadow-md transition active:scale-90 disabled:opacity-40" style={{ background: AQUA }}>
+                            <button type="button" onClick={() => alEnviar(false)} disabled={!graba || !n} aria-label={c.enviar} className={`boton-azul relative flex h-[52px] w-[52px] items-center justify-center rounded-full text-white transition active:scale-90 disabled:opacity-40 ${fase === "lista" ? "se-menea" : ""}`}>
                 <Trazo d={["M12 19V5", "m5 12 7-7 7 7"]} t={23} g={2.2} />
               </button>
               {/* El puntero de vidrio: muestra dónde tocar. */}

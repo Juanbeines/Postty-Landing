@@ -13,6 +13,7 @@
  * El pulpo no se mueve: queda asomado arriba de la caja. La validación, los
  * links y la medición son los mismos de /empezar (Empezar.tsx).
  */
+import LuzBorde from './LuzBorde';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { trackEvent } from '@/lib/pixel';
 import { instagramExiste, pruebaUsada, trackLandingEvent } from '@/lib/analytics';
@@ -77,8 +78,9 @@ export default function TrialInline({ titulo, sub, abierto = false }: { titulo: 
           type="button"
           onClick={() => setPaso('marca')}
           data-testid="trial-inline-probar"
-          className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-[#0D1522] px-6 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(13,21,34,0.22)] transition active:scale-95"
+          className="mt-4 inline-flex h-11 items-center gap-2 boton-azul rounded-full px-6 text-[15px] font-semibold text-white transition active:scale-95"
         >
+          <LuzBorde />
           Probar gratis
         </button>
       </div>
@@ -117,9 +119,9 @@ export default function TrialInline({ titulo, sub, abierto = false }: { titulo: 
             type="submit"
             aria-label="Siguiente"
             disabled={revisando}
-            className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full text-white active:scale-95 transition-transform"
-            style={{ background: 'linear-gradient(160deg, rgba(24,129,241,0.92), rgba(73,211,248,0.85))' }}
+            className="flex h-[40px] w-[40px] shrink-0 items-center justify-center boton-azul se-menea rounded-full text-white active:scale-95 transition-transform"
           >
+            <LuzBorde />
             <Flecha />
           </button>
         </div>
@@ -156,7 +158,7 @@ export default function TrialInline({ titulo, sub, abierto = false }: { titulo: 
         <a
           href="#pricing"
           data-testid="trial-inline-ver-planes"
-          className="mt-4 inline-flex h-11 items-center rounded-full bg-[#0D1522] px-6 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(13,21,34,0.22)] transition active:scale-95"
+          className="mt-4 inline-flex h-11 items-center boton-azul rounded-full px-6 text-[15px] font-semibold text-white transition active:scale-95"
         >
           Ver planes
         </a>

@@ -36,7 +36,8 @@ void main(){
   c += vec3(1.)*(.10*smoothstep(.75,-.45, n.x - n.y*1.2 + .35) + .05*canto);
   float reflejo = smoothstep(.10,.0, abs(n.x + n.y*.55 + .18)) * .05; c += reflejo;
   vec2 nr = normalize(p/tam + 1e-4); float luz = .28 + .72*pow(abs(dot(nr, normalize(vec2(-.75,.66)))), 1.6);
-  c += vec3(1.)*luz*(.85*smoothstep(2.6, .4, abs(sd+1.7)) + .20*smoothstep(11.,0.,abs(sd+3.)));
+  /* El filo: una línea fina, más clara donde pega la luz (como los botones del sitio). */
+  float fino = max(.5, aa*.55); c += vec3(1.)*luz*(.46*smoothstep(fino+aa, fino*.3, abs(sd+fino+aa*.5)) + .07*smoothstep(9.,0.,abs(sd+3.)));
   vec4 t = texture2D(cont, n + .5); c = mix(c, t.rgb, t.a*ad);
   gl_FragColor = vec4(c, max(ad, so)*op);
   #include <colorspace_fragment>
@@ -51,7 +52,7 @@ export function crearPanel(w: number, h: number, pintar: (x: Pluma, w: number, h
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const mat = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-    uniforms: { ...comun, cont: { value: t }, tam: { value: new THREE.Vector2(w, h) }, radio: { value: o.radio ?? 30 }, curva: { value: o.curva ?? 0.22 }, op: { value: 1 }, niebla: { value: o.niebla ?? 2.6 } },
+    uniforms: { ...comun, cont: { value: t }, tam: { value: new THREE.Vector2(w, h) }, radio: { value: o.radio ?? 30 }, curva: { value: o.curva ?? 0.06 }, op: { value: 1 }, niebla: { value: o.niebla ?? 2.6 } },
   });
   const m: Panel = new THREE.Mesh(new THREE.PlaneGeometry(w + MARGEN * 2, h + MARGEN * 2, 28, 1), mat);
   m.frustumCulled = false; m.visible = false; return m;
@@ -79,7 +80,7 @@ const CORAZON = "M11.993 5.136c-2-2.338-5.333-2.966-7.838-.826s-2.858 5.719-.89 
 /** El logo de una app, en blanco, sobre una gota de vidrio. */
 function gota(x: Pluma, a: number, b: number, t: number, que: "instagram" | "tiktok" | "corazon" | HTMLImageElement) {
   caja(x, a, b, t, t, t * 0.3); const g = x.createLinearGradient(a, b, a + t, b + t); g.addColorStop(0, "rgba(255,255,255,.42)"); g.addColorStop(0.5, "rgba(255,255,255,.10)"); g.addColorStop(1, "rgba(255,255,255,.26)");
-  x.fillStyle = g; x.fill(); x.strokeStyle = "rgba(255,255,255,.75)"; x.lineWidth = 1.1; x.stroke();
+  x.fillStyle = g; x.fill(); x.strokeStyle = "rgba(255,255,255,.34)"; x.lineWidth = 0.7; x.stroke();
   const n = t * 0.54, o = (t - n) / 2; x.save(); x.translate(a + o, b + o);
   if (que === "instagram") { x.strokeStyle = "#fff"; x.lineWidth = n * 0.095; caja(x, n * 0.05, n * 0.05, n * 0.9, n * 0.9, n * 0.27); x.stroke(); x.beginPath(); x.arc(n / 2, n / 2, n * 0.21, 0, 7); x.stroke(); x.beginPath(); x.arc(n * 0.745, n * 0.255, n * 0.058, 0, 7); x.fillStyle = "#fff"; x.fill(); }
   else if (que === "tiktok") { x.scale(n / 24, n / 24); x.fillStyle = "#fff"; x.fill(new Path2D(TIKTOK)); }
@@ -92,14 +93,26 @@ export const dibujos = {
   logo: (im: HTMLImageElement) => (x: Pluma, w: number, h: number) => { const n = w * 0.56, e = Math.min(n / im.width, n / im.height); x.drawImage(im, (w - im.width * e) / 2, (h - im.height * e) / 2, im.width * e, im.height * e); },
   paleta: (t: string) => (x: Pluma, w: number, h: number) => {
     letra(x, t, 20, 34, 16, 500);
-    ["#F4EBDD", "#D9BD97", "#8FB4DA", "#B4693E", "#2A2826"].forEach((c, i) => { const a = 20 + i * ((w - 40 + 8) / 5), q = (w - 40 + 8) / 5 - 8; caja(x, a, 50, q, h - 70, 16); x.fillStyle = c; x.fill(); x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 1; x.stroke(); });
+    ["#F4EBDD", "#D9BD97", "#8FB4DA", "#B4693E", "#2A2826"].forEach((c, i) => { const a = 20 + i * ((w - 40 + 8) / 5), q = (w - 40 + 8) / 5 - 8; caja(x, a, 50, q, h - 70, 16); x.fillStyle = c; x.fill(); x.strokeStyle = "rgba(255,255,255,.22)"; x.lineWidth = 0.7; x.stroke(); });
   },
-  tipo: (t: string) => (x: Pluma, w: number, h: number) => { letra(x, t, 20, 34, 16, 500); x.font = "400 92px Georgia, serif"; x.fillStyle = "#fff"; x.letterSpacing = "-3px"; x.fillText("Aa", 18, h - 26); },
+  /** La principal (con serif) y la secundaria. */
+  tipo: (t: string, una: string, otra: string) => (x: Pluma, w: number, h: number) => {
+    letra(x, t, 20, 34, 16, 500);
+    const m = w * 0.56; x.fillStyle = "#fff"; x.textAlign = "left"; x.letterSpacing = "-2px"; x.font = "400 84px 'Playfair CF', Georgia, serif"; x.fillText("Aa", 18, h - 50);
+    x.letterSpacing = "-1px"; x.font = "500 46px Outfit, sans-serif"; x.fillText("Aa", m + 16, h - 50);
+    x.fillStyle = "rgba(255,255,255,.3)"; x.fillRect(m, 56, 0.8, h - 78);
+    letra(x, una, 20, h - 22, 14, 400, "rgba(255,255,255,.86)"); letra(x, otra, m + 17, h - 22, 14, 400, "rgba(255,255,255,.86)");
+  },
   foto: (im: HTMLImageElement, pie?: string) => (x: Pluma, w: number, h: number) => { const p = pie ? 40 : 9; cubrir(x, im, 9, 9, w - 18, h - 9 - p, 22); if (pie) letra(x, pie, 20, h - 14, 15.5, 500); },
-  rival: (im: HTMLImageElement, quien: string, dato: string) => (x: Pluma, w: number, h: number) => {
-    x.beginPath(); x.arc(28, 27, 9, 0, 7); x.fillStyle = "rgba(255,255,255,.9)"; x.fill(); letra(x, quien, 46, 33, 15.5, 500);
-    cubrir(x, im, 9, 48, w - 18, h - 48 - 46, 18);
-    x.beginPath(); x.arc(24, h - 23, 4.5, 0, 7); x.fillStyle = LIMA; x.fill(); letra(x, dato, 37, h - 17.5, 15, 500);
+  /** Un posteo de la competencia, con la marca de lo que se miró y qué se aprendió. */
+  rival: (im: HTMLImageElement, que: string, dato: string, foco: [number, number, number, number]) => (x: Pluma, w: number, h: number) => {
+    letra(x, que, 18, 32, 16, 500);
+    const a = 9, b = 46, iw = w - 18, ih = h - b - 46; cubrir(x, im, a, b, iw, ih, 18);
+    const [fx, fy, fw, fh] = [a + foco[0] * iw, b + foco[1] * ih, foco[2] * iw, foco[3] * ih], r = 9, l = 10;
+    x.strokeStyle = LIMA; x.lineWidth = 2.2; x.lineCap = "round"; x.shadowColor = "rgba(20,20,10,.4)"; x.shadowBlur = 5 * ESCALA; x.beginPath();
+    ([[fx, fy, 1, 1], [fx + fw, fy, -1, 1], [fx + fw, fy + fh, -1, -1], [fx, fy + fh, 1, -1]] as const).forEach(([cx, cy, sx, sy]) => { x.moveTo(cx, cy + sy * (r + l)); x.lineTo(cx, cy + sy * r); x.quadraticCurveTo(cx, cy, cx + sx * r, cy); x.lineTo(cx + sx * (r + l), cy); });
+    x.stroke(); x.shadowColor = "transparent"; x.shadowBlur = 0;
+    x.beginPath(); x.arc(23, h - 23, 4, 0, 7); x.fillStyle = LIMA; x.fill(); letra(x, dato, 34, h - 18, 14.5, 400);
   },
   campania: (t: string, s: string, meta: HTMLImageElement) => (x: Pluma, w: number, h: number) => {
     gota(x, 22, 22, 58, meta); letra(x, s, 96, 46, 15, 400, "rgba(255,255,255,.82)"); letra(x, t, 96, 72, 23, 500);
@@ -108,7 +121,7 @@ export const dibujos = {
   },
   reels: (t: string, dias: string) => (x: Pluma, w: number, h: number) => {
     gota(x, 22, 22, 54, "instagram"); gota(x, 84, 22, 54, "tiktok"); letra(x, t, 24, 116, 25, 500);
-    [...dias].forEach((d, i) => { const q = (w - 48) / 7, cx = 24 + q * i + q / 2 - 3, cy = h - 34, on = i < 5; x.beginPath(); x.arc(cx, cy, 15, 0, 7); x.fillStyle = on ? LIMA : "rgba(255,255,255,.14)"; x.fill(); if (!on) { x.strokeStyle = "rgba(255,255,255,.5)"; x.lineWidth = 1; x.stroke(); } x.font = "600 13px Outfit, sans-serif"; x.letterSpacing = "0px"; x.textAlign = "center"; x.fillStyle = on ? "#0D1522" : "#fff"; x.fillText(d, cx, cy + 4.6); });
+    [...dias].forEach((d, i) => { const q = (w - 48) / 7, cx = 24 + q * i + q / 2 - 3, cy = h - 34, on = i < 5; x.beginPath(); x.arc(cx, cy, 15, 0, 7); x.fillStyle = on ? LIMA : "rgba(255,255,255,.14)"; x.fill(); if (!on) { x.strokeStyle = "rgba(255,255,255,.32)"; x.lineWidth = 0.8; x.stroke(); } x.font = "600 13px Outfit, sans-serif"; x.letterSpacing = "0px"; x.textAlign = "center"; x.fillStyle = on ? "#0D1522" : "#fff"; x.fillText(d, cx, cy + 4.6); });
   },
   gusta: (n: string, s: string) => (x: Pluma, w: number, h: number) => { gota(x, 22, 22, 46, "corazon"); letra(x, n, 20, h - 52, 62, 300); letra(x, s, 22, h - 24, 18, 400, "rgba(255,255,255,.9)"); },
   venta: (t: string, s: string, tn: HTMLImageElement) => (x: Pluma, _w: number, h: number) => { gota(x, 20, (h - 56) / 2, 56, tn); letra(x, t, 92, h / 2 - 2, 23, 500); letra(x, s, 92, h / 2 + 22, 15.5, 400, "rgba(255,255,255,.85)"); },
