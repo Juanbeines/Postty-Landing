@@ -88,7 +88,7 @@ export default function TrialInline({ titulo, sub, abierto = false }: { titulo: 
   if (paso === 'marca') {
     return (
       <form onSubmit={siguiente} noValidate className="flex w-full flex-col gap-2.5" data-testid="trial-inline-marca">
-        <p className="mb-1 text-[15px] font-semibold text-[#0D1522]">Probá Postty gratis con tu marca</p>
+        {!abierto && <p className="mb-1 text-[15px] font-semibold text-[#0D1522]">Probá Postty gratis con tu marca</p>}
         <div className={`${BARRA} px-4 ${error.startsWith('ig') ? 'ring-2 ring-[#DC2626]/60' : ''}`}>
           <IconoInstagram />
           <input
@@ -123,12 +123,12 @@ export default function TrialInline({ titulo, sub, abierto = false }: { titulo: 
             <Flecha />
           </button>
         </div>
-        <p className={`text-[12.5px] ${error ? 'text-[#B91C1C]' : 'text-[#52525B]'}`}>
+        {(!abierto || error) && <p className={`text-[12.5px] ${error ? 'text-[#B91C1C]' : 'text-[#52525B]'}`}>
           {error === 'ig' ? 'Escribí tu usuario de Instagram, por ejemplo: tumarca.'
             : error === 'ig_no' ? 'No encontramos ese Instagram: revisalo o tocá la flecha de nuevo.'
             : error === 'web' ? 'Escribí la dirección de tu web, la que ven tus clientes.'
             : 'Necesitamos tu Instagram y la web de tu tienda'}
-        </p>
+        </p>}
       </form>
     );
   }
