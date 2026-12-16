@@ -97,10 +97,12 @@ const POST_MASK = "linear-gradient(to bottom, transparent 0%, #000 3.5%, #000 96
 /* Where the middle of the set sits, and the copy offsets, per breakpoint.
    On phones everything is measured in svh — what shows with the browser bars
    out — so the CTA is always on screen.
-   --title-shift / --cta-shift: on phones the headline drops and the CTA rises
-   once the set has receded, closing the gap it leaves. */
+   --title-h / --pair-top: on phones, once the set has receded, the headline
+   drops and the CTA rises until they sit together in the middle of the screen,
+   PAIR_GAP apart on every phone size. --title-h is the two-line headline. */
+const PAIR_GAP = "28px";
 const STAGE_VARS =
-  "[--u:min(0.77svh,1.35vw)] [--fan-top:56%] [--title-shift:19svh] [--cta-shift:-22svh] md:[--u:min(0.82vh,1.5vw)] md:[--fan-top:70%] md:[--title-shift:0px] md:[--cta-shift:0px]";
+  "[--u:min(0.77svh,1.35vw)] [--fan-top:56%] [--title-h:74px] sm:[--title-h:101px] [--pair-top:calc(49svh_-_42px_-_var(--title-h)/2)] [--title-shift:calc(var(--pair-top)_-_max(13svh,84px))] md:[--u:min(0.82vh,1.5vw)] md:[--fan-top:70%] md:[--title-shift:0px]";
 const FAN_TOP = "var(--fan-top)";
 
 /* The five posts, in carousel order. Position p (-2 … 2, left to right)
@@ -236,7 +238,8 @@ export default function HeroFan({ appUrl }: { appUrl: string }) {
   });
   const close = useTransform(p, [0.3, 0.85], [0, reduce ? 0 : 1]);
   const titleShift = useTransform(close, (v) => `calc(${v} * var(--title-shift))`);
-  const ctaShift = useTransform(close, (v) => `calc(${v} * var(--cta-shift))`);
+  // Phone only. Both tops are measured from the stage, which is 100svh there.
+  const ctaShift = useTransform(close, (v) => `calc(${v} * (var(--pair-top) + var(--title-h) + ${PAIR_GAP} - (56svh + ${u(SCREEN_H / 2)} + 22px)))`);
 
   /* ── The swipe: a frame sequence on a canvas ─────────────────────────
      Starts once the phone has landed and the sheet has loaded; runs only

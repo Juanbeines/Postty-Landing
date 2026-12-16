@@ -174,7 +174,7 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "¿Cuántas imágenes y videos puedo hacer por mes?",
-    a: "Basic incluye 300 créditos por mes: por ejemplo, 5 videos de 8 segundos más 25 imágenes. Pro incluye 650 créditos: por ejemplo, 12 videos de 8 segundos más 42 imágenes, y suma los modelos Pro de IA para video. Es una combinación de referencia, no un límite fijo: los créditos son tuyos y los repartís como te sirva. En Basic podés usarlos todos en 7 videos o en 75 imágenes; en Pro, en 16 videos o en 160 imágenes.",
+    a: "Basic incluye 300 créditos por mes: por ejemplo, 10 videos de 10 segundos más 25 imágenes. Pro incluye 650 créditos: por ejemplo, 24 videos de 10 segundos más 42 imágenes, y suma los modelos Pro de IA para video. Es una combinación de referencia, no un límite fijo: los créditos son tuyos y los repartís como te sirva. En Basic podés usarlos todos en 15 videos o en 75 imágenes; en Pro, en 32 videos o en 160 imágenes.",
   },
 ], en: [
   {
@@ -195,7 +195,7 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "How many images and videos can I make per month?",
-    a: "Basic includes 300 credits a month: for example, 5 videos of 8 seconds plus 25 images. Pro includes 650 credits: for example, 12 videos of 8 seconds plus 42 images, and adds the Pro AI video models. That's a reference mix, not a fixed limit: the credits are yours to split however works for you. On Basic you can spend them all on 7 videos or on 75 images; on Pro, on 16 videos or on 160 images.",
+    a: "Basic includes 300 credits a month: for example, 10 videos of 10 seconds plus 25 images. Pro includes 650 credits: for example, 24 videos of 10 seconds plus 42 images, and adds the Pro AI video models. That's a reference mix, not a fixed limit: the credits are yours to split however works for you. On Basic you can spend them all on 15 videos or on 75 images; on Pro, on 32 videos or on 160 images.",
   },
 ] };
 
@@ -635,15 +635,15 @@ const PRICING_COPY = {
          two things it buys joined by a "+", then how far the credits go if
          spent on only one of them. Videos are counted as videos, with their length
          underneath (a count reads at a glance; seconds make you do the maths).
-         Figures set by Juan (Nov 2026): 5 credits per second of video, 4 per
-         image. The T&C
+         Figures set by Juan (Dec 2026, twice the videos): 2 credits per
+         second of video, so 20 per 10-second video, and 4 per image. The T&C
          (TermsContent §4.2/§4.3) still declare the older allowances. */
       credits: {
         total: "300 créditos por mes, que equivalen a:",
-        videos: "5 videos",
-        videosSub: "de 8 segundos cada uno",
+        videos: "10 videos",
+        videosSub: "de 10 segundos cada uno",
         images: "25 imágenes",
-        mix: "Combinalos como quieras: 7 videos o 75 imágenes.",
+        mix: "Combinalos como quieras: 15 videos o 75 imágenes.",
       },
       features: [
         "Publicación automática en Instagram y Meta",
@@ -662,10 +662,10 @@ const PRICING_COPY = {
       cta: "Convertirme en Pro",
       credits: {
         total: "650 créditos por mes, que equivalen a:",
-        videos: "12 videos",
-        videosSub: "de 8 segundos cada uno",
+        videos: "24 videos",
+        videosSub: "de 10 segundos cada uno",
         images: "42 imágenes",
-        mix: "Combinalos como quieras: 16 videos o 160 imágenes.",
+        mix: "Combinalos como quieras: 32 videos o 160 imágenes.",
       },
       /* Pro reads as a delta on top of Basic (see `plus`), so it only
          carries what Basic does not. */
@@ -697,10 +697,10 @@ const PRICING_COPY = {
       cta: "Get started",
       credits: {
         total: "300 credits a month, enough for:",
-        videos: "5 videos",
-        videosSub: "8 seconds each",
+        videos: "10 videos",
+        videosSub: "10 seconds each",
         images: "25 images",
-        mix: "Mix them however you like: 7 videos or 75 images.",
+        mix: "Mix them however you like: 15 videos or 75 images.",
       },
       features: [
         "Auto-publishing to Instagram and Meta",
@@ -717,10 +717,10 @@ const PRICING_COPY = {
       cta: "Go Pro",
       credits: {
         total: "650 credits a month, enough for:",
-        videos: "12 videos",
-        videosSub: "8 seconds each",
+        videos: "24 videos",
+        videosSub: "10 seconds each",
         images: "42 images",
-        mix: "Mix them however you like: 16 videos or 160 images.",
+        mix: "Mix them however you like: 32 videos or 160 images.",
       },
       plus: "Everything in Basic, plus:",
       features: ["Pro AI video models", "Unlimited image editing", "Priority support"],
@@ -1071,7 +1071,7 @@ function PricingSection() {
                     <p className="mt-1.5 font-heading text-[0.82rem] font-semibold leading-snug">
                       {t.basic.credits.videos}
                     </p>
-                    <p className="mt-0.5 text-[0.68rem] leading-snug text-white/75">{t.basic.credits.videosSub}</p>
+                    <p className="mt-0.5 text-balance text-[0.68rem] leading-snug text-white/75">{t.basic.credits.videosSub}</p>
                   </div>
                   <span className="font-heading text-[1.1rem] font-semibold text-white/60">+</span>
                   <div className="flex flex-col items-center text-center text-white">
@@ -1189,7 +1189,7 @@ function PricingSection() {
                     <p className="mt-1.5 font-heading text-[0.82rem] font-semibold leading-snug">
                       {t.pro.credits.videos}
                     </p>
-                    <p className="mt-0.5 text-[0.68rem] leading-snug text-[#0D1522]/55">{t.pro.credits.videosSub}</p>
+                    <p className="mt-0.5 text-balance text-[0.68rem] leading-snug text-[#0D1522]/55">{t.pro.credits.videosSub}</p>
                   </div>
                   <span className="font-heading text-[1.1rem] font-semibold text-[#0D1522]/45">+</span>
                   <div className="flex flex-col items-center text-center text-[#0D1522]">

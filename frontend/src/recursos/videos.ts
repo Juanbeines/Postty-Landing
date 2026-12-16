@@ -70,7 +70,7 @@ export const VIDEOS: Guia[] = [
     descripcion:
       "Precios de un video UGC en Argentina en 2026 según la experiencia del creador, qué se paga aparte, cuánto sale con IA y qué conviene para cada caso.",
     h1: "Cuánto cuesta un video UGC en Argentina",
-    respuesta: `En Argentina un video UGC hecho por un creador cuesta entre USD 33 y USD 230, según su experiencia, sin contar el uso en anuncios (AG Creators Hub, noviembre de 2026). Con IA, el plan Basic de Postty cuesta ${BASIC} por mes y alcanza para unos 7 videos de 8 segundos: cerca de $23.000 cada uno.`,
+    respuesta: `En Argentina un video UGC hecho por un creador cuesta entre USD 33 y USD 230, según su experiencia, sin contar el uso en anuncios (AG Creators Hub, noviembre de 2026). Con IA, el plan Basic de Postty cuesta ${BASIC} por mes y alcanza para unos 15 videos de 10 segundos: cerca de $11.000 cada uno.`,
     corto: "Cuánto cuesta un video UGC",
     tema: "Videos",
     actualizado: HOY,
@@ -90,11 +90,11 @@ export const VIDEOS: Guia[] = [
         "**Urgencia y correcciones** de más.",
       ] },
       { t: "h2", texto: "Cuánto sale con IA" },
-      { t: "p", texto: `En Postty un video con una persona usa 5 créditos por segundo. Estos números son sobre el plan Basic, de ${BASIC} por mes con 300 créditos (precio de lista, ${VIGENCIA}):` },
+      { t: "p", texto: `En Postty un video con una persona usa 2 créditos por segundo. Estos números son sobre el plan Basic, de ${BASIC} por mes con 300 créditos (precio de lista, ${VIGENCIA}):` },
       { t: "tabla", cabeza: ["Duración", "Créditos", "Videos por mes", "Costo aproximado por video"], filas: [
-        ["8 segundos", "40", "7", "$23.000"],
-        ["15 segundos", "75", "4", "$40.000"],
-        ["30 segundos", "150", "2", "$80.000"],
+        ["10 segundos", "20", "15", "$11.000"],
+        ["15 segundos", "30", "10", "$16.000"],
+        ["30 segundos", "60", "5", "$32.000"],
       ], nota: "Usando todos los créditos del plan en videos." },
       { t: "h2", texto: "Creador o IA: qué conviene" },
       { t: "tabla", cabeza: ["Si necesitás…", "Conviene"], filas: [

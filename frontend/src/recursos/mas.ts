@@ -97,11 +97,11 @@ export const MAS: Guia[] = [
       PLANES,
       { t: "p", texto: "En la [página de inicio](/#pricing) vas a ver si hay una promoción vigente y el precio del pago anual." },
       { t: "h2", texto: "Cómo se usan los créditos" },
-      { t: "p", texto: "Cada cosa que Postty genera usa créditos. Una imagen usa 4 y un video con una persona, 5 por segundo. Los combinás como quieras:" },
+      { t: "p", texto: "Cada cosa que Postty genera usa créditos. Una imagen usa 4 y un video de 10 segundos con una persona, 20. Los combinás como quieras:" },
       { t: "tabla", cabeza: ["", "Basic (300)", "Pro (650)"], filas: [
         ["Todo en imágenes", "75 imágenes", "Unas 160 imágenes"],
-        ["Todo en videos de 8 segundos", "7 videos", "16 videos"],
-        ["Combinado", "5 videos y 25 imágenes", "12 videos y 42 imágenes"],
+        ["Todo en videos de 10 segundos", "15 videos", "32 videos"],
+        ["Combinado", "10 videos y 25 imágenes", "24 videos y 42 imágenes"],
       ] },
       { t: "p", texto: "Los créditos del plan se renuevan cada mes. Si te quedás corto, podés comprar créditos sueltos o armar un plan a medida desde la app." },
       { t: "h2", texto: "Qué incluyen los dos planes" },
@@ -272,7 +272,7 @@ export const MAS: Guia[] = [
         "Que la voz suene de acá, si vendés acá.",
       ] },
       { t: "h2", texto: "Cómo se hace en Postty" },
-      { t: "p", texto: "Le pedís el video en el chat, elegís el tipo y ves el guion antes de generarlo. Podés usar un avatar, tu propia cara o tus grabaciones. Después lo publicás o lo sumás a una campaña. Un video con una persona usa 5 créditos por segundo." },
+      { t: "p", texto: "Le pedís el video en el chat, elegís el tipo y ves el guion antes de generarlo. Podés usar un avatar, tu propia cara o tus grabaciones. Después lo publicás o lo sumás a una campaña. Un video de 10 segundos con una persona usa 20 créditos." },
     ],
     preguntas: [
       { q: "¿Cuál es la mejor IA para hacer videos de productos en Argentina?", a: "Depende del trabajo. Para editar vos, CapCut. Para animar una foto suelta, Photoroom o Creatify. Para que el video salga con tu marca, en español, y además se publique o se use en una campaña, Postty." },
