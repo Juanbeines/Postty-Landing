@@ -34,7 +34,7 @@ const ESTILO: Record<"ancho" | "alto", (Lugar | null)[]> = {
 const LOGROS: Record<"ancho" | "alto", (Lugar | null)[]> = {
   // campaña, reels, me gusta, venta, mejor anuncio. Sólo una punta queda tapada.
   ancho: [[0.7, 0.46, 1.1, -20, 0.86], [0.02, 0.33, 1.12, 12, 0.86], [0.68, -0.26, 0.76, -24, 0.84], [0.11, -0.36, 0.95, 8, 0.94], [0.25, 0.72, 1.16, 4, 0.76]],
-  alto: [[-0.52, 0.63, 1.05, 10, 0.47], null, [0.62, 0.1, 0.7, -18, 0.5], [-0.55, -0.3, 0.95, 8, 0.5], null],
+  alto: [[-0.52, 0.63, 1.05, 10, 0.47], null, [0.62, 0.1, 0.7, -18, 0.5], [-0.55, -0.13, 0.95, 8, 0.5], null],
 };
 
 /** En qué segundo de la toma entra cada uno: primero se publica, después llegan los resultados. */
@@ -75,7 +75,7 @@ function proyectar(w: number, h: number, p: [number, number][]) {
 export type Textos = { colores: string; letra: string; letras: [string, string]; productos: string; posteos: string; rivales: [string, string][]; campania: [string, string]; reels: string; dias: string; gusta: [string, string]; venta: [string, string]; mejor: [string, string] };
 /** La inclinación de un objeto en pantalla: hacia dónde van su ancho y su alto (para que el texto de al lado vaya paralelo). */
 export type Ejes = [ax: number, ay: number, bx: number, by: number];
-export type Escena = { dibujar(u: number, px: number, py: number, tiempo: number): { chat: { m: string; o: number } | null; ejes: { tel: Ejes | null } };
+export type Escena = { dibujar(u: number, parte: number, tiempo: number): { chat: { m: string; o: number } | null; ejes: { tel: Ejes | null } };
   /** Lleva una caja de texto (en px de la escena) al plano de los paneles de ese lado. */
   enPlano(lado: "izq" | "der", x: number, y: number, w: number, h: number): string | null;
   /** Cambia cuando cambia el tamaño: ahí hay que volver a pedir los planos. */
@@ -126,6 +126,8 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
     crearPanel(264, 236, d.mejor(x.mejor[0], x.mejor[1]), comun, { radio: 38 }),
   ].map((p, i) => poner1(p, 30 + i));
 
+  /** Qué parte del alto se ve con las barras del navegador a la vista. */
+  let aLaVista = 1;
   let W = 0, H = 0, asp = 1, nitidez = 2, lentos = 0, antes = 0;
   const v = new THREE.Vector3(), chico = () => asp < 1, modo = () => (chico() ? "alto" : "ancho");
   const tel3 = new THREE.Vector3(...CELULAR), ella3 = new THREE.Vector3(...ELLA);
@@ -156,9 +158,9 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   type Vista = { cx: number; cy: number; hw: number; hh: number };
   const vistaEn = (u: number, pan: number): Vista => {
     if (!chico()) return { cx: 0.5, cy: 0.5, hw: 0.5 * Math.min(1, asp / REF), hh: 0.5 * Math.min(1, REF / asp) };
-    const f = FRANJA * REF, z = 1 + 0.2 * suave(5, 5.55, u) * (1 - suave(6.46, TRAMOS.F[0], u)); // el celular, más grande y más abajo
+    const f = FRANJA * REF, cerca = suave(5, 5.55, u) * (1 - suave(6.46, TRAMOS.F[0], u)), z = 1 + (Math.max(1, 1.3 * aLaVista) - 1) * cerca; // el celular, más grande y más abajo
     const hw = (asp < f ? (0.5 * asp) / REF : FRANJA / 2) / z, hh = (asp < f ? 0.5 : (FRANJA / 2) * (REF / asp)) / z;
-    return { cx: pan, cy: hh < 0.5 && asp < f ? hh : 0.5, hw, hh };
+    return { cx: pan, cy: asp < f ? Math.max(hh, 0.5 - (0.5 - Math.max(hh, 0.49 - (1.24 * aLaVista - 1) * hh)) * cerca) : 0.5, hw, hh };
   };
   type Ojo = Vista & { ap: number };
   const poner = (s: number, w: Vista): Ojo => {
@@ -181,7 +183,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
     const pr = Math.min(devicePixelRatio || 1, nitidez, Math.sqrt(9e6 / (w * h))); rend.setPixelRatio(pr); rend.setSize(w, h, false);
     detras.setSize(Math.round((w * pr) / 2), Math.round((h * pr) / 2)); (comun.res.value as THREE.Vector2).set(Math.floor(w * pr), Math.floor(h * pr));
     /* En pantallas muy anchas el cuadro se recorta de alto: el celular espera un poco más lejos. */
-    espera = chico() ? 9.12 : 9.3 + (TOMA1 - 9.3) * limitar((Math.min(1, REF / asp) - 0.74) / 0.2);
+    espera = chico() ? 8.95 : 9.3 + (TOMA1 - 9.3) * limitar((Math.min(1, REF / asp) - 0.74) / 0.2);
     /* Un px del panel = un px de una pantalla de 900 de alto (o de 390 de ancho en el celular). */
     pxDe = (c: Ojo, z: number) => (chico() ? (4 * c.hw * c.ap * REF * z) / 390 : (4 * c.hh * c.ap * z * Math.min(1, w / 1.72 / h)) / 900);
     const a = poner(1.8, vistaEn(1.5, paneo(0, 1.8))), z = lejosDe(tel3);
@@ -215,7 +217,8 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
 
   return {
     enPlano: (l, x_, y, w, h) => enPlano(l, x_, y, w, h), version: () => versionC,
-    dibujar(u, _px, _py, tiempo) {
+    dibujar(u, parte, tiempo) {
+      if (Math.abs(parte - aLaVista) > 0.01) { aLaVista = parte; W = 0; }
       medir(); if (!W || !H) return { chat: null, ejes };
       /* Si la máquina no llega, baja la resolución una sola vez por escalón. */
       const dt = tiempo - antes; antes = tiempo; if (dt < 0.2) { lentos = dt > 0.028 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 45 && nitidez > 1) { nitidez = Math.max(1, nitidez - 0.4); lentos = 0; W = 0; medir(); } }

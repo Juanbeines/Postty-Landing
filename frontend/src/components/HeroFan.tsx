@@ -95,10 +95,12 @@ const POST_FIT = 1.04;
 const POST_MASK = "linear-gradient(to bottom, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%)";
 
 /* Where the middle of the set sits, and the copy offsets, per breakpoint.
+   On phones everything is measured in svh — what shows with the browser bars
+   out — so the CTA is always on screen.
    --title-shift / --cta-shift: on phones the headline drops and the CTA rises
    once the set has receded, closing the gap it leaves. */
 const STAGE_VARS =
-  "[--u:min(0.9vh,1.35vw)] [--fan-top:59%] [--title-shift:15vh] [--cta-shift:-22vh] md:[--u:min(0.82vh,1.5vw)] md:[--fan-top:70%] md:[--title-shift:0px] md:[--cta-shift:0px]";
+  "[--u:min(0.77svh,1.35vw)] [--fan-top:56%] [--title-shift:19svh] [--cta-shift:-22svh] md:[--u:min(0.82vh,1.5vw)] md:[--fan-top:70%] md:[--title-shift:0px] md:[--cta-shift:0px]";
 const FAN_TOP = "var(--fan-top)";
 
 /* The five posts, in carousel order. Position p (-2 … 2, left to right)
@@ -327,10 +329,10 @@ export default function HeroFan({ appUrl }: { appUrl: string }) {
   );
 
   return (
-    <section ref={ref} id="inicio" className="relative h-[180vh]">
+    <section ref={ref} id="inicio" className="relative h-[180svh] md:h-[180vh]">
       {/* No backdrop of its own: the studio is the page-wide StudioBackdrop,
           which is fixed, so it sits exactly where this sticky stage does. */}
-      <div className={`sticky top-0 h-screen overflow-hidden ${STAGE_VARS}`}>
+      <div className={`sticky top-0 h-[100svh] overflow-hidden md:h-screen ${STAGE_VARS}`}>
         {/* Side cards. Their box is a card-sized box at the set's centre;
             each card is offset from it. On the way out the whole group tips
             back with the phone — same angle, same perspective, same hinge
@@ -525,7 +527,7 @@ export default function HeroFan({ appUrl }: { appUrl: string }) {
         {/* Copy. Phone: headline on top, CTA under the phone. Desktop: the
             headline, subhead and CTA stacked above the phone — the CTA sits
             at the set's vanishing point. */}
-        <motion.div style={{ y: titleShift }} className="pointer-events-none absolute inset-x-0 top-[20%] z-10 flex flex-col items-center px-4 text-center md:top-[calc((70%_-_35*var(--u)_-_75px)/2)]">
+        <motion.div style={{ y: titleShift }} className="pointer-events-none absolute inset-x-0 top-[max(13svh,84px)] z-10 flex flex-col items-center px-4 text-center md:top-[calc((70%_-_35*var(--u)_-_75px)/2)]">
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
