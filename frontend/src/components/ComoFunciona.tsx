@@ -80,8 +80,8 @@ function portal(e: number) {
 /** El borde con el que se va (s: 0 toda, 1 nada): se cierra de abajo hacia
     arriba, al ritmo en que sube lo que sigue. */
 const SUBE = 0.5; // la escena sube a la mitad de la velocidad de la página
-function cierre(s: number) {
-  const y = (1 - s * (1 - SUBE)) * 100, ido = Math.min(1, s * 22), k = 1 - ido; // y: dónde empieza lo que sigue, en % de la escena
+function cierre(s: number, parte: number) {
+  const y = (1 - s * (1 - SUBE)) * 100 * parte, ido = Math.min(1, s * 22), k = 1 - ido; // y: dónde empieza lo que sigue, en % de la escena
   return `radial-gradient(${(150 + 260 * k).toFixed(1)}% ${(y * 1.02 + 150 * k).toFixed(1)}% at 50% 0%, #000 ${(62 + 6 * k).toFixed(1)}%, rgba(0,0,0,.5) ${(81 + 2 * k).toFixed(1)}%, transparent 100%)`;
 }
 
@@ -101,6 +101,7 @@ export default function ComoFunciona() {
   const c = useCopy(COPY);
   const seccion = useRef<HTMLElement>(null);
   const escena = useRef<HTMLDivElement>(null);
+  const zona = useRef<HTMLDivElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
   const velo = useRef<HTMLDivElement>(null);
   const telefono = useRef<HTMLDivElement>(null);
@@ -116,7 +117,7 @@ export default function ComoFunciona() {
   /** Después de enviar, el scroll sigue solo, sin frenar, hasta la prueba gratis (cualquier gesto lo corta). */
   const seguir = useCallback(() => {
     const sec = seccion.current; if (!sec || viaje.current) return;
-    const tramo = (sec.offsetHeight - innerHeight) / FIN, desde = scrollY, hasta = sec.getBoundingClientRect().top + scrollY + tramo * (FIN - 0.05);
+    const tramo = (sec.offsetHeight - (zona.current?.offsetHeight ?? innerHeight)) / FIN, desde = scrollY, hasta = sec.getBoundingClientRect().top + scrollY + tramo * (FIN - 0.05);
     if (hasta <= desde) return;
     const t0 = performance.now(), dura = 9600;
     const cortar = () => { cancelAnimationFrame(viaje.current); viaje.current = 0; ["wheel", "touchstart", "pointerdown"].forEach((e) => removeEventListener(e, cortar)); };
@@ -141,11 +142,11 @@ export default function ComoFunciona() {
 
   const textosEscena = c.escena;
   useEffect(() => {
-    const sec = seccion.current, esc = escena.current, cv = lienzo.current;
-    if (!sec || !esc || !cv) return;
+    const sec = seccion.current, esc = escena.current, cv = lienzo.current, zon = zona.current;
+    if (!sec || !esc || !cv || !zon) return;
     const raiz = document.documentElement;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.createElement("canvas").getContext("webgl2")) { setQuieto(true); return; }
-    let raf = 0, vivo = true, visible = false, pidio = false, u = -1, mx = 0, my = 0, px = 0, py = 0, marco = "";
+    let raf = 0, vivo = true, visible = false, pidio = false, u = -1, marco = "";
     let mundo: Escena | null = null, ultimaPausa = 0;
     const inclinados = [...esc.querySelectorAll<HTMLElement>("[data-eje]")];
 
@@ -165,16 +166,18 @@ export default function ComoFunciona() {
 
     const cuadro = (ahora: number) => {
       raf = 0;
-      const r = sec.getBoundingClientRect(), alto = innerHeight, altoE = esc.offsetHeight;
-      const meta = limitar(-r.top / Math.max(1, r.height - altoE)) * FIN;
+      /* `alto` es lo que se ve con las barras del navegador a la vista; la
+         escena mide más y cubre también lo que aparece cuando se esconden. */
+      if (innerHeight > esc.offsetHeight) esc.style.height = `${innerHeight}px`;
+      const r = sec.getBoundingClientRect(), alto = zon.offsetHeight, parte = alto / esc.offsetHeight;
+      const meta = limitar(-r.top / Math.max(1, r.height - alto)) * FIN;
       u = u < 0 || Math.abs(meta - u) > 2.5 ? meta : u + (meta - u) * (viaje.current ? 0.3 : 0.1);
       if (Math.abs(meta - u) < 0.0005) u = meta;
       lugarU.current = u;
-      px += (mx - px) * 0.05; py += (my - py) * 0.05;
 
       /* Entrar: la escena ya está quieta detrás y se abre. Salir: se desvanece por abajo. */
       const entra = limitar(1 - r.top / alto), sale = limitar(1 - r.bottom / alto), abriendo = r.top > 0;
-      const m = abriendo ? portal(limitar((entra - 0.12) / 0.88) ** 1.5) : sale > 0 ? cierre(sale) : "none";
+      const m = abriendo ? portal(limitar((entra - 0.12) / 0.88) ** 1.5) : sale > 0 ? cierre(sale, parte) : "none";
       if (m !== marco) { marco = m; esc.style.maskImage = m; esc.style.setProperty("-webkit-mask-image", m); }
       esc.style.position = "fixed"; esc.style.transform = sale > 0 ? `translate3d(0, ${(-sale * SUBE * alto).toFixed(1)}px, 0)` : "none";
       if (velo.current) { velo.current.style.opacity = suave(0, 0.12, sale).toFixed(3); velo.current.style.height = `${(38 + sale * 34).toFixed(1)}%`; velo.current.style.visibility = sale > 0 ? "visible" : "hidden"; }
@@ -186,7 +189,7 @@ export default function ComoFunciona() {
       if (entra > 0.4 && r.bottom > alto && ahora - ultimaPausa > 1500) { ultimaPausa = ahora; pausarRegalo(); }
 
       if (mundo) {
-        const { chat, ejes } = mundo.dibujar(u, px, py, ahora / 1000);
+        const { chat, ejes } = mundo.dibujar(u, parte, ahora / 1000);
         /* Los textos del paso 2 van en el plano de los paneles; el del 3, paralelo al celular. En pantallas chicas, derechos. */
         const ancha = innerWidth >= 768, v = mundo.version();
         inclinados.forEach((el) => {
@@ -232,9 +235,7 @@ export default function ComoFunciona() {
       if (visible) { if (!raf) raf = requestAnimationFrame(cuadro); } else { raiz.removeAttribute("data-oscuro"); mostrar(false); }
     });
     cerca.observe(sec); ver.observe(sec);
-    const mouse = (e: PointerEvent) => { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } };
-    addEventListener("pointermove", mouse, { passive: true });
-    return () => { vivo = false; visible = false; cancelAnimationFrame(raf); cerca.disconnect(); ver.disconnect(); removeEventListener("pointermove", mouse); raiz.removeAttribute("data-oscuro"); mundo?.soltar(); };
+    return () => { vivo = false; visible = false; cancelAnimationFrame(raf); cerca.disconnect(); ver.disconnect(); raiz.removeAttribute("data-oscuro"); mundo?.soltar(); };
   }, [textosEscena, ponerFase]);
 
   /* Sin fondos oscuros sobre la foto: el texto se sostiene con una sombra pegada a la letra. */
@@ -275,7 +276,7 @@ export default function ComoFunciona() {
 
   return (
     <section ref={seccion} id="como-funciona" className="pointer-events-none relative z-10" style={{ height: `calc(100svh + ${Math.round(FIN * PANTALLA)}svh)` }}>
-      <div ref={escena} className="sticky inset-x-0 top-0 h-[100svh] w-full overflow-hidden bg-[#B99A78]" style={{ visibility: "hidden" }}>
+      <div ref={escena} className="sticky inset-x-0 top-0 h-[100lvh] w-full overflow-hidden bg-[#B99A78]" style={{ visibility: "hidden" }}>
         <div className="absolute inset-0" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/como-funciona/A-foto.webp" alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -286,6 +287,8 @@ export default function ComoFunciona() {
           <ComoFuncionaChat fase={fase} setFase={ponerFase} alEnviar={enviar} c={c.chat} />
         </div>
 
+        {/* Los textos, en lo que se ve siempre. */}
+        <div ref={zona} className="pointer-events-none absolute inset-x-0 top-0 h-[100svh]">
         <div ref={ref(0)} className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 text-center">
           <h2 className={`${letra} text-balance text-[clamp(2.3rem,10.5vw,3.2rem)] leading-none md:text-[clamp(2.8rem,min(4.9vw,9svh),5.6rem)]`}>{c.titulo}</h2>
         </div>
@@ -296,7 +299,7 @@ export default function ComoFunciona() {
           <div className="md:w-[36%]" data-eje="izq">{paso(2, <><span className="md:hidden">{p2.corto}</span><span className="hidden md:inline">{p2.t}<span className="sr-only">. {p2.t2}</span></span></>, <p className={`mt-2 hidden text-lg md:block ${bajada}`}>{p2.s}</p>, mediano)}</div>
           <div className={`hidden md:block md:w-max md:max-w-[36%] ${mediano}`} data-eje="der"><p aria-hidden="true" className={`${letra} whitespace-nowrap leading-[1.02]`}>{p2.t2}</p><p className={`mt-2 text-lg ${bajada}`}>{p2.s2}</p></div>
         </div>
-        <div ref={ref(3)} className="pointer-events-none absolute inset-x-6 top-[10svh] md:left-[57%] md:right-[3%] md:top-1/2 md:mt-[-11rem]" style={{ opacity: 0 }}>
+        <div ref={ref(3)} className="pointer-events-none absolute inset-x-6 bottom-[3svh] md:bottom-auto md:left-[57%] md:right-[3%] md:top-1/2 md:mt-[-11rem]" style={{ opacity: 0 }}>
           {/* Paralelo al celular. */}
           <div data-eje="tel">
           {paso(3, p3.t, (
@@ -316,13 +319,15 @@ export default function ComoFunciona() {
           ))}
           </div>
         </div>
-        <div ref={ref(4)} className="pointer-events-none absolute inset-x-6 bottom-[8svh] md:left-[5%] md:right-auto md:bottom-[10svh] md:w-[40%]" style={{ opacity: 0 }}>
+        <div ref={ref(4)} className="pointer-events-none absolute inset-x-6 bottom-[4svh] md:left-[5%] md:right-auto md:bottom-[10svh] md:w-[40%]" style={{ opacity: 0 }}>
           {paso(4, p4.t, <p className={`mt-3 max-w-[25rem] text-[15px] md:mt-5 md:text-xl ${bajada}`}>{p4.s}</p>)}
+        </div>
+
+        <div ref={prueba} className="absolute inset-0 flex items-center justify-center px-5 pt-[4svh]" style={{ opacity: 0, visibility: "hidden" }}><Prueba titulo={c.prueba} /></div>
         </div>
 
         {/* Lo de abajo se va poniendo borroso a medida que la escena se cierra. */}
         <div ref={velo} aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 backdrop-blur-[18px] [mask-image:linear-gradient(0deg,#000_35%,transparent)]" style={{ visibility: "hidden" }} />
-        <div ref={prueba} className="absolute inset-0 flex items-center justify-center px-5 pt-[4svh]" style={{ opacity: 0, visibility: "hidden" }}><Prueba titulo={c.prueba} /></div>
       </div>
     </section>
   );

@@ -18,7 +18,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { requestGiftOpen, useRegaloPausado } from "@/lib/giftDiscount";
 import { trackEvent } from "@/lib/pixel";
@@ -41,7 +41,21 @@ export default function GiftTeaser() {
   const [hovered, setHovered] = useState(false);
   const pausado = useRegaloPausado();
 
-  if (pausado) return null;
+  /* On phones it covers the hero's CTA and the scroll film, so it waits until
+     «¿Cómo funciona?» has gone by — and shows right then ("ya"), without the
+     quiet time that section asks for. */
+  const [turno, setTurno] = useState<"espera" | "normal" | "ya">("espera");
+  useEffect(() => {
+    const ver = () => {
+      const film = window.innerWidth < 768 ? document.getElementById("como-funciona") : null;
+      setTurno(!film ? "normal" : film.getBoundingClientRect().bottom < window.innerHeight * 0.4 ? "ya" : "espera");
+    };
+    ver();
+    window.addEventListener("scroll", ver, { passive: true }); window.addEventListener("resize", ver);
+    return () => { window.removeEventListener("scroll", ver); window.removeEventListener("resize", ver); };
+  }, []);
+
+  if (turno === "espera" || (pausado && turno !== "ya")) return null;
 
   return (
     <div className="pointer-events-none fixed bottom-0 right-4 z-40 sm:right-8">
