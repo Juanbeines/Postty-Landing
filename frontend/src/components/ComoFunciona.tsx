@@ -299,7 +299,7 @@ export default function ComoFunciona() {
           <div className="md:w-[36%]" data-eje="izq">{paso(2, <><span className="md:hidden">{p2.corto}</span><span className="hidden md:inline">{p2.t}<span className="sr-only">. {p2.t2}</span></span></>, <p className={`mt-2 hidden text-lg md:block ${bajada}`}>{p2.s}</p>, mediano)}</div>
           <div className={`hidden md:block md:w-max md:max-w-[36%] ${mediano}`} data-eje="der"><p aria-hidden="true" className={`${letra} whitespace-nowrap leading-[1.02]`}>{p2.t2}</p><p className={`mt-2 text-lg ${bajada}`}>{p2.s2}</p></div>
         </div>
-        <div ref={ref(3)} className="pointer-events-none absolute inset-x-6 top-[10svh] md:left-[57%] md:right-[3%] md:top-1/2 md:mt-[-11rem]" style={{ opacity: 0 }}>
+        <div ref={ref(3)} className="pointer-events-none absolute inset-x-6 bottom-[3svh] md:bottom-auto md:left-[57%] md:right-[3%] md:top-1/2 md:mt-[-11rem]" style={{ opacity: 0 }}>
           {/* Paralelo al celular. */}
           <div data-eje="tel">
           {paso(3, p3.t, (

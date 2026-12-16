@@ -158,9 +158,9 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   type Vista = { cx: number; cy: number; hw: number; hh: number };
   const vistaEn = (u: number, pan: number): Vista => {
     if (!chico()) return { cx: 0.5, cy: 0.5, hw: 0.5 * Math.min(1, asp / REF), hh: 0.5 * Math.min(1, REF / asp) };
-    const f = FRANJA * REF, cerca = suave(5, 5.55, u) * (1 - suave(6.46, TRAMOS.F[0], u)), z = 1 + (Math.max(1, 1.3 * aLaVista) - 1) * cerca; // el celular, más grande y más abajo
+    const f = FRANJA * REF, cerca = suave(5, 5.55, u) * (1 - suave(6.46, TRAMOS.F[0], u)), z = 1 + (Math.max(1, 1.3 * aLaVista) - 1) * cerca; // el celular, más grande y más arriba: el texto va abajo
     const hw = (asp < f ? (0.5 * asp) / REF : FRANJA / 2) / z, hh = (asp < f ? 0.5 : (FRANJA / 2) * (REF / asp)) / z;
-    return { cx: pan, cy: asp < f ? Math.max(hh, 0.5 - (0.5 - Math.max(hh, 0.49 - (1.24 * aLaVista - 1) * hh)) * cerca) : 0.5, hw, hh };
+    return { cx: pan, cy: 0.5 + (Math.min(1 - hh, 0.49 + (1 - 0.86 * aLaVista) * hh) - 0.5) * cerca, hw, hh };
   };
   type Ojo = Vista & { ap: number };
   const poner = (s: number, w: Vista): Ojo => {
@@ -183,7 +183,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
     const pr = Math.min(devicePixelRatio || 1, nitidez, Math.sqrt(9e6 / (w * h))); rend.setPixelRatio(pr); rend.setSize(w, h, false);
     detras.setSize(Math.round((w * pr) / 2), Math.round((h * pr) / 2)); (comun.res.value as THREE.Vector2).set(Math.floor(w * pr), Math.floor(h * pr));
     /* En pantallas muy anchas el cuadro se recorta de alto: el celular espera un poco más lejos. */
-    espera = chico() ? 8.95 : 9.3 + (TOMA1 - 9.3) * limitar((Math.min(1, REF / asp) - 0.74) / 0.2);
+    espera = chico() ? 8.95 - 3.6 * limitar(asp - 0.585, 0, 0.12) : 9.3 + (TOMA1 - 9.3) * limitar((Math.min(1, REF / asp) - 0.74) / 0.2);
     /* Un px del panel = un px de una pantalla de 900 de alto (o de 390 de ancho en el celular). */
     pxDe = (c: Ojo, z: number) => (chico() ? (4 * c.hw * c.ap * REF * z) / 390 : (4 * c.hh * c.ap * z * Math.min(1, w / 1.72 / h)) / 900);
     const a = poner(1.8, vistaEn(1.5, paneo(0, 1.8))), z = lejosDe(tel3);
