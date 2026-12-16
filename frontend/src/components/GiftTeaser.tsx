@@ -50,6 +50,9 @@ export default function GiftTeaser() {
       const film = window.innerWidth < 768 ? document.getElementById("como-funciona") : null;
       /* Tampoco tapa la comparación, los días de la agenda ni los contactos del pie. */
       const tapa = film && ["comparacion", "agenda", "pie"].some((id) => { const r = document.getElementById(id)?.getBoundingClientRect(); return !!r && r.top < window.innerHeight * 0.7 && r.bottom > window.innerHeight * 0.5; });
+      /* En la compu: ni el pie (tapaba el mail de abajo a la derecha) ni la agenda cuando la ventana es angosta. */
+      const abajo = (id: string, r = document.getElementById(id)?.getBoundingClientRect()) => !!r && r.top < window.innerHeight - 40 && r.bottom > window.innerHeight - 110 && r.right > window.innerWidth - 240;
+      if (abajo("pie") || abajo("agenda")) return setTurno("espera");
       setTurno(tapa ? "espera" : !film ? "normal" : film.getBoundingClientRect().bottom < window.innerHeight * 0.4 ? "ya" : "espera");
     };
     ver();

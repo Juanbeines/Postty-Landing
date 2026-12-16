@@ -55,6 +55,17 @@ const NARROW_CROP: Record<"es" | "en", [from: number, crop: number][]> = {
   en: [[425, 325], [0, 353]],
 };
 
+/* Google's page follows the visitor's browser font size (Chrome: Settings >
+   Appearance > Font size), so its header grows and the crop falls short.
+   Measured per size (2026-12-16): wide crop, narrow crop delta and the
+   height its booking form needs. */
+const LETRA = [
+  { px: 22, wide: { es: 380, en: 350 }, narrow: { es: 115, en: 55 }, dialog: 890 },
+  { px: 18, wide: { es: 304, en: 279 }, narrow: { es: 53, en: 28 }, dialog: 756 },
+  { px: 14, wide: LAYOUTS.wide.crop, narrow: { es: 0, en: 0 }, dialog: 0 },
+  { px: 0, wide: { es: 217, en: 217 }, narrow: { es: -34, en: -34 }, dialog: 0 },
+];
+
 const COPY = {
   es: {
     title: "Agendá 30 minutos con Juan",
@@ -77,6 +88,7 @@ export function BookingFrame({ layout = "auto" }: { layout?: "auto" | "wide" | "
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [boxWidth, setBoxWidth] = useState(0);
   const [open, setOpen] = useState(false);
+  const [letra, setLetra] = useState(16);
 
   // First click into the calendar: grow the frame so Google's booking
   // dialog fits, and fire `Contact` once. A click inside a cross-origin
@@ -99,7 +111,11 @@ export function BookingFrame({ layout = "auto" }: { layout?: "auto" | "wide" | "
   useEffect(() => {
     const box = boxRef.current;
     if (!box) return;
-    const ro = new ResizeObserver(([entry]) => setBoxWidth(entry.contentRect.width));
+    const ro = new ResizeObserver(([entry]) => {
+      const m = document.createElement("span"); m.style.fontSize = "medium"; box.appendChild(m);
+      setLetra(parseFloat(getComputedStyle(m).fontSize) || 16); m.remove();
+      setBoxWidth(entry.contentRect.width);
+    });
     ro.observe(box);
     return () => ro.disconnect();
   }, []);
@@ -108,9 +124,11 @@ export function BookingFrame({ layout = "auto" }: { layout?: "auto" | "wide" | "
   const L = LAYOUTS[kind];
   const narrow = kind === "narrow";
   const width = narrow ? Math.round(boxWidth) : L.width;
-  const crop = narrow ? NARROW_CROP[locale].find(([from]) => width >= from)![1] : L.crop[locale];
+  const G = LETRA.find(({ px }) => letra >= px)!;
+  const crop = narrow ? NARROW_CROP[locale].find(([from]) => width >= from)![1] + G.narrow[locale] : G.wide[locale];
+  const dialog = Math.max(L.dialog, G.dialog);
   const scale = boxWidth && !narrow ? boxWidth / L.width : 1;
-  const height = open ? L.dialog : L.closed;
+  const height = open ? dialog : L.closed;
 
   return (
     <div
@@ -128,7 +146,7 @@ export function BookingFrame({ layout = "auto" }: { layout?: "auto" | "wide" | "
           className="absolute left-0 top-0 border-0 bg-white"
           style={{
             width,
-            height: 2 * crop + L.dialog,
+            height: 2 * crop + dialog,
             transform: `translateY(${-crop * scale}px) scale(${scale})`,
             transformOrigin: "top left",
           }}
