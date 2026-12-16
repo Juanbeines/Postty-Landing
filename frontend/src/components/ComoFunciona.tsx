@@ -5,8 +5,8 @@
  *
  * La escena no entra con un corte: aparece adentro de la página, con un borde
  * suave que crece hasta llenar la pantalla. Desde ahí la sección mide varias
- * pantallas y su escenario es sticky: la página queda quieta y el scroll lleva
- * la cámara por el loft (ver comoFuncionaEscena.ts): las redes entran al
+ * pantallas y su escenario es sticky: la película anda siempre sola y el scroll
+ * la adelanta o la vuelve (ver comoFuncionaEscena.ts): las redes entran al
  * celular → su estilo a un lado y la competencia al otro → el chat, donde el
  * pedido se dicta y se envía → ella se va y quedan los logros, en vidrio → la
  * prueba gratis en el centro.
@@ -23,7 +23,7 @@ import TrialInline from "@/components/TrialInline";
 import { pausarRegalo } from "@/lib/giftDiscount";
 import ComoFuncionaChat, { Pulpo, type FaseChat } from "./ComoFuncionaChat";
 import type { Escena } from "./comoFuncionaEscena";
-import { FIN, TRAMOS, limitar, suave } from "./comoFuncionaRecorrido";
+import { FIN, HASTA, TRAMOS, limitar, ritmo, suave } from "./comoFuncionaRecorrido";
 
 const COPY = {
   es: {
@@ -111,25 +111,12 @@ export default function ComoFunciona() {
   const [fase, setFase] = useState<FaseChat>("espera");
   const faseAhora = useRef<FaseChat>("espera");
   const lugarU = useRef(0);
-  const viaje = useRef(0);
 
   const ponerFase = useCallback((f: FaseChat) => { faseAhora.current = f; setFase(f); }, []);
-  /** Después de enviar, el scroll sigue solo, sin frenar, hasta la prueba gratis (cualquier gesto lo corta). */
-  const seguir = useCallback(() => {
-    const sec = seccion.current; if (!sec || viaje.current) return;
-    const tramo = (sec.offsetHeight - (zona.current?.offsetHeight ?? innerHeight)) / FIN, desde = scrollY, hasta = sec.getBoundingClientRect().top + scrollY + tramo * (FIN - 0.05);
-    if (hasta <= desde) return;
-    const t0 = performance.now(), dura = 9600;
-    const cortar = () => { cancelAnimationFrame(viaje.current); viaje.current = 0; ["wheel", "touchstart", "pointerdown"].forEach((e) => removeEventListener(e, cortar)); };
-    ["wheel", "touchstart", "pointerdown"].forEach((e) => addEventListener(e, cortar, { passive: true }));
-    const paso = (t: number) => { const k = limitar((t - t0) / dura), e = k < 0.12 ? (k * k) / 0.24 / 0.88 : k > 0.88 ? 1 - ((1 - k) * (1 - k)) / 0.24 / 0.88 : (k - 0.06) / 0.88; scrollTo({ top: desde + (hasta - desde) * e, behavior: "instant" as ScrollBehavior }); if (k < 1) viaje.current = requestAnimationFrame(paso); else cortar(); };
-    viaje.current = requestAnimationFrame(paso);
-  }, []);
   const enviar = useCallback(() => {
     if (faseAhora.current === "enviado" || faseAhora.current === "espera") return;
     ponerFase("enviado");
-    window.setTimeout(() => { if (lugarU.current > 5.2 && lugarU.current < TRAMOS.F[0]) seguir(); }, 2500);
-  }, [ponerFase, seguir]);
+  }, [ponerFase]);
 
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => {
@@ -148,6 +135,18 @@ export default function ComoFunciona() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.createElement("canvas").getContext("webgl2")) { setQuieto(true); return; }
     let raf = 0, vivo = true, visible = false, pidio = false, u = -1, marco = "";
     let mundo: Escena | null = null, ultimaPausa = 0;
+    /* La película no se para nunca: avanza a su ritmo y, si nadie mueve la
+       página, la página la acompaña. `deriva` es lo avanzado que todavía no se
+       pasó al scroll (con el dedo apoyado o en plena inercia no se lo toca). */
+    let deriva = 0, vel = 0, antes = 0, ultimoY = scrollY, mano = -1e9, baja = true, dedo = false, cargando = 0;
+    const conDedo = (e: TouchEvent) => { dedo = e.touches.length > 0; if (!dedo) mano = performance.now(); };
+    const DEDO = ["touchstart", "touchend", "touchcancel"] as const;
+    DEDO.forEach((e) => addEventListener(e, conDedo, { passive: true }));
+    /* Un clic (el menú lleva a otra parte con scroll suave), una tecla o la rueda: no se le pisa el arranque. */
+    const conGesto = () => { mano = Math.max(mano, performance.now() + 200); }, GESTO = ["wheel", "pointerdown", "click", "keydown"] as const;
+    GESTO.forEach((e) => addEventListener(e, conGesto, { passive: true }));
+    const escribe = () => !!document.activeElement?.matches("input,textarea");
+    const llevar = (px: number) => { if (Math.abs(px) < 0.5) return 0; const y = scrollY; scrollTo({ top: y + px, behavior: "instant" as ScrollBehavior }); ultimoY = scrollY; return ultimoY - y; };
     const inclinados = [...esc.querySelectorAll<HTMLElement>("[data-eje]")];
 
     const preparar = async () => {
@@ -170,9 +169,31 @@ export default function ComoFunciona() {
          escena mide más y cubre también lo que aparece cuando se esconden. */
       if (innerHeight > esc.offsetHeight) esc.style.height = `${innerHeight}px`;
       const r = sec.getBoundingClientRect(), alto = zon.offsetHeight, parte = alto / esc.offsetHeight;
-      const meta = limitar(-r.top / Math.max(1, r.height - alto)) * FIN;
-      u = u < 0 || Math.abs(meta - u) > 2.5 ? meta : u + (meta - u) * (viaje.current ? 0.3 : 0.1);
-      if (Math.abs(meta - u) < 0.0005) u = meta;
+      const dt = Math.min(0.05, antes ? (ahora - antes) / 1000 : 0); antes = ahora;
+      const movio = scrollY - ultimoY; ultimoY = scrollY;
+      if (Math.abs(movio) > 0.5) { mano = ahora; baja = movio > 0; }
+      const suelta = !dedo && ahora - mano > 140 && !escribe(), tramo = Math.max(1, r.height - alto) / FIN, lugar = -r.top / tramo;
+      if (r.top > 0.5) {
+        /* A medio abrir: termina de entrar sola, salvo que se esté yendo para arriba. */
+        deriva += suelta && baja && r.top < alto * 0.5 ? (Math.min(r.top, alto * 0.45 * dt) / tramo) : 0;
+        deriva -= llevar(Math.min(r.top, deriva * tramo)) / tramo; if (!suelta || !baja) deriva = 0;
+      } else if (r.bottom < alto - 0.5) deriva = 0;
+      else {
+        /* Mientras baja la película, espera (un máximo de 4 s). */
+        cargando = mundo?.atrasada() ? cargando + dt : 0;
+        const anda = !!mundo && !escribe() && (cargando < 0.15 || cargando > 4) && (baja || suelta);
+        if (anda) deriva += ritmo(lugar + deriva) * dt;
+        deriva = Math.max(0, Math.min(deriva, HASTA - lugar));
+        if (suelta) deriva -= llevar(deriva * tramo) / tramo;
+      }
+      /* Un resorte sin rebote: entre scrollear y soltar no hay escalón. */
+      const meta = limitar(lugar + (r.top > 0.5 ? 0 : deriva), 0, FIN), falta = meta - u;
+      if (u < 0 || Math.abs(falta) > 6) { u = meta; vel = 0; }
+      else {
+        const w = 7, x = -falta, b = vel + w * x, k = Math.exp(-w * dt), tope = 1.9 + 2 * Math.max(0, Math.abs(falta) - 1);
+        const v = (vel - w * b * dt) * k;
+        if (Math.abs(v) > tope) { vel = Math.sign(v) * tope; u += vel * dt; } else { vel = v; u = meta + (x + b * dt) * k; }
+      }
       lugarU.current = u;
 
       /* Entrar: la escena ya está quieta detrás y se abre. Salir: se desvanece por abajo. */
@@ -232,10 +253,10 @@ export default function ComoFunciona() {
     const cerca = new IntersectionObserver(([e]) => { if (e.isIntersecting) preparar(); }, { rootMargin: "200% 0px" });
     const ver = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible) { if (!raf) raf = requestAnimationFrame(cuadro); } else { raiz.removeAttribute("data-oscuro"); mostrar(false); }
+      if (visible) { if (!raf) { antes = 0; ultimoY = scrollY; raf = requestAnimationFrame(cuadro); } } else { raiz.removeAttribute("data-oscuro"); mostrar(false); }
     });
     cerca.observe(sec); ver.observe(sec);
-    return () => { vivo = false; visible = false; cancelAnimationFrame(raf); cerca.disconnect(); ver.disconnect(); raiz.removeAttribute("data-oscuro"); mundo?.soltar(); };
+    return () => { vivo = false; visible = false; cancelAnimationFrame(raf); cerca.disconnect(); ver.disconnect(); DEDO.forEach((e) => removeEventListener(e, conDedo)); GESTO.forEach((e) => removeEventListener(e, conGesto)); raiz.removeAttribute("data-oscuro"); mundo?.soltar(); };
   }, [textosEscena, ponerFase]);
 
   /* Sin fondos oscuros sobre la foto: el texto se sostiene con una sombra pegada a la letra. */
