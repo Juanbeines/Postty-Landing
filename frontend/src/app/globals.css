@@ -296,3 +296,22 @@ input:-webkit-autofill:active {
     overflow-x: auto;
   }
 }
+
+/* La cabecera sobre la foto de «¿Cómo funciona?» (ComoFunciona.tsx pone
+   data-oscuro en <html>): el texto pasa de tinta a blanco. */
+.cabecera a,
+.cabecera nav,
+.cabecera span,
+.cabecera svg {
+  transition-property: color, fill, background-color;
+  transition-duration: 0.3s;
+}
+html[data-oscuro] .cabecera a,
+html[data-oscuro] .cabecera nav,
+html[data-oscuro] .cabecera span,
+html[data-oscuro] .regalo-cartel {
+  color: #fff;
+}
+html[data-oscuro] .cabecera svg {
+  fill: #fff;
+}

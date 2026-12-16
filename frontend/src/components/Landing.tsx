@@ -14,6 +14,7 @@ import GiftTeaser from "@/components/GiftTeaser";
 import CreativeSphereSection from "@/components/CreativeSphereSection";
 import BrandContentModal from "@/components/BrandContentModal";
 import Confetti from "@/components/Confetti";
+import ComoFunciona from "@/components/ComoFunciona";
 import HowItWorksFlow from "@/components/HowItWorksFlow";
 import HeroFan from "@/components/HeroFan";
 import StudioBackdrop from "@/components/StudioBackdrop";
@@ -1533,7 +1534,7 @@ export default function Landing() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-6">
+      <div className="cabecera fixed left-0 right-0 top-0 z-50 px-4 pt-4 sm:px-6">
         {/* Layer 1: Pill (visible when not scrolled).
             On MOBILE the scroll-based fade/scale/blur is disabled —
             the pill stays mounted at full opacity through the whole
@@ -1672,7 +1673,12 @@ export default function Landing() {
           component is still defined above (WhatPosttyDoesSection) if they
           come back. */}
 
-      {/* ── How it works ──
+      {/* ── ¿Cómo funciona? ──
+          Los tres pasos, con la pantalla quieta y la cámara moviéndose con
+          el scroll. */}
+      <ComoFunciona />
+
+      {/* ── Probalo con tu marca ──
           Flow diagram: connected platforms ride into the glass card, the
           generated formats ride back out. The previous three-card version
           is archived at _extras/HowItWorksCardsSection.tsx. */}
