@@ -25,6 +25,7 @@
 
 import {
   AnimatePresence,
+  MotionConfig,
   motion,
   useAnimationControls,
   useMotionValue,
@@ -33,7 +34,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, BarChart07, LinkBroken01, Lock01, CheckCircle, CreditCard01, Eye, EyeOff, Key01, ShieldTick, ShoppingBag01, X } from "@untitledui/icons";
 import { useCopy } from "@/i18n/locale";
 import { EMPEZAR_URL, trackEvent } from "@/lib/pixel";
@@ -44,7 +45,8 @@ type PermIcon = "key" | "chart" | "eye" | "never" | "card" | "store";
 type Perm = { i: PermIcon; t: string };
 const PERM_ICONS = { key: Key01, chart: BarChart07, eye: Eye, never: EyeOff, card: CreditCard01, store: ShoppingBag01 };
 
-type Media = { kind: "img" | "video"; src: string };
+/** `mob`: en el celular la ventana es más cuadrada; qué pieza o qué parte entra sin cortarle el texto. */
+type Media = { kind: "img" | "video"; src: string; mob?: { src?: string; pos?: string } };
 
 type App = {
   logo: string;
@@ -67,12 +69,13 @@ type App = {
   toast: string;
   cta: string;
   desk: string;
-  mob: string;
 };
 
 /* Disposiciones: 12 columnas x 6 filas en escritorio (T = las apps, fijas
-   arriba al medio) y 4 x 6 en celular (sin T: ahí las apps van arriba).
-   Cada letra es un bloque y tiene que quedar rectangular. */
+   arriba al medio). Cada letra es un bloque y tiene que quedar rectangular.
+   En el celular quedan sólo los dos importantes, grandes: la pieza publicada
+   con su botón y la seguridad. No se mueven, sólo cambia lo de adentro. Reacomodarlos ahí deformaba los
+   textos a mitad de camino (en Android se veía muy mal) y los cortaba. */
 /* Los bloques grandes son siempre las piezas reales (S = historia/video,
    P = la otra pieza) y la seguridad (A); los chicos, los detalles. Cada fila de 12 letras. */
 const DESK = {
@@ -83,11 +86,7 @@ const DESK = {
   tn: "PPPTTTTTTFFF PPPAAASSSFFF PPPAAASSSHHH PPPAAASSSHHH PPPAAASSSWWW PPPAAASSSWWW",
   ml: "HHHTTTTTTAAA HHHPPPSSSAAA WWWPPPSSSAAA WWWPPPSSSAAA FFFPPPSSSAAA FFFPPPSSSAAA",
 };
-const MOB = {
-  a: "SSPP SSPP SSPP AAAA AAAA HHWW HHFF",
-  b: "AAAA AAAA PPSS PPSS PPSS WWHH FFHH",
-  c: "SSPP SSPP SSPP HHAA WWAA WWAA FFAA",
-};
+const MOB = "S A", MOB_FILAS = "574px 464px";
 
 const AREA: Record<string, string> = {
   P: "prod",
@@ -129,7 +128,6 @@ const APPS_ES: App[] = [
     toast: "Publicado en tu feed",
     cta: "Publicar contenido",
     desk: DESK.ig,
-    mob: MOB.a,
   },
   {
     logo: "meta",
@@ -137,7 +135,7 @@ const APPS_ES: App[] = [
     bg: heroBg("8,102,255", "73,211,248"),
     soft: softBg("8,102,255", "73,211,248"),
     accent: "#0866FF",
-    media: { kind: "img", src: "/creatives-v3/ads/ad-05.webp" },
+    media: { kind: "img", src: "/creatives-v3/ads/ad-05.webp", mob: { pos: "50% 100%" } },
     product: "/creatives-v3/ads/ad-03b.webp",
     chips: ["Pausa lo caro", "Escala lo que vende", "IA 24/7"],
     does: "Creá los Ads que sí venden y optimizalos mientras dormís",
@@ -148,7 +146,6 @@ const APPS_ES: App[] = [
     toast: "Campaña activa",
     cta: "Lanzar campaña",
     desk: DESK.meta,
-    mob: MOB.c,
   },
   {
     logo: "tiktok",
@@ -167,7 +164,6 @@ const APPS_ES: App[] = [
     toast: "Subido a TikTok",
     cta: "Generar videos UGC",
     desk: DESK.tt,
-    mob: MOB.b,
   },
   {
     logo: "google-ads",
@@ -186,7 +182,6 @@ const APPS_ES: App[] = [
     toast: "Campaña lista",
     cta: "Crear mis anuncios",
     desk: DESK.gads,
-    mob: MOB.a,
   },
   {
     logo: "tiendanube",
@@ -194,7 +189,7 @@ const APPS_ES: App[] = [
     bg: heroBg("38,73,160", "73,211,248"),
     soft: softBg("38,73,160", "73,211,248"),
     accent: "#2649A0",
-    media: { kind: "img", src: "/creatives-v3/ads/ad-01b.webp" },
+    media: { kind: "img", src: "/creatives-v3/ads/ad-01b.webp", mob: { src: "/ads/star/star-19.webp" } },
     product: "/ads/star/star-1.webp",
     chips: ["Productos", "Precios", "Promos"],
     does: "Pegás el link de tu tienda y Postty aprende tu marca sola",
@@ -205,7 +200,6 @@ const APPS_ES: App[] = [
     toast: "Marca aprendida",
     cta: "Conectar mi tienda",
     desk: DESK.tn,
-    mob: MOB.a,
   },
   {
     logo: "mercadolibre",
@@ -213,7 +207,7 @@ const APPS_ES: App[] = [
     bg: heroBg("255,214,0", "45,50,119"),
     soft: softBg("255,214,0", "45,50,119"),
     accent: "#2D3277",
-    media: { kind: "img", src: "/creatives-v3/ads/ad-10.webp" },
+    media: { kind: "img", src: "/creatives-v3/ads/ad-10.webp", mob: { pos: "50% 72%" } },
     product: "/hero-posts/perfume-lumina.webp",
     chips: ["Fotos", "Títulos", "Precios"],
     does: "Tus publicaciones se vuelven creativos listos para pautar",
@@ -224,7 +218,6 @@ const APPS_ES: App[] = [
     toast: "Creativo listo",
     cta: "Traer mis publicaciones",
     desk: DESK.ml,
-    mob: MOB.c,
   },
 ];
 
@@ -308,6 +301,7 @@ const AUTOPLAY_MS = 4500;
 /** La esponja: poco amortiguado, se pasa un poquito y vuelve. */
 const SPONGE = { type: "spring" as const, stiffness: 210, damping: 19, mass: 0.85 };
 const ORDER = ["prod", "hero", "auth", "story", "wide", "phone"] as const;
+const MOB_ORDER = ["story", "auth"] as const;
 
 /** Radios distintos por bloque y app: el contorno también respira. */
 function radii(seed: number) {
@@ -332,8 +326,13 @@ function useIsMobile() {
   return m;
 }
 
+/** En el celular (o con «reducir movimiento»), todo aparece de una y queda quieto. */
+const Calmo = createContext(false);
+
 /** Palabra por palabra, subiendo y desenfocándose. */
 function Words({ text, delay = 0, className }: { text: string; delay?: number; className?: string }) {
+  const calmo = useContext(Calmo);
+  if (calmo) return <span className={className}>{text}</span>;
   return (
     <span className={className}>
       {text.split(" ").map((w, k) => (
@@ -406,6 +405,7 @@ export default function AppsBento() {
   const rootRef = useRef<HTMLElement>(null);
   const mobile = useIsMobile();
   const reduce = !!useReducedMotion();
+  const calmo = mobile || reduce;
   const app = apps[active % apps.length];
   const blob = useAnimationControls();
 
@@ -434,12 +434,12 @@ export default function AppsBento() {
 
   /* El blob: cada bloque se achica y se agranda, uno detrás del otro. */
   useEffect(() => {
-    if (reduce) return;
+    if (calmo) { blob.set({ scale: 1 }); return; }
     blob.start((i: number) => ({
       scale: [1, 0.93, 1.035, 0.99, 1],
       transition: { duration: 0.7, delay: i * 0.04, ease: "easeInOut" },
     }));
-  }, [active, blob, reduce]);
+  }, [active, blob, calmo]);
 
   const choose = (i: number) => {
     setActive(i);
@@ -493,16 +493,16 @@ export default function AppsBento() {
   );
 
   const blocks: Record<(typeof ORDER)[number], ReactNode> = {
-    prod: <ProductBlock app={app} t={t} still={reduce} />,
-    hero: <HeroBlock app={app} still={reduce} sx={sx} sy={sy} />,
-    auth: <AuthBlock app={app} t={t} still={reduce} />,
+    prod: <ProductBlock app={app} t={t} still={calmo} />,
+    hero: <HeroBlock app={app} still={calmo} sx={sx} sy={sy} />,
+    auth: <AuthBlock app={app} t={t} still={calmo} />,
     story: (
       <StoryBlock
         app={app}
         count={apps.length}
         active={active}
         paused={paused || reduce}
-        still={reduce}
+        still={calmo}
         cta={
           <a
             href={EMPEZAR_URL}
@@ -514,18 +514,18 @@ export default function AppsBento() {
                 content_category: "trial_intent",
               })
             }
-            className="group flex items-center justify-between gap-2 rounded-full bg-[#0D1522] py-2 pl-3.5 pr-2 text-[12px] @[220px]:pl-4 @[220px]:text-[13px] font-semibold text-white shadow-[0_10px_24px_rgba(13,21,34,0.22)] transition hover:scale-[1.02]"
+            className="group flex min-h-12 items-center md:min-h-11 justify-center gap-2 rounded-[22px] bg-[#0D1522] px-3 py-2 text-center text-[12.5px] leading-tight @[200px]:justify-between @[200px]:rounded-full @[200px]:py-2 @[200px]:pl-4 @[200px]:pr-2 @[200px]:text-left max-md:text-[15px] @[220px]:text-[13px] font-semibold text-white shadow-[0_10px_24px_rgba(13,21,34,0.22)] transition hover:scale-[1.02]"
           >
-            <span className="truncate">{app.cta}</span>
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-[#0D1522] transition group-hover:translate-x-0.5">
+            <span className="text-balance @[200px]:truncate">{app.cta}</span>
+            <span className="hidden h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-[#0D1522] transition @[200px]:grid group-hover:translate-x-0.5">
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
           </a>
         }
       />
     ),
-    wide: <WideBlock app={app} still={reduce} />,
-    phone: <PhoneBlock app={app} apps={apps} still={reduce} />,
+    wide: <WideBlock app={app} still={calmo} />,
+    phone: <PhoneBlock app={app} apps={apps} still={calmo} />,
   };
 
   return (
@@ -535,7 +535,7 @@ export default function AppsBento() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-heading text-center text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
+          className="font-heading text-balance text-center text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl"
         >
           {t.title}
           <br />
@@ -558,6 +558,7 @@ export default function AppsBento() {
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
           onPointerMove={(e) => {
+            if (calmo) return;
             const r = e.currentTarget.getBoundingClientRect();
             px.set((e.clientX - r.left) / r.width - 0.5);
             py.set((e.clientY - r.top) / r.height - 0.5);
@@ -572,37 +573,39 @@ export default function AppsBento() {
           {mobile && <div className="relative -mx-4 mb-3 overflow-x-auto px-4 py-1 [scrollbar-width:none]">{tabs}</div>}
 
           <div
-            className="relative grid h-[1000px] gap-3 md:h-[600px] md:gap-3.5"
+            className="relative grid gap-3 md:h-[600px] md:gap-3.5"
             style={{
-              gridTemplateAreas: areasOf(mobile ? app.mob : app.desk),
-              gridTemplateColumns: mobile ? "repeat(4,minmax(0,1fr))" : "repeat(12,minmax(0,1fr))",
-              gridTemplateRows: mobile ? "repeat(7,minmax(0,1fr))" : "minmax(0,0.78fr) repeat(5,minmax(0,1fr))",
+              gridTemplateAreas: areasOf(mobile ? MOB : app.desk),
+              gridTemplateColumns: mobile ? "minmax(0,1fr)" : "repeat(12,minmax(0,1fr))",
+              gridTemplateRows: mobile ? MOB_FILAS : "minmax(0,0.78fr) repeat(5,minmax(0,1fr))",
             }}
           >
             {!mobile && <div style={{ gridArea: "tabs" }}>{tabs}</div>}
 
-            {ORDER.map((cell, i) => (
+            {(mobile ? MOB_ORDER : ORDER).map((cell, i) => (
               <motion.div
                 key={cell}
-                layout
+                layout={!calmo}
                 custom={i}
                 initial={false}
                 animate={blob}
-                transition={reduce ? { duration: 0 } : { layout: { ...SPONGE, delay: i * 0.03 } }}
+                transition={calmo ? { duration: 0 } : { layout: { ...SPONGE, delay: i * 0.03 } }}
                 className="relative overflow-hidden border border-white/80 shadow-[0_16px_40px_rgba(24,129,241,0.10),inset_0_1px_0_rgba(255,255,255,0.9)] @container"
-                style={{ gridArea: cell, ...radii(active * 5 + i), background: "rgba(255,255,255,0.94)" }}
+                style={{ gridArea: cell, ...radii(mobile ? i : active * 5 + i), background: "rgba(255,255,255,0.94)" }}
               >
-                <AnimatePresence mode="popLayout" initial={false}>
+                <AnimatePresence mode={calmo ? "sync" : "popLayout"} initial={false}>
                   <motion.div
                     key={app.logo}
-                    layout
+                    layout={!calmo}
                     initial={reduce ? false : { opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    exit={{ opacity: 0, transition: { duration: 0.18 } }}
-                    transition={reduce ? { duration: 0 } : { duration: 0.3, delay: 0.06 + i * 0.03 }}
+                    exit={{ opacity: 0, transition: { duration: calmo ? 0.35 : 0.18 } }}
+                    transition={reduce ? { duration: 0 } : { duration: calmo ? 0.35 : 0.3, delay: calmo ? 0 : 0.06 + i * 0.03 }}
                     className="absolute inset-0"
                   >
-                    {blocks[cell]}
+                    <MotionConfig reducedMotion={calmo ? "always" : "user"}>
+                      <Calmo.Provider value={calmo}>{blocks[cell]}</Calmo.Provider>
+                    </MotionConfig>
                   </motion.div>
                 </AnimatePresence>
               </motion.div>
@@ -777,7 +780,7 @@ function AuthBlock({ app, t, still }: { app: App; t: Copy; still: boolean }) {
       </p>
       <p className="relative mt-0.5 text-[12px] text-[#0D1522]/50">{app.authSub}</p>
 
-      <div className="relative mt-3 flex flex-wrap gap-1.5">
+      <div className="relative mt-3 hidden flex-wrap gap-1.5 md:flex">
         {t.badges.map((b, k) => (
           <motion.span
             key={b}
@@ -791,7 +794,7 @@ function AuthBlock({ app, t, still }: { app: App; t: Copy; still: boolean }) {
         ))}
       </div>
 
-      <ul className="relative mt-3 space-y-2">
+      <ul className="relative mt-4 space-y-2.5 md:mt-3 md:space-y-2">
         {app.perms.map((p, k) => {
           const Icon = PERM_ICONS[p.i];
           return (
@@ -800,7 +803,7 @@ function AuthBlock({ app, t, still }: { app: App; t: Copy; still: boolean }) {
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.45 + k * 0.09 }}
-              className="flex items-start gap-2 text-[13px] leading-snug text-[#0D1522]/75"
+              className="flex items-start gap-2.5 text-[15px] leading-snug text-[#0D1522]/75 md:gap-2 md:text-[13px]"
             >
               <motion.span
                 initial={{ scale: 0 }}
@@ -816,7 +819,7 @@ function AuthBlock({ app, t, still }: { app: App; t: Copy; still: boolean }) {
         })}
       </ul>
 
-      <p className="relative mt-3 flex items-center gap-1.5 border-t border-[#0D1522]/8 pt-3 text-[11px] font-medium text-[#0D1522]/50">
+      <p className="relative mt-4 flex items-center gap-1.5 border-t border-[#0D1522]/8 pt-3 text-[12px] md:mt-3 md:text-[11px] font-medium text-[#0D1522]/50">
         <LinkBroken01 className="h-3.5 w-3.5 shrink-0" />
         {t.revoke}
       </p>
@@ -846,14 +849,18 @@ function StoryBlock({
       {app.media.kind === "video" ? (
         <video src={app.media.src} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
       ) : (
+        <picture>
+        {app.media.mob?.src && <source media="(max-width: 767px)" srcSet={app.media.mob.src} />}
         <motion.img
           src={app.media.src}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          initial={{ scale: 1.15 }}
-          animate={{ scale: still ? 1.15 : 1.04 }}
+          className="absolute inset-0 h-full w-full object-cover max-md:[object-position:var(--pos)]"
+          style={{ "--pos": app.media.mob?.pos ?? "50% 50%" } as React.CSSProperties}
+          initial={{ scale: still ? 1 : 1.15 }}
+          animate={{ scale: still ? 1 : 1.04 }}
           transition={{ duration: 3.2, ease: "easeOut" }}
         />
+        </picture>
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-transparent" />
 
@@ -891,6 +898,7 @@ function StoryBlock({
           <CheckCircle className="h-4 w-4 text-[#1881F1]" />
           {app.toast}
         </motion.span>
+        <p className="font-heading text-balance px-1 pb-1.5 text-[22px] font-semibold leading-[1.12] tracking-tight text-[#0D1522] md:hidden">{app.does}</p>
         {cta}
       </div>
     </div>

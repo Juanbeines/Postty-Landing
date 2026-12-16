@@ -11,7 +11,7 @@
  * celular se ve una franja de 9:16 que la sigue a ella.
  */
 import * as THREE from "three";
-import { ELLA_X, TOMA1, TRAMOS, curva, limitar, paneo, segundo, suave } from "./comoFuncionaRecorrido";
+import { ELLA_X, TOMA1, TRAMOS, curva, limitar, paneo, ritmo, segundo, suave } from "./comoFuncionaRecorrido";
 import { CELULAR, ELLA, camaraEn } from "./comoFuncionaCamara";
 import { LLEGA, SALE } from "./comoFuncionaPantalla";
 import { crearPanel, dibujos, imagen, soltarPanel, type Panel } from "./comoFuncionaVidrio";
@@ -44,6 +44,8 @@ const LLEGADA = { ancho: [3.2, 2.2, 4.2, 5.2, 6.2], alto: [5, 2.2, 2.4, 3.8, 6.2
 /** Qué se miró de cada posteo de la competencia (x, y, ancho, alto; 0–1). */
 const FOCO: [number, number, number, number][] = [[0.36, 0.22, 0.48, 0.66], [0.06, 0.87, 0.88, 0.1], [0.22, 0.2, 0.56, 0.66]];
 
+/** Desde dónde la pantalla del celular es la de HTML: ya no queda ningún vidrio adelante. */
+const CHAT_VIVO = 5.53;
 const rad = THREE.MathUtils.degToRad;
 
 const VERT = `varying vec2 n; void main(){ n = position.xy; gl_Position = vec4(position.xy, 1., 1.); }`;
@@ -52,25 +54,32 @@ const VERT = `varying vec2 n; void main(){ n = position.xy; gl_Position = vec4(p
 const FRAG = `
 precision highp float;
 varying vec2 n; uniform sampler2D v0, v1; uniform vec2 centro, medio; uniform vec4 f0, f1; uniform float k, tiempo;
+uniform sampler2D chat; uniform mat3 aChat; uniform float oChat;
 vec3 lineal(vec3 c){ return mix(c/12.92, pow((c+.055)/1.055, vec3(2.4)), step(.04045, c)); }
 void main(){
   vec2 u = centro + vec2(n.x, -n.y)*medio;
   vec3 c = vec3(0.);
   if (k < 1.) c = texture2D(v0, vec2((u.x-f0.x)/f0.y, 1.-u.y)).rgb;
   if (k > 0.) c = mix(c, texture2D(v1, vec2((u.x-f1.x)/f1.y, 1.-u.y)).rgb, k);
+  if (oChat > 0.) { vec3 h = aChat * vec3(n.x*.5+.5, .5-n.y*.5, 1.); vec2 q = h.xy/h.z; if (q.x > 0. && q.x < 1. && q.y > 0. && q.y < 1.) { vec4 t = texture2D(chat, vec2(q.x, 1.-q.y)); c = mix(c, t.rgb, t.a*oChat); } }
   float g = fract(sin(dot(gl_FragCoord.xy + tiempo, vec2(12.9898,78.233)))*43758.5453) + fract(sin(dot(gl_FragCoord.xy - tiempo, vec2(39.346,11.135)))*24634.634) - 1.;
   float l = dot(c, vec3(.3,.59,.11)); c += g*.034*(.45 + .55*sin(3.1416*clamp(l,0.,1.)));
   gl_FragColor = vec4(lineal(clamp(c,0.,1.)), 1.);
   #include <colorspace_fragment>
 }`;
 
-/** matrix3d que lleva una caja de w×h a cuatro puntos de la pantalla. */
-function proyectar(w: number, h: number, p: [number, number][]) {
+/** La homografía que lleva una caja de w×h a cuatro puntos. */
+function homografia(w: number, h: number, p: [number, number][]) {
   const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = p;
   const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
   const D = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / D, i = (dx1 * dy3 - dx3 * dy1) / D;
   const a = x1 - x0 + g * x1, b = x3 - x0 + i * x3, d = y1 - y0 + g * y1, e = y3 - y0 + i * y3;
-  return `matrix3d(${[a / w, d / w, 0, g / w, b / h, e / h, 0, i / h, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => v.toFixed(7)).join(",")})`;
+  return [a / w, d / w, g / w, b / h, e / h, i / h, x0, y0, 1];
+}
+/** matrix3d que lleva una caja de w×h a cuatro puntos de la pantalla. */
+function proyectar(w: number, h: number, p: [number, number][]) {
+  const [a, d, g, b, e, i, x0, y0] = homografia(w, h, p);
+  return `matrix3d(${[a, d, 0, g, b, e, 0, i, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => v.toFixed(7)).join(",")})`;
 }
 
 export type Textos = { colores: string; letra: string; letras: [string, string]; productos: string; posteos: string; rivales: [string, string][]; campania: [string, string]; reels: string; dias: string; gusta: [string, string]; venta: [string, string]; mejor: [string, string] };
@@ -81,29 +90,33 @@ export type Escena = { dibujar(u: number, parte: number, tiempo: number): { chat
   enPlano(lado: "izq" | "der", x: number, y: number, w: number, h: number): string | null;
   /** La película todavía no llegó al segundo que le toca (se está bajando). */
   atrasada(): boolean;
+  /** A qué velocidad anda sola en ese punto, en pantallas por segundo. */
+  ritmo(u: number): number;
   /** Cambia cuando cambia el tamaño: ahí hay que volver a pedir los planos. */
   version(): number;
   soltar(): void };
 
 
-export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[]; textos: Textos; caja: [number, number]; chico: boolean }): Promise<Escena> {
+export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[]; textos: Textos; caja: [number, number]; chico: boolean; chat: string }): Promise<Escena> {
   const rend = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: "high-performance" });
   rend.toneMapping = THREE.NoToneMapping; rend.autoClear = false;
   const cam = new THREE.PerspectiveCamera(50, 1, 0.005, 60);
   const base = DIR + (o.chico ? "m/" : "");
   const tex = async (n: string) => { const t = await new THREE.TextureLoader().loadAsync(n); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t; };
-  const [inicio, logos, fotos, rivales, meta, nube] = await Promise.all([
-    tex(`${base}A-foto.webp`),
+  const [pantalla, inicio, logos, fotos, rivales, meta, nube] = await Promise.all([
+    tex(`${base}${o.chat}.webp`), tex(`${base}A-foto.webp`),
     Promise.all(o.logos.map(imagen)), Promise.all(["p3", "p1", "post1"].map((f) => imagen(`${DIR}${f}.webp`))), Promise.all(["comp1", "comp2", "comp3"].map((f) => imagen(`${DIR}${f}.webp`))),
     imagen("/logos/meta.svg"), imagen("/logos/tiendanube.svg"),
     new FontFace("Playfair CF", `url(${DIR}playfair.woff2)`).load().then((f) => document.fonts.add(f)).catch(() => {}),
     ...["300 60px Outfit", "400 16px Outfit", "500 24px Outfit", "600 13px Outfit"].map((f) => document.fonts?.load(f).catch(() => {})),
-  ]) as unknown as [THREE.Texture, HTMLImageElement[], HTMLImageElement[], HTMLImageElement[], HTMLImageElement, HTMLImageElement];
+  ]) as unknown as [THREE.Texture, THREE.Texture, HTMLImageElement[], HTMLImageElement[], HTMLImageElement[], HTMLImageElement, HTMLImageElement];
 
-  const tomas = (["toma1", "toma2"] as const).map((n) => crearTramo(`${base}${n}-48.mp4`, INDICES[`${o.chico ? "m/" : ""}${n}`]));
+  const tomas = (["toma1-v3", "toma2-48"] as const).map((n) => crearTramo(`${base}${n}.mp4`, INDICES[`${o.chico ? "m/" : ""}${n}`]));
+  pantalla.generateMipmaps = true; pantalla.minFilter = THREE.LinearMipmapLinearFilter; pantalla.anisotropy = 8; pantalla.needsUpdate = true;
   const uni: Record<string, THREE.IUniform> = {
     v0: { value: inicio }, v1: { value: inicio }, centro: { value: new THREE.Vector2(0.5, 0.5) }, medio: { value: new THREE.Vector2(0.5, 0.5) },
     f0: { value: new THREE.Vector4(0, 1) }, f1: { value: new THREE.Vector4(0, 1) }, k: { value: 0 }, tiempo: { value: 0 },
+    chat: { value: pantalla }, aChat: { value: new THREE.Matrix3() }, oChat: { value: 0 },
   };
   const geoF = new THREE.PlaneGeometry(2, 2);
   const capa = () => {
@@ -186,7 +199,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   const giro = new THREE.Quaternion(), e2 = new THREE.Euler(0, 0, 0, "YXZ"), eje = new THREE.Vector3();
   const medir = () => {
     const w = lienzo.clientWidth, h = lienzo.clientHeight; if (w === W && h === H) return; W = w; H = h; asp = w / h; aire = [0, 0];
-    const pr = Math.min(devicePixelRatio || 1, nitidez, Math.sqrt(9e6 / (w * h))); rend.setPixelRatio(pr); rend.setSize(w, h, false);
+    const pr = Math.min(devicePixelRatio || 1, nitidez, Math.sqrt(4.4e6 / (w * h))); rend.setPixelRatio(pr); rend.setSize(w, h, false);
     detras.setSize(Math.round((w * pr) / 2), Math.round((h * pr) / 2)); (comun.res.value as THREE.Vector2).set(Math.floor(w * pr), Math.floor(h * pr));
     /* En pantallas muy anchas el cuadro se recorta de alto: el celular espera un poco más lejos. */
     espera = chico() ? 8.95 - 3.6 * limitar(asp - 0.585, 0, 0.12) : 9.3 + (TOMA1 - 9.3) * limitar((Math.min(1, REF / asp) - 0.74) / 0.2);
@@ -222,7 +235,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   };
 
   return {
-    enPlano: (l, x_, y, w, h) => enPlano(l, x_, y, w, h), version: () => versionC, atrasada: () => atrasada,
+    enPlano: (l, x_, y, w, h) => enPlano(l, x_, y, w, h), version: () => versionC, atrasada: () => atrasada, ritmo: (u) => ritmo(u, chico(), espera),
     dibujar(u, parte, tiempo) {
       if (Math.abs(parte - aLaVista) > 0.01) { aLaVista = parte; W = 0; }
       medir(); if (!W || !H) return { chat: null, ejes };
@@ -239,6 +252,18 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
       if (o.chico) { uni.f0.value.set(p0 - FRANJA / 2, FRANJA, 0, 0); uni.f1.value.set(p1 - FRANJA / 2, FRANJA, 0, 0); }
       const c = poner(s, vistaEn(u, pan)); uni.centro.value.set(c.cx, c.cy); uni.medio.value.set(c.hw, c.hh);
 
+      /* La pantalla del celular. Mientras hay vidrios adelante la dibuja la
+         escena, como parte de la película: así quedan por encima y la esmerilan.
+         Después sigue la de verdad, en HTML, que arranca igual. */
+      const Q = k > 0.5 ? pantallaEn(SALE, s1) : pantallaEn(LLEGA, s0), ver = !Q ? 0 : k > 0.5 ? 1 - suave(0.8, 1.2, s1) : suave(7.95, 8.2, s0), viva = u > CHAT_VIVO || k > 0.5;
+      let chat: { m: string; o: number } | null = null; uni.oChat.value = viva ? 0 : ver;
+      if (Q && ver > 0.01) {
+        const P = [0, 1, 2, 3].map((i) => [((Q[i * 2] - c.cx) / c.hw * 0.5 + 0.5) * W, ((Q[i * 2 + 1] - c.cy) / c.hh * 0.5 + 0.5) * H] as [number, number]);
+        const ax = P[1][0] + P[2][0] - P[0][0] - P[3][0], ay = P[1][1] + P[2][1] - P[0][1] - P[3][1], bx = P[3][0] + P[2][0] - P[0][0] - P[1][0], by = P[3][1] + P[2][1] - P[0][1] - P[1][1], la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
+        ejes.tel = [ax / la, ay / la, bx / lb, by / lb]; chat = { m: proyectar(o.caja[0], o.caja[1], P), o: viva ? ver : 0 };
+        const m = homografia(1, 1, P.map(([x_, y_]) => [x_ / W, y_ / H])); (uni.aChat.value as THREE.Matrix3).set(m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]).invert();
+      }
+
       let hay = false;
       iconos.forEach((g, i) => {
         const p = limitar((u - 0.72 - i * 0.09) / 0.7); g.visible = p > 0 && p < 1; if (!g.visible) return; hay = true;
@@ -247,7 +272,13 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
         g.scale.setScalar(r.s * (1 - suave(0.5, 1, p) * 0.97)); e2.set(Math.sin(i + p * 3) * 0.28, Math.cos(i * 1.7 + p * 4) * 0.5, Math.sin(i * 2.1) * 0.2 * z); g.quaternion.copy(cam.quaternion).multiply(giro.setFromEuler(e2));
         g.material.uniforms.op.value = 1 - suave(0.93, 1, p);
       });
-      estilo.forEach((m, i) => { const t = i * 0.05, e = limitar((u - TRAMOS.C[1] + 0.12 - t) / 0.5), p = (1 - (1 - e) ** 3) * (1 - suave(4.98 + t * 0.5, 5.34 + t * 0.5, u)); hay = colgar(m, sitiosC[i], tel3, p, tiempo, i) || hay; });
+      /* Los paneles del paso 2 acompañan a la cámara, que sigue entrando: se
+         mueven un poco con el lugar, pero ninguno se va de la pantalla. */
+      const zT = lejosDe(tel3), acompana = (i: number): Sitio => {
+        const S = sitiosC[i], l = ESTILO[modo()][i]; if (!S || !l) return null; const f = 0.8;
+        return { a: enVista(l[0], l[1], l[2] * zT, c).lerp(S.a, 1 - f), s: S.s + (pxDe(c, l[2] * zT) * l[4] - S.s) * f, q: S.q.clone().slerp(cam.quaternion.clone().multiply(giro.setFromAxisAngle(eje.set(1, 0, 0), rad(INCLINA.C))).multiply(new THREE.Quaternion().setFromAxisAngle(eje.set(0, 1, 0), rad(l[3]))), f) };
+      };
+      estilo.forEach((m, i) => { const t = i * 0.05, e = limitar((u - TRAMOS.C[1] + 0.12 - t) / 0.5), p = (1 - (1 - e) ** 3) * (1 - suave(4.98 + t * 0.5, 5.34 + t * 0.5, u)); hay = colgar(m, p > 0.003 ? acompana(i) : null, tel3, p, tiempo, i) || hay; });
       /* Los logros la acompañan: entran de a uno mientras se para y camina. */
       const s4 = k > 0.5 ? s1 : 0;
       if (s4 > 1.8 && s4 < 9.2) {
@@ -263,15 +294,10 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
       if (hay) { rend.setRenderTarget(detras); rend.clear(); rend.render(solaFoto, cam); }
       rend.setRenderTarget(null); rend.clear(); rend.render(solaFoto, cam); if (hay) rend.render(mundo, cam);
 
-      const Q = k > 0.5 ? pantallaEn(SALE, s1) : pantallaEn(LLEGA, s0), ver = k > 0.5 ? 1 - suave(0.8, 1.2, s1) : suave(7.95, 8.2, s0);
-      if (!Q || ver < 0.01) return { chat: null, ejes };
-      const P = [0, 1, 2, 3].map((i) => [((Q[i * 2] - c.cx) / c.hw * 0.5 + 0.5) * W, ((Q[i * 2 + 1] - c.cy) / c.hh * 0.5 + 0.5) * H] as [number, number]);
-      const ax = P[1][0] + P[2][0] - P[0][0] - P[3][0], ay = P[1][1] + P[2][1] - P[0][1] - P[3][1], bx = P[3][0] + P[2][0] - P[0][0] - P[1][0], by = P[3][1] + P[2][1] - P[0][1] - P[1][1], la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
-      ejes.tel = [ax / la, ay / la, bx / lb, by / lb];
-      return { chat: { m: proyectar(o.caja[0], o.caja[1], P), o: ver }, ejes };
+      return { chat, ejes };
     },
     soltar() {
-      inicio.dispose(); [...iconos, ...estilo, ...logros].forEach(soltarPanel); tomas.forEach((t) => t.soltar());
+      inicio.dispose(); pantalla.dispose(); [...iconos, ...estilo, ...logros].forEach(soltarPanel); tomas.forEach((t) => t.soltar());
       geoF.dispose(); cuadro.material.dispose(); detras.dispose(); rend.dispose();
     },
   };
