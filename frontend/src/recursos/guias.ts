@@ -218,6 +218,8 @@ const BASE: Guia[] = [
     actualizado: "2026-12-16",
     bloques: [
       { t: "nota", texto: "Esta guía la escribe Postty, así que somos parte interesada. Por eso también te contamos cuándo no te convenimos." },
+      { t: "h2", texto: "Con qué criterio las comparamos" },
+      { t: "p", texto: "Miramos lo que cambia en el día a día de un negocio: cuánto cuesta, cuánto tarda, quién decide, qué trabajos cubre y qué queda a tu nombre. Cada agencia es distinta, así que hablamos de lo habitual, no de una en particular. No hay puntajes." },
       { t: "h2", texto: "La comparación" },
       { t: "tabla", cabeza: ["", "Agencia", "Postty"], filas: [
         ["Costo", "Presupuesto a medida. Pedí siempre qué incluye y qué se cobra aparte", `Fijo: desde ${BASIC} por mes`],
