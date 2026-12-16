@@ -3,11 +3,14 @@
  *
  * La escena es una película de dos tomas seguidas: la primera (0–10 s) llega
  * del frente al celular y la segunda (10–21 s) vuelve y la muestra irse. El
- * scroll elige el segundo; en los pasos 2 y 3 la película casi espera.
+ * película anda sola (ver `ritmo`) y el scroll la adelanta o la vuelve; en los
+ * pasos 2 y 3 casi espera.
  */
 /** Los viajes de cámara entre un paso y el siguiente. */
 export const TRAMOS = { C: [2.05, 3.65], F: [6.7, 7.1], G: [9.55, 10] } as const;
 export const FIN = 10.6;
+/** Hasta dónde anda sola: la prueba gratis, en el centro. */
+export const HASTA = FIN - 0.05;
 /** Cuánto dura cada toma. */
 export const TOMA1 = 10, TOMA2 = 11.02;
 export const limitar = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -42,3 +45,10 @@ export function paneo(toma: 0 | 1, s: number) {
   for (let i = 0; i < P.length - 1; i++) if (s < P[i + 1][0]) { const t = (s - P[i][0]) / (P[i + 1][0] - P[i][0]); return P[i][1] + (P[i + 1][1] - P[i][1]) * t * t * (3 - 2 * t); }
   return P[P.length - 1][1];
 }
+/**
+ * A qué velocidad anda sola, en pantallas por segundo: la película va cerca de
+ * su tiempo real y cada texto queda lo que se tarda en leerlo. En el chat (5,5 a
+ * 6,65) da lo que duran el audio, el envío y la respuesta. Entera, unos 37 s.
+ */
+const RITMO: Punto[] = [[0, 0.4], [0.9, 0.36], [2.1, 0.32], [3.6, 0.28], [5, 0.28], [5.3, 0.3], [5.5, 0.15], [6.62, 0.15], [6.75, 0.2], [7.1, 0.26], [7.4, 0.33], [9.3, 0.33], [9.6, 0.19], [10, 0.19], [10.2, 0.3], [FIN, 0.3]];
+export const ritmo = (u: number) => curva(RITMO, u) * limitar((HASTA - u) * 5, 0.04, 1);

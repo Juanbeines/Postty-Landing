@@ -79,6 +79,8 @@ export type Ejes = [ax: number, ay: number, bx: number, by: number];
 export type Escena = { dibujar(u: number, parte: number, tiempo: number): { chat: { m: string; o: number } | null; ejes: { tel: Ejes | null } };
   /** Lleva una caja de texto (en px de la escena) al plano de los paneles de ese lado. */
   enPlano(lado: "izq" | "der", x: number, y: number, w: number, h: number): string | null;
+  /** La película todavía no llegó al segundo que le toca (se está bajando). */
+  atrasada(): boolean;
   /** Cambia cuando cambia el tamaño: ahí hay que volver a pedir los planos. */
   version(): number;
   soltar(): void };
@@ -155,13 +157,16 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
     return proyectar(w, h, E.map(([a, b]) => [a - x0, b - y0] as [number, number]));
   };
 
+  /* La cámara respira: apenas se mueve aunque la película espere. */
+  const AIRE = 1.022; let aire = [0, 0], atrasada = true;
+  const respira = (w: Vista): Vista => { const hw = w.hw / AIRE, hh = w.hh / AIRE; return { cx: w.cx + aire[0] * (w.hw - hw) * 0.9, cy: w.cy + aire[1] * (w.hh - hh) * 0.9, hw, hh }; };
   /** Qué rectángulo del cuadro se ve: centro y medio tamaño, de 0 a 1. */
   type Vista = { cx: number; cy: number; hw: number; hh: number };
   const vistaEn = (u: number, pan: number): Vista => {
-    if (!chico()) return { cx: 0.5, cy: 0.5, hw: 0.5 * Math.min(1, asp / REF), hh: 0.5 * Math.min(1, REF / asp) };
+    if (!chico()) return respira({ cx: 0.5, cy: 0.5, hw: 0.5 * Math.min(1, asp / REF), hh: 0.5 * Math.min(1, REF / asp) });
     const f = FRANJA * REF, cerca = suave(5, 5.55, u) * (1 - suave(6.46, TRAMOS.F[0], u)), z = 1 + (Math.max(1, 1.3 * aLaVista) - 1) * cerca; // el celular, más grande y más arriba: el texto va abajo
     const hw = (asp < f ? (0.5 * asp) / REF : FRANJA / 2) / z, hh = (asp < f ? 0.5 : (FRANJA / 2) * (REF / asp)) / z;
-    return { cx: pan, cy: 0.5 + (Math.min(1 - hh, 0.49 + (1 - 0.86 * aLaVista) * hh) - 0.5) * cerca, hw, hh };
+    return respira({ cx: pan, cy: 0.5 + (Math.min(1 - hh, 0.49 + (1 - 0.86 * aLaVista) * hh) - 0.5) * cerca, hw, hh });
   };
   type Ojo = Vista & { ap: number };
   const poner = (s: number, w: Vista): Ojo => {
@@ -180,7 +185,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   let rutaI: { de: THREE.Vector3; medio: THREE.Vector3; s: number }[] = [], sitiosC: Sitio[] = [], espera = TOMA1;
   const giro = new THREE.Quaternion(), e2 = new THREE.Euler(0, 0, 0, "YXZ"), eje = new THREE.Vector3();
   const medir = () => {
-    const w = lienzo.clientWidth, h = lienzo.clientHeight; if (w === W && h === H) return; W = w; H = h; asp = w / h;
+    const w = lienzo.clientWidth, h = lienzo.clientHeight; if (w === W && h === H) return; W = w; H = h; asp = w / h; aire = [0, 0];
     const pr = Math.min(devicePixelRatio || 1, nitidez, Math.sqrt(9e6 / (w * h))); rend.setPixelRatio(pr); rend.setSize(w, h, false);
     detras.setSize(Math.round((w * pr) / 2), Math.round((h * pr) / 2)); (comun.res.value as THREE.Vector2).set(Math.floor(w * pr), Math.floor(h * pr));
     /* En pantallas muy anchas el cuadro se recorta de alto: el celular espera un poco más lejos. */
@@ -217,7 +222,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   };
 
   return {
-    enPlano: (l, x_, y, w, h) => enPlano(l, x_, y, w, h), version: () => versionC,
+    enPlano: (l, x_, y, w, h) => enPlano(l, x_, y, w, h), version: () => versionC, atrasada: () => atrasada,
     dibujar(u, parte, tiempo) {
       if (Math.abs(parte - aLaVista) > 0.01) { aLaVista = parte; W = 0; }
       medir(); if (!W || !H) return { chat: null, ejes };
@@ -227,6 +232,8 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
       const meta_ = segundo(u, chico(), espera); tomas[0].ir(Math.min(TOMA1, meta_)); tomas[1].ir(Math.max(0, meta_ - TOMA1));
       const hay0 = tomas[0].listo(), hay1 = tomas[1].listo(), k = hay1 ? suave(TOMA1, TOMA1 + 0.1, meta_) : 0;
       const s0 = hay0 ? tomas[0].en() : 0, s1 = hay1 ? tomas[1].en() : 0, s = k > 0.5 ? TOMA1 + s1 : s0;
+      atrasada = !hay0 || meta_ - (meta_ > TOMA1 ? (hay1 ? TOMA1 + s1 : 0) : s0) > 0.6;
+      aire = [Math.sin(tiempo * 0.43) * 0.7 + Math.sin(tiempo * 0.71 + 1) * 0.3, Math.sin(tiempo * 0.37 + 2) * 0.65 + Math.sin(tiempo * 0.59) * 0.35];
       uni.v0.value = hay0 ? tomas[0].tex() : inicio; uni.v1.value = hay1 ? tomas[1].tex() : inicio; uni.k.value = k; uni.tiempo.value = lienzo.dataset.quieto ? 0 : (tiempo * 24 | 0) % 97;
       const p0 = paneo(0, s0), p1 = paneo(1, s1), pan = p0 + (p1 - p0) * k;
       if (o.chico) { uni.f0.value.set(p0 - FRANJA / 2, FRANJA, 0, 0); uni.f1.value.set(p1 - FRANJA / 2, FRANJA, 0, 0); }
