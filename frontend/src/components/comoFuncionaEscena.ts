@@ -15,8 +15,7 @@ import { ELLA_X, TOMA1, TRAMOS, curva, limitar, paneo, ritmo, segundo, suave } f
 import { CELULAR, ELLA, camaraEn } from "./comoFuncionaCamara";
 import { LLEGA, SALE } from "./comoFuncionaPantalla";
 import { crearPanel, dibujos, imagen, soltarPanel, type Panel } from "./comoFuncionaVidrio";
-import { crearTramo } from "./comoFuncionaTramo";
-import { INDICES } from "./comoFuncionaIndice";
+import { crearTramo, nivelInicial, type Nivel } from "./comoFuncionaTramo";
 
 const DIR = "/como-funciona/";
 const REF = 16 / 9, FRANJA = 608 / 1920;
@@ -96,7 +95,7 @@ export type Textos = { colores: string; letra: string; letras: [string, string];
 /** La inclinación de un objeto en pantalla: hacia dónde van su ancho y su alto (para que el texto de al lado vaya paralelo). */
 export type Ejes = [ax: number, ay: number, bx: number, by: number];
 export type Escena = { /** `entra` y `sale` (0 a 1) son el borde con el que aparece y se va. */
-  dibujar(u: number, parte: number, tiempo: number, entra: number, sale: number): { chat: { m: string; o: number } | null; ejes: { tel: Ejes | null } };
+  dibujar(u: number, parte: number, tiempo: number, entra: number, sale: number): { /** El lugar que se ve: si la imagen viene atrás, es el de ella y no el del scroll. */ u: number; chat: { m: string; o: number } | null; ejes: { tel: Ejes | null } };
   /** Lleva una caja de texto (en px de la escena) al plano de los paneles de ese lado. */
   enPlano(lado: "izq" | "der", x: number, y: number, w: number, h: number): string | null;
   /** La película todavía no llegó al segundo que le toca (se está bajando). */
@@ -124,7 +123,8 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
     ...["300 60px Outfit", "400 16px Outfit", "500 24px Outfit", "600 13px Outfit"].map((f) => document.fonts?.load(f).catch(() => {})),
   ]) as unknown as [THREE.Texture, THREE.Texture, HTMLImageElement[], HTMLImageElement[], HTMLImageElement[], HTMLImageElement, HTMLImageElement];
 
-  const tomas = (["toma1-v3", "toma2-48"] as const).map((n) => crearTramo(`${base}${n}.mp4`, INDICES[`${o.chico ? "m/" : ""}${n}`]));
+  const nivel: Nivel = { valor: await nivelInicial(o.chico) };
+  const tomas = (["toma1", "toma2"] as const).map((n) => crearTramo(DIR, o.chico ? "m/" : "", n, nivel));
   pantalla.generateMipmaps = true; pantalla.minFilter = THREE.LinearMipmapLinearFilter; pantalla.anisotropy = 8; pantalla.needsUpdate = true;
   const uni: Record<string, THREE.IUniform> = {
     v0: { value: inicio }, v1: { value: inicio }, centro: { value: new THREE.Vector2(0.5, 0.5) }, medio: { value: new THREE.Vector2(0.5, 0.5) },
@@ -155,9 +155,10 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
     crearPanel(264, 236, d.mejor(x.mejor[0], x.mejor[1]), comun, { radio: 38 }),
   ].map((p, i) => poner1(p, 30 + i));
 
+  lienzo.dataset.nivel = String(nivel.valor);
   /** Qué parte del alto se ve con las barras del navegador a la vista. */
   let aLaVista = 1;
-  let W = 0, H = 0, asp = 1, nitidez = 2, lentos = 0, antes = 0;
+  let W = 0, H = 0, asp = 1, nitidez = 2, dibujaA = nivel.valor, lentos = 0, antes = 0;
   const v = new THREE.Vector3(), chico = () => asp < 1, modo = () => (chico() ? "alto" : "ancho");
   const tel3 = new THREE.Vector3(...CELULAR), ella3 = new THREE.Vector3(...ELLA);
   const qAntes = new THREE.Quaternion();
@@ -212,8 +213,8 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
   const giro = new THREE.Quaternion(), e2 = new THREE.Euler(0, 0, 0, "YXZ"), eje = new THREE.Vector3();
   const medir = () => {
     const w = lienzo.clientWidth, h = lienzo.clientHeight; if (w === W && h === H) return; W = w; H = h; asp = w / h; aire = [0, 0];
-    const pr = Math.min(devicePixelRatio || 1, nitidez, Math.sqrt(4.4e6 / (w * h))); rend.setPixelRatio(pr); rend.setSize(w, h, false);
-    detras.setSize(Math.round((w * pr) / 2), Math.round((h * pr) / 2)); (comun.res.value as THREE.Vector2).set(Math.floor(w * pr), Math.floor(h * pr));
+    const pr = Math.min(devicePixelRatio || 1, nitidez, Math.sqrt([4.4e6, 2e6, 1.2e6][nivel.valor] / (w * h))); rend.setPixelRatio(pr); rend.setSize(w, h, false);
+    const mitad = nivel.valor ? 3 : 2; detras.setSize(Math.round((w * pr) / mitad), Math.round((h * pr) / mitad)); (comun.res.value as THREE.Vector2).set(Math.floor(w * pr), Math.floor(h * pr));
     /* En pantallas muy anchas el cuadro se recorta de alto: el celular espera un poco más lejos. */
     espera = chico() ? 8.95 - 3.6 * limitar(asp - 0.585, 0, 0.12) : 9.3 + (TOMA1 - 9.3) * limitar((Math.min(1, REF / asp) - 0.74) / 0.2);
     /* Un px del panel = un px de una pantalla de 900 de alto (o de 390 de ancho en el celular). */
@@ -257,20 +258,27 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
       rend.setRenderTarget(detras); rend.clear(); rend.render(solaFoto, cam); rend.setRenderTarget(null); rend.clear(); rend.render(solaFoto, cam);
     },
     enPlano: (l, x_, y, w, h) => enPlano(l, x_, y, w, h), version: () => versionC, atrasada: () => atrasada, ritmo: (u) => ritmo(u, chico(), espera),
-    dibujar(u, parte, tiempo, entra, sale) {
+    dibujar(uScroll, parte, tiempo, entra, sale) {
+      let u = uScroll;
       if (Math.abs(parte - aLaVista) > 0.01) { aLaVista = parte; W = 0; }
-      medir(); if (!W || !H) return { chat: null, ejes };
+      if (nivel.valor !== dibujaA) { dibujaA = nivel.valor; lienzo.dataset.nivel = String(dibujaA); W = 0; }
+      medir(); if (!W || !H) return { u, chat: null, ejes };
       /* Si la máquina no llega, baja la resolución una sola vez por escalón. */
-      const dt = tiempo - antes; antes = tiempo; if (dt < 0.2) { lentos = dt > 0.028 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 45 && nitidez > 1) { nitidez = Math.max(1, nitidez - 0.4); lentos = 0; W = 0; medir(); } }
+      const dt = tiempo - antes; antes = tiempo; if (dt < 0.2) { lentos = dt > 0.028 ? lentos + 1 : Math.max(0, lentos - 1); const piso = nivel.valor ? 0.7 : 1; if (lentos > 45 && nitidez > piso) { nitidez = Math.max(piso, Math.min(nitidez, rend.getPixelRatio()) * 0.8); lentos = 0; W = 0; medir(); } }
       tomas[0].pedir(); if (u > 1.2) tomas[1].pedir();
       const meta_ = segundo(u, chico(), espera); tomas[0].ir(Math.min(TOMA1, meta_)); tomas[1].ir(Math.max(0, meta_ - TOMA1));
-      const hay0 = tomas[0].listo(), hay1 = tomas[1].listo(), k = hay1 ? suave(TOMA1, TOMA1 + 0.1, meta_) : 0;
+      const hay0 = tomas[0].listo(), hay1 = tomas[1].listo();
+      /* La unión sólo se funde si la segunda toma ya volvió al principio: si no, se mezclan dos escenas. */
+      const k = hay1 && (meta_ > TOMA1 + 0.1 || tomas[1].en() < 0.4) ? suave(TOMA1, TOMA1 + 0.1, meta_) : 0;
       const s0 = hay0 ? tomas[0].en() : 0, s1 = hay1 ? tomas[1].en() : 0, s = k > 0.5 ? TOMA1 + s1 : s0;
       atrasada = !hay0 || meta_ - (meta_ > TOMA1 ? (hay1 ? TOMA1 + s1 : 0) : s0) > 0.6;
+      /* Lo que va encima sigue a la imagen y no al scroll: si ella viene atrás,
+         los vidrios y los textos la esperan. Nunca pasan sobre un cuadro parado. */
+      if (meta_ - s > 0.25) { let a = 0, b = u; for (let i = 0; i < 18; i++) { const m = (a + b) / 2; if (segundo(m, chico(), espera) <= s + 0.25) a = m; else b = m; } u = a; }
       /* En la prueba gratis el cuadro queda congelado: ni respira ni tiene grano
          en vivo. Si nada cambió, tampoco se vuelve a dibujar. */
       const vive = 1 - suave(TRAMOS.G[0], TRAMOS.G[1], u), huella = vive || atrasada ? "" : `${W}|${H}|${s.toFixed(3)}|${entra.toFixed(4)}|${sale.toFixed(4)}`;
-      if (huella && huella === dibujado) return { chat: null, ejes };
+      if (huella && huella === dibujado) return { u, chat: null, ejes };
       dibujado = huella; (uni.borde.value as THREE.Vector3).set(entra, sale, parte);
       aire = [Math.sin(tiempo * 0.43) * 0.7 + Math.sin(tiempo * 0.71 + 1) * 0.3, Math.sin(tiempo * 0.37 + 2) * 0.65 + Math.sin(tiempo * 0.59) * 0.35].map((a) => a * vive);
       uni.v0.value = hay0 ? tomas[0].tex() : inicio; uni.v1.value = hay1 ? tomas[1].tex() : inicio; uni.k.value = k; uni.tiempo.value = lienzo.dataset.quieto || !vive ? 0 : (tiempo * 24 | 0) % 97;
@@ -322,7 +330,7 @@ export async function crearEscena(lienzo: HTMLCanvasElement, o: { logos: string[
       if (hay) { rend.setRenderTarget(detras); rend.clear(); rend.render(solaFoto, cam); }
       rend.setRenderTarget(null); rend.clear(); rend.render(solaFoto, cam); if (hay) rend.render(mundo, cam);
 
-      return { chat, ejes };
+      return { u, chat, ejes };
     },
     soltar() {
       inicio.dispose(); pantalla.dispose(); [...iconos, ...estilo, ...logros].forEach(soltarPanel); tomas.forEach((t) => t.soltar());

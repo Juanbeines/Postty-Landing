@@ -192,7 +192,6 @@ export default function ComoFunciona() {
         if (Math.abs(resto) < 0.0004 && Math.abs(vel) < 0.002) resto = vel = 0;
       }
       u = limitar(meta - resto, 0, FIN);
-      lugarU.current = u;
 
       /* Entrar: la escena ya está quieta detrás y se abre. Salir: se desvanece por abajo. */
       const entra = limitar(1 - r.top / alto), sale = limitar(1 - r.bottom / alto), abriendo = r.top > 0;
@@ -206,8 +205,11 @@ export default function ComoFunciona() {
 
       /* Hasta que la película llega, la foto: aparece y se va con un fundido. */
       if (hayFoto && foto.current) foto.current.style.opacity = (suave(0.12, 0.9, entra) * (1 - sale)).toFixed(3);
+      /* `ve`: el lugar que muestra la imagen. Los textos van con ella, no con el scroll. */
+      let ve = Math.min(u, 0.6);
       if (mundo) {
-        const { chat, ejes } = mundo.dibujar(u, parte, ahora / 1000, abriendo ? limitar((entra - 0.12) / 0.88) ** 1.5 : 1, sale);
+        const { chat, ejes, u: visto } = mundo.dibujar(u, parte, ahora / 1000, abriendo ? limitar((entra - 0.12) / 0.88) ** 1.5 : 1, sale);
+        ve = visto;
         if (hayFoto && foto.current) { hayFoto = false; foto.current.style.display = "none"; }
         /* Los textos del paso 2 van en el plano de los paneles; el del 3, paralelo al celular. En pantallas chicas, derechos. */
         const ancha = innerWidth >= 768, v = mundo.version();
@@ -224,16 +226,17 @@ export default function ComoFunciona() {
           const o = chat?.o ?? 0;
           tel.style.visibility = o > 0.01 ? "visible" : "hidden"; tel.style.opacity = o.toFixed(3);
           if (chat) tel.style.transform = chat.m;
-          tel.style.pointerEvents = u > 5.3 && u < TRAMOS.F[0] ? "auto" : "none";
+          tel.style.pointerEvents = ve > 5.3 && ve < TRAMOS.F[0] ? "auto" : "none";
         }
       }
+      lugarU.current = ve;
       /* El chat empieza de cero cada vez que se llega desde arriba. */
-      if (u < 5.1 && faseAhora.current !== "espera") ponerFase("espera");
-      if (u > 5.54 && u < TRAMOS.F[0] - 0.05 && faseAhora.current === "espera") ponerFase("graba");
-      if (u > TRAMOS.F[0] - 0.05 && faseAhora.current !== "enviado") ponerFase("enviado");
+      if (ve < 5.1 && faseAhora.current !== "espera") ponerFase("espera");
+      if (ve > 5.54 && ve < TRAMOS.F[0] - 0.05 && faseAhora.current === "espera") ponerFase("graba");
+      if (ve > TRAMOS.F[0] - 0.05 && faseAhora.current !== "enviado") ponerFase("enviado");
 
       TIEMPOS.forEach(([a, b], i) => {
-        const el = textos.current[i], en = suave(a, a + 0.3, u), sa = suave(b - 0.26, b, u), o = (i ? en : suave(0.55, 0.96, entra)) * (1 - sa);
+        const el = textos.current[i], en = suave(a, a + 0.3, ve), sa = suave(b - 0.26, b, ve), o = (i ? en : suave(0.55, 0.96, entra)) * (1 - sa) * (1 - suave(9.55, 9.75, u));
         if (!el) return;
         el.style.opacity = o.toFixed(3); el.style.visibility = o < 0.01 ? "hidden" : "visible";
         el.style.transform = `translate3d(0, ${((1 - en) * 46 - sa * 46).toFixed(1)}px, 0)`;
