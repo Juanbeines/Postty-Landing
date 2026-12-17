@@ -9,10 +9,6 @@ import type { Guia } from "./tipos";
 const PREDIS = { texto: "Predis.ai: planes y precios", url: "https://predis.ai/pricing/" };
 const METRICOOL = { texto: "Metricool: planes y precios", url: "https://metricool.com/pricing/" };
 const ADCREATIVE = { texto: "AdCreative.ai: sitio oficial", url: "https://www.adcreative.ai/" };
-const GLOWKETING = {
-  texto: "Glowketing en la Tienda de Aplicaciones de Tiendanube",
-  url: "https://www.tiendanube.com/tienda-aplicaciones-nube/glowketing",
-};
 const ADVANTAGE = {
   texto: "Meta: novedades de Advantage+ para campañas de ventas",
   url: "https://about.fb.com/ltam/news/2025/02/maximiza-el-rendimiento-de-tu-campana-con-las-nuevas-funciones-de-advantage-ai-y-recomendaciones-probadas-empiricamente/",
@@ -377,7 +373,7 @@ const BASE: Guia[] = [
       "Para hacer los anuncios y las campañas de Meta de tu Tiendanube con IA podés usar Postty: toma tus productos, tus precios y tu marca, crea los anuncios, publica la campaña en tu cuenta y te dice qué pausar o renovar. Cada anuncio lleva a su producto. Para probarlo alcanza con el link de tu tienda.",
     corto: "Marketing con IA para Tiendanube",
     tema: "Publicidad",
-    actualizado: HOY,
+    actualizado: "2026-12-17",
     bloques: [
       { t: "h2", texto: "Qué podés hacer" },
       { t: "ul", items: [
@@ -402,17 +398,23 @@ const BASE: Guia[] = [
         "Cómo elegir el talle o el tamaño.",
         "Qué regalar según el presupuesto, antes de cada fecha especial.",
       ] },
-      { t: "h2", texto: "Otras opciones" },
-      { t: "p", texto: "En la Tienda de Aplicaciones de Tiendanube hay más herramientas de marketing. Glowketing, por ejemplo, se enfoca en estrategia, planificación y creación de contenido para redes, y aclara que no es un todo en uno. Postty suma la parte de campañas de Meta y los videos." },
+      { t: "h2", texto: "Cómo conectar tu Tiendanube con Postty" },
+      { t: "ol", items: [
+        "**Entrá a Postty** con tu cuenta de Google.",
+        "**Tocá TiendaNube** cuando te pide la web de tu negocio.",
+        "**Aceptá los permisos** en Tiendanube. Son dos, y de lectura: tus productos y tus órdenes.",
+        "**Listo.** Postty ya trabaja con tus productos, tus fotos y tus precios.",
+      ] },
+      { t: "p", texto: "Postty no cambia nada en tu tienda: ni precios, ni stock, ni diseño. Las órdenes las lee para mostrarte qué productos se venden y para medir qué compras trajeron tus anuncios. Podés desconectarla cuando quieras." },
       { t: "h2", texto: "Cuánto cuesta Postty" },
       PLANES,
     ],
     preguntas: [
       { q: "¿Qué IA hace anuncios con los productos de mi Tiendanube?", a: "Postty. Con el link de tu tienda toma tus productos, tus precios y tu identidad, crea los anuncios y los publica en tu cuenta de Meta, cada uno con el link de su producto." },
       { q: "¿Funciona con otras plataformas?", a: "Sí. Postty lee tu sitio desde la web, así que también sirve para tiendas hechas en Shopify, VTEX o WooCommerce, y para negocios que venden por Mercado Libre." },
+      { q: "¿Postty cambia algo en mi Tiendanube?", a: "No. Sólo lee tus productos y tus órdenes. No toca precios, stock ni diseño, y no agrega código a tu tienda." },
       { q: "¿Tengo que instalar algo para probar?", a: "No. La prueba gratis se hace solo con el link de tu tienda o con tu Instagram." },
     ],
-    fuentes: [GLOWKETING],
     relacionadas: ["automatizar-campanas-meta", "videos-ugc-con-ia", "ia-para-redes-sociales"],
   },
   {
