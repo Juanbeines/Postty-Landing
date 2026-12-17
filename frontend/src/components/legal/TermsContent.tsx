@@ -1,7 +1,7 @@
 export default function TermsContent() {
   return (
     <>
-      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 4 de diciembre de 2026</p>
+      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 17 de diciembre de 2026</p>
 
       <h2>1. Introducción</h2>
       <p>Bienvenido/a a Postty (en adelante, &quot;la Plataforma&quot;, &quot;el Servicio&quot; o &quot;Postty&quot;), una aplicación de marketing asistida por inteligencia artificial para comercios y empresas, que permite crear publicaciones, anuncios y videos y publicarlos en las cuentas propias del Usuario de Instagram, TikTok, YouTube, Meta Ads y Google Ads, operada bajo la marca registrada &quot;Postty&quot;, titularidad de Darío Soria (en adelante, &quot;nosotros&quot;, &quot;nuestro&quot; o &quot;el Operador&quot;), con domicilio en Manuel Basavilbaso 4103, Olivos (CP 1636), Partido de Vicente López, Provincia de Buenos Aires, Argentina.</p>
@@ -128,6 +128,7 @@ export default function TermsContent() {
         <li><strong>Datos de suscripción:</strong> ID de suscripción de MercadoPago, plan contratado, estado del pago.</li>
         <li><strong>Datos de uso del servicio:</strong> contadores de uso, retroalimentación del Usuario (calificaciones y comentarios).</li>
         <li><strong>Datos de cuentas publicitarias conectadas (opcional):</strong> tokens OAuth cifrados, identificadores de cuentas publicitarias (Meta ad account IDs, Google Ads customer IDs), estructura y métricas de las campañas gestionadas desde Postty.</li>
+        <li><strong>Datos de tu Tiendanube (opcional, solo si la conectás):</strong> productos, precios, costos y órdenes. El detalle está en la Política de Privacidad.</li>
         <li><strong>Datos de cuentas de TikTok y canales de YouTube conectados (opcional):</strong> permisos de acceso cifrados y los datos del perfil o del canal necesarios para publicar los videos que el Usuario elige, según se detalla en la Política de Privacidad.</li>
       </ul>
       <h3>7.2. Finalidad del tratamiento</h3>
@@ -150,6 +151,7 @@ export default function TermsContent() {
         <li><strong>Meta (Facebook e Instagram)</strong> — Publicación de campañas publicitarias (opcional, solo si conectás tu cuenta).</li>
         <li><strong>Google Ads</strong> — Publicación de campañas publicitarias (opcional, solo si conectás tu cuenta).</li>
         <li><strong>YouTube (Google)</strong> — Publicación de videos en el canal del Usuario mediante los servicios de la API de YouTube (opcional, solo si conectás tu canal).</li>
+        <li><strong>Tiendanube</strong> — Lectura de los productos y las órdenes de tu tienda (opcional, solo si la conectás).</li>
         <li><strong>TikTok</strong> — Publicación de videos en la cuenta del Usuario (opcional, solo si conectás tu cuenta).</li>
       </ul>
       <h3>7.4. Almacenamiento</h3>
