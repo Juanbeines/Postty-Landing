@@ -13,6 +13,7 @@ const META_MCP = {
   texto: "Meta: qué es el servidor MCP de anuncios",
   url: "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview",
 };
+const META_AYUDA_MCP = { texto: "Meta: administrar anuncios desde un agente de IA", url: "https://www.facebook.com/business/help/1456422242197840" };
 const META_BLOG = { texto: "Meta para desarrolladores: servidor MCP de anuncios (julio de 2026)", url: "https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/" };
 const ADWIZE = { texto: "Adwize: precios", url: "https://adwize.ai/es/tarifs" };
 const ADAMIGO = { texto: "AdAmigo.ai: precios", url: "https://www.adamigo.ai/pricing" };
@@ -431,29 +432,48 @@ export const MAS: Guia[] = [
   },
   {
     slug: "conector-oficial-de-meta-ads",
-    titulo: "Conector oficial de Meta Ads o Postty: cuál usar",
+    titulo: "Meta Ads MCP: cómo conectarlo a Claude y ChatGPT",
     descripcion:
-      "Meta tiene un conector oficial para manejar campañas desde ChatGPT o Claude. Qué hace, qué no dice que haga, y cuándo conviene usarlo y cuándo usar Postty.",
-    h1: "El conector oficial de Meta Ads o Postty: cuál te conviene",
+      "Cómo conectar el MCP oficial de Meta Ads a Claude o ChatGPT paso a paso, qué puede hacer en tu cuenta, cómo ponerle límites y cuándo conviene usar Postty.",
+    h1: "Meta Ads MCP: cómo manejar tus anuncios desde Claude o ChatGPT",
     respuesta:
-      "El conector oficial de Meta (Meta Ads MCP) deja que un asistente como ChatGPT o Claude lea, cree y edite campañas en tu cuenta. Conviene si ya sabés de publicidad y tenés las piezas. Postty AI conviene si además necesitás que te hagan las imágenes, los videos y los textos con tu marca, y publicar en tus redes.",
-    corto: "Conector oficial de Meta Ads",
+      "El MCP de Meta Ads es el conector oficial que deja que Claude o ChatGPT lean, creen y editen campañas en tu cuenta publicitaria. Se agrega como conector personalizado con la dirección https://mcp.facebook.com/ads y entrás con tu Facebook. Si además necesitás publicar en tus redes y piezas con tu marca, Postty AI tiene su propio conector.",
+    corto: "Meta Ads MCP en Claude y ChatGPT",
     tema: "Publicidad",
-    actualizado: "2026-12-16",
+    actualizado: "2026-12-18",
     bloques: [
-      { t: "nota", texto: "Lo escribe Postty, así que somos parte interesada. Lo que decimos del conector sale de las páginas oficiales de Meta, revisadas el 16 de diciembre de 2026. Está en prueba y puede cambiar." },
-      { t: "h2", texto: "Qué es el conector oficial" },
-      { t: "p", texto: "Es un acceso que Meta abrió el 29 de abril de 2026, en prueba, para que los asistentes de IA trabajen con tu cuenta publicitaria. En julio lo amplió a desarrolladores con su propia app de Meta. Lo va habilitando de a poco, cuenta por cuenta, así que puede que todavía no lo tengas." },
-      { t: "h2", texto: "Lado a lado" },
+      { t: "nota", texto: "Lo escribe Postty, así que somos parte interesada. Lo que decimos del conector sale de las páginas oficiales de Meta, revisadas el 18 de diciembre de 2026. Puede cambiar." },
+      { t: "h2", texto: "Qué es el MCP de Meta Ads" },
+      { t: "p", texto: "MCP es el estándar con el que un asistente de IA se conecta con otras herramientas. El de Meta Ads lo abrió Meta el 29 de abril de 2026 para que el asistente trabaje con tu cuenta publicitaria. No hace falta programar ni crear una app de Meta. Meta avisa que puede que todavía no tengas todas las funciones." },
+      { t: "h2", texto: "Cómo conectarlo a Claude o ChatGPT" },
+      { t: "ol", items: [
+        "Revisá que el plan de tu asistente permita **conectores personalizados**. En algunos lo tiene que habilitar un administrador.",
+        "En la configuración del asistente, agregá un conector personalizado con esta dirección: https://mcp.facebook.com/ads",
+        "Ponele un nombre, por ejemplo Anuncios de Meta, y dejá en blanco la configuración avanzada.",
+        "Tocá **Conectar** y entrá con el perfil de Facebook que tiene acceso a tus cuentas publicitarias.",
+        "Elegí las páginas, los negocios y los perfiles de Instagram, revisá los permisos y guardá.",
+        "Abrí un chat nuevo y probá con esta pregunta: ¿a qué cuentas publicitarias tengo acceso?",
+      ] },
+      { t: "h2", texto: "Qué le podés pedir" },
+      { t: "ul", items: [
+        "Un informe de cómo vienen tus campañas.",
+        "Crear o editar campañas, conjuntos y anuncios. El modo borrador guarda lo nuevo para que lo revises antes de publicar.",
+        "Crear públicos personalizados, catálogos y pruebas A/B.",
+        "Subir imágenes y videos, editar imágenes y hacer variaciones.",
+        "Ver el historial de cambios de la cuenta.",
+      ] },
+      { t: "h2", texto: "Cómo ponerle límites" },
+      { t: "p", texto: "Si tenés control total del portfolio comercial, entrá a **Configuración** en Meta Business Suite y, en **Integraciones**, elegí **Servidor MCP para anuncios**. Ahí podés bloquear que cree campañas, que toque presupuestos o que pase de un monto que elijas." },
+      { t: "h2", texto: "El MCP de Meta o Postty, lado a lado" },
       { t: "tabla", cabeza: ["", "Conector oficial de Meta", "Postty"], filas: [
         ["Qué es", "Un acceso a tu cuenta publicitaria para el asistente que ya usás", "Una app de marketing con su propio agente"],
         ["Leer resultados", "Sí", "Sí, con recomendaciones de qué cambiar"],
         ["Crear y editar campañas", "Sí", "Sí, las aprobás antes"],
         ["Catálogos y diagnóstico de datos", "Sí, es su fuerte", "Más limitado"],
-        ["Crear las imágenes, los videos y los textos", "Meta no lo menciona. Dependés del asistente", "Sí, con tu marca y tus productos"],
+        ["Crear las piezas", "Sube y edita las tuyas, y hace variaciones. El resto depende del asistente", "Imágenes, videos y textos desde cero, con tu marca y tus productos"],
         ["Publicar posts en Instagram, TikTok y X", "Meta no lo menciona", "Sí"],
         ["Precio", "Meta no publica un precio en estas páginas. Sumá el del asistente", `Prueba gratis. Después, desde ${BASIC} por mes`],
-        ["Estado", "En prueba, se habilita de a poco", "Disponible"],
+        ["Estado", "Puede que no tengas todas las funciones todavía", "Disponible"],
       ], nota: "En los dos casos, la inversión en anuncios se la pagás aparte a Meta." },
       { t: "h2", texto: "Te conviene el conector oficial si…" },
       { t: "ul", items: [
@@ -461,7 +481,7 @@ export const MAS: Guia[] = [
         "Tenés quien haga las piezas.",
         "Trabajás todo el día en ChatGPT o Claude y querés consultar tus números ahí.",
         "Administrás catálogos grandes.",
-        "Tenés un equipo técnico que puede configurarlo.",
+        "Querés decidir vos cada detalle de la campaña.",
       ] },
       { t: "h2", texto: "Te conviene Postty si…" },
       { t: "ul", items: [
@@ -475,17 +495,19 @@ export const MAS: Guia[] = [
       { t: "h2", texto: "Antes de conectar cualquiera" },
       { t: "ul", items: [
         "Usá solo la conexión oficial de Meta. Nunca des tu contraseña.",
-        "Pedí que todo se cree pausado y activalo vos.",
+        "Pedí que todo quede en borrador o pausado y activalo vos.",
         "Poné un límite de gasto en tu cuenta publicitaria.",
         "Revisá qué permisos das: leer no es lo mismo que cambiar.",
       ] },
     ],
     preguntas: [
       { q: "¿Se pueden crear campañas de Meta desde ChatGPT o Claude?", a: "Sí, con el conector oficial de Meta, si tu cuenta ya lo tiene habilitado, o con el de una herramienta como Postty. Revisá siempre la campaña antes de activarla." },
-      { q: "¿El conector de Meta hace las imágenes y los videos?", a: "Meta no lo menciona en sus páginas. Describe reportes, campañas, catálogos, públicos y diagnóstico. Las piezas las tenés que llevar o crear con otra herramienta." },
-      { q: "¿Está disponible en Argentina?", a: "Meta dice que es para negocios de todas las regiones, pero no publica una lista de países y lo habilita de a poco. Conviene probar con tu cuenta." },
+      { q: "¿El conector de Meta hace las imágenes y los videos?", a: "Arma el anuncio con una imagen, un video o un carrusel, edita imágenes y crea variaciones. Para piezas nuevas con la identidad de tu marca dependés de lo que sepa hacer el asistente, o de una herramienta como Postty." },
+      { q: "¿Me pueden bloquear la cuenta por usar el MCP de Meta Ads?", a: "Meta dice que usarlo no representa por sí solo un riesgo para la cuenta. Las suspensiones llegan por no cumplir las normas de publicidad, igual que siempre." },
+      { q: "¿Puede gastar plata sin que me entere?", a: "Meta dice que cualquier acción en tu nombre necesita tu autorización en el asistente. Además podés ponerle un tope de presupuesto." },
+      { q: "¿Está disponible en Argentina?", a: "Meta dice que es para negocios de todas las regiones, pero no publica una lista de países. Conviene probar con tu cuenta." },
     ],
-    fuentes: [META_CONECTOR, META_MCP, META_BLOG],
+    fuentes: [META_AYUDA_MCP, META_CONECTOR, META_MCP, META_BLOG],
     relacionadas: ["mcp", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "mejorar-anuncios-meta"],
   },
 ];

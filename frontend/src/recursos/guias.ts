@@ -585,7 +585,7 @@ const BASE: Guia[] = [
         "Copiar el presupuesto de otro negocio, con otro margen.",
         "Repartir poca plata en muchas campañas.",
         "Mirar cuánto facturaste y no cuánto te quedó.",
-        "Olvidarte de contar los impuestos sobre la publicidad.",
+        "Olvidarte de contar [los impuestos sobre la publicidad](/como-pagar-publicidad-en-instagram/).",
       ] },
       { t: "p", texto: "Si le cargás el precio y el costo de tus productos, Postty hace esta cuenta con los datos de tu cuenta de Meta y te dice cuánto te deja cada venta." },
     ],
