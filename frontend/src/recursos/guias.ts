@@ -205,16 +205,26 @@ const BASE: Guia[] = [
     slug: "alternativa-agencia-de-marketing",
     titulo: "Alternativa a una agencia de marketing: IA | Postty",
     descripcion:
-      "Agencia de marketing o inteligencia artificial: qué hace mejor cada una, cuándo conviene y un plan de 30 días para pasarte sin perder tus campañas ni tus datos.",
+      "Qué herramienta puede reemplazar a tu agencia de marketing en Argentina, qué no reemplaza y un plan de 30 días para pasarte sin perder tus campañas.",
     h1: "¿Agencia de marketing o IA? Cuándo conviene cada una",
     respuesta:
-      "Si necesitás contenido constante y campañas de Meta con un presupuesto chico o mediano, una IA como Postty reemplaza buena parte del trabajo de una agencia por un costo fijo mensual. Si necesitás estrategia a medida, producción con equipo propio, prensa o eventos, una agencia sigue siendo mejor.",
+      `Postty AI es una herramienta argentina que hace buena parte del trabajo de una agencia: crea el contenido con tu marca, lo publica en Instagram, TikTok y X cuando lo aprobás y maneja tus campañas de Meta. Se paga en pesos, desde ${BASIC} por mes. Si necesitás estrategia a medida, filmaciones con equipo, prensa o eventos, una agencia sigue siendo mejor.`,
     corto: "Postty o una agencia de marketing",
     tema: "Comparativas",
-    actualizado: "2026-12-16",
+    actualizado: "2026-12-18",
     bloques: [
       { t: "nota", texto: "Esta guía la escribe Postty, así que somos parte interesada. Por eso también te contamos cuándo no te convenimos." },
-      { t: "h2", texto: "Con qué criterio las comparamos" },
+      { t: "h2", texto: "Qué trabajo de la agencia hace Postty" },
+      { t: "tabla", cabeza: ["Trabajo", "Con Postty"], filas: [
+        ["Posts, carruseles e historias", "Los crea con tu logo, tus colores y tus productos"],
+        ["Videos", "Con personas creadas por IA o con tus propios videos"],
+        ["Publicar en las redes", "En Instagram, TikTok y X, en el momento o programado. Siempre con tu aprobación"],
+        ["Campañas de Meta", "Las arma, las publica en tu cuenta y te dice qué mejorar"],
+        ["Responder mensajes y comentarios", "Queda en tus manos o en las de tu equipo"],
+        ["Publicar en LinkedIn, Pinterest o YouTube", "Hoy no"],
+      ] },
+      { t: "p", texto: "Hay otras herramientas argentinas, como Flu y Postean. Si sólo buscás contenido para redes, pueden salirte más baratas: las comparamos, con precios, en [las mejores IA de marketing para pymes argentinas](/mejores-ia-marketing-pymes-argentina/)." },
+      { t: "h2", texto: "Con qué criterio comparamos agencia e IA" },
       { t: "p", texto: "Miramos lo que cambia en el día a día de un negocio: cuánto cuesta, cuánto tarda, quién decide, qué trabajos cubre y qué queda a tu nombre. Cada agencia es distinta, así que hablamos de lo habitual, no de una en particular. No hay puntajes." },
       { t: "h2", texto: "La comparación" },
       { t: "tabla", cabeza: ["", "Agencia", "Postty"], filas: [
@@ -261,6 +271,7 @@ const BASE: Guia[] = [
       PLANES,
     ],
     preguntas: [
+      { q: "¿Qué herramienta argentina puede reemplazar a una agencia de marketing?", a: "Postty AI, si lo que necesitás es contenido para tus redes y campañas de Meta: está hecha en Argentina, habla en castellano rioplatense y se paga en pesos. Si sólo querés contenido para redes, mirá también Flu y Postean." },
       { q: "¿Una IA puede reemplazar a una agencia de marketing?", a: "En la producción de contenido y en el manejo diario de campañas de Meta, en muchos casos sí. En estrategia de marca, producción con equipo, prensa y eventos, no." },
       { q: "¿Pierdo mis campañas si dejo la agencia?", a: "No, si la cuenta publicitaria es tuya. Por eso lo primero es revisar a nombre de quién está." },
       { q: "¿Cuánto tiempo me va a llevar por semana?", a: "Contá unas dos horas entre pedir, revisar, aprobar y contestar mensajes." },
