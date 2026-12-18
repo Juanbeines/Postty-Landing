@@ -2,10 +2,80 @@ import { HOY, PLANES } from "./comun";
 import { BASIC } from "./precios";
 import type { Guia } from "./tipos";
 
+const META_PAGOS = { texto: "Meta: opciones de pago aceptadas en Argentina", url: "https://www.facebook.com/business/help/780890815428084" };
+const META_AGREGAR = { texto: "Meta: agregar un método de pago", url: "https://www.facebook.com/business/help/132073386867900" };
+const META_LIMITE = { texto: "Meta: límites de pago de los anuncios", url: "https://www.facebook.com/business/help/776240779095515" };
+const META_IVA = { texto: "Meta: IVA de Argentina", url: "https://www.facebook.com/business/help/261010294920208" };
+const ARCA_5617 = { texto: "ARCA: Resolución General 5617/2024, percepción del 30%", url: "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto" };
+const IG_APPLE = { texto: "Instagram: evitar el cargo por servicio de Apple", url: "https://help.instagram.com/898715828241123" };
+
 /* Preguntas que nos faltaban según el mapa de palabras clave: fotos de
    producto, creativos, emprendedores, ecommerce y calendario. */
 
 export const HUECOS: Guia[] = [
+  {
+    slug: "como-pagar-publicidad-en-instagram",
+    titulo: "Cómo pagar publicidad en Instagram en Argentina",
+    descripcion:
+      "Con qué se paga la publicidad en Instagram y Facebook desde Argentina, cómo cargar la tarjeta o Mercado Pago, qué impuestos se suman y cuándo te cobra Meta.",
+    h1: "Cómo pagar publicidad en Instagram y Facebook desde Argentina",
+    respuesta:
+      "Podés pagar con tarjeta de crédito o débito, PayPal o, si tu cuenta publicitaria está en pesos, cargando saldo con Mercado Pago, Rapipago o Pago Fácil. Se configura en Facturación y pagos, dentro de Meta. A lo que gastás se le suma el IVA y, si pagás en pesos con tarjeta, puede sumarse una percepción del 30%.",
+    corto: "Cómo pagar publicidad en Instagram",
+    tema: "Publicidad",
+    actualizado: "2026-12-18",
+    bloques: [
+      { t: "h2", texto: "Con qué podés pagar" },
+      { t: "tabla", cabeza: ["Medio", "Cómo funciona", "Tené en cuenta"], filas: [
+        ["Tarjeta de crédito o débito", "Visa, Mastercard o American Express. Meta te cobra solo, después de gastar", "Con la cuenta en pesos, la Visa tiene que ser emitida en Argentina"],
+        ["Mercado Pago, Rapipago o Pago Fácil", "Cargás saldo antes y los anuncios lo van usando", "Solo con la cuenta en Argentina y en pesos, y si lo elegís la primera vez que la configurás"],
+        ["PayPal", "Meta te cobra solo", "Solo en las monedas que PayPal acepta"],
+      ], nota: "Según la ayuda de Meta para Argentina, revisada el 18 de diciembre de 2026." },
+      { t: "h2", texto: "Cómo cargar la tarjeta, paso a paso" },
+      { t: "ol", items: [
+        "Entrá a **Facturación y pagos**, en Meta Business Suite o en el Administrador de anuncios.",
+        "Tocá **Configuración de pago**, en el menú de la izquierda.",
+        "Tocá **Agregar método de pago**, elegí cuál y después **Siguiente**.",
+        "Completá los datos y seguí las instrucciones de la pantalla.",
+      ] },
+      { t: "p", texto: "Antes de empezar, revisá que la tarjeta esté habilitada para compras por internet y que tengas permiso de administrador en la cuenta publicitaria." },
+      { t: "h2", texto: "Qué impuestos se suman" },
+      { t: "ul", items: [
+        "**IVA.** Lo cobra la tarjeta o el medio de pago, aparte de lo que te cobra Meta. La alícuota general es 21%.",
+        "**Percepción del 30%.** Se aplica en la medida en que pagues en pesos un consumo que necesita comprar dólares. Es un pago a cuenta de Ganancias o Bienes Personales, no un costo definitivo para todos.",
+        "**Ingresos Brutos.** Puede sumarse según la provincia.",
+      ] },
+      { t: "tabla", cabeza: ["Ejemplo", "Monto"], filas: [
+        ["Gastaste en anuncios", "$100.000"],
+        ["IVA (21%)", "$21.000"],
+        ["Percepción (30%), si te corresponde", "$30.000"],
+        ["Total en el resumen", "$151.000"],
+      ], nota: "Es una cuenta de ejemplo, sin Ingresos Brutos. Mirá tu resumen y consultá con tu contador qué parte podés recuperar." },
+      { t: "h2", texto: "Cuándo te cobra Meta" },
+      { t: "p", texto: "Con tarjeta, Meta te cobra cada vez que llegás a tu **límite de pago**. Al principio es bajo y puede subir a medida que pagás bien. Por eso es normal ver varios cobros en un mismo mes, o uno cuando el anuncio ya terminó." },
+      { t: "h2", texto: "Si promocionás desde un iPhone" },
+      { t: "p", texto: "Cuando promocionás una publicación desde la app de Instagram en un iPhone, Apple se queda con un cargo por servicio del 30%. Para no pagarlo, Instagram recomienda promocionar desde instagram.com, en la computadora o en el navegador del celular." },
+      { t: "h2", texto: "Si te rechaza el pago" },
+      { t: "ul", items: [
+        "Confirmá que la tarjeta tenga límite y esté habilitada para compras por internet.",
+        "Revisá el número, el vencimiento y el código.",
+        "Si tu cuenta está en pesos, probá con una Visa emitida en Argentina o con Mastercard.",
+        "Llamá al banco: a veces frena el primer cobro por seguridad.",
+        "Cargá un segundo medio de pago para que los anuncios no se frenen.",
+      ] },
+      { t: "h2", texto: "Con el pago listo, falta el anuncio" },
+      { t: "p", texto: "Antes de poner plata, calculá [cuánto invertir](/cuanto-invertir-en-publicidad/). Postty AI crea los anuncios con tu marca, arma la campaña y la publica en tu cuenta de Meta cuando la aprobás. La inversión se la pagás siempre directo a Meta." },
+    ],
+    preguntas: [
+      { q: "¿Se puede pagar publicidad en Instagram con Mercado Pago?", a: "Sí, cargando saldo por adelantado. Tu cuenta publicitaria tiene que estar en Argentina y en pesos, y hay que elegir un pago manual la primera vez que la configurás." },
+      { q: "¿Se puede pagar con tarjeta de débito?", a: "Sí, si es Visa, Mastercard o American Express y está habilitada para compras por internet." },
+      { q: "¿Por qué pago más de lo que dice el anuncio?", a: "Por los impuestos. Meta te muestra lo que gastaste en anuncios, y la tarjeta le suma el IVA y las percepciones que correspondan." },
+      { q: "¿Puedo hacer publicidad en Instagram sin pagar?", a: "Publicar es gratis, pero para que un anuncio se muestre hay que pagarle a Meta. Lo que podés hacer sin gastar es publicar seguido, usar reels y pedirles a tus clientes que te etiqueten." },
+      { q: "¿Postty cobra la publicidad?", a: "No. El plan de Postty cubre la creación y la gestión. Lo que invertís en anuncios lo cobra Meta en tu cuenta." },
+    ],
+    fuentes: [META_PAGOS, META_AGREGAR, META_LIMITE, META_IVA, ARCA_5617, IG_APPLE],
+    relacionadas: ["cuanto-invertir-en-publicidad", "mejorar-anuncios-meta", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram"],
+  },
   {
     slug: "fotos-de-producto-con-ia",
     titulo: "Fotos de producto con IA: cómo hacerlas bien | Postty",
