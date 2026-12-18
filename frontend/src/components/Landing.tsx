@@ -140,7 +140,7 @@ const LEARN: Record<"es" | "en", [string, string][]> = {
     ["/videos-ugc-con-ia/", "Videos UGC con IA"],
     ["/ia-para-redes-sociales/", "Contenido para redes con IA"],
     ["/ia-que-crea-y-publica-anuncios-de-facebook-e-instagram/", "IA que crea y publica anuncios"],
-    ["/conector-oficial-de-meta-ads/", "Conector oficial de Meta Ads"],
+    ["/conector-oficial-de-meta-ads/", "Meta Ads MCP en Claude y ChatGPT"],
     ["/marketing-ia-tiendanube/", "IA para Tiendanube"],
     ["/mcp/", "Postty en ChatGPT y Claude"],
   ],
