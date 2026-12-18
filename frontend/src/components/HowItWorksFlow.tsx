@@ -222,7 +222,7 @@ function CoreCard({ className = "", style }: { className?: string; style?: React
 function Mascot({ size }: { size: number }) {
   return (
     <div className="mascot-float pointer-events-none" style={{ width: size, height: size }}>
-      <Image src="/mascot.png" alt="" width={size} height={size} className="drop-shadow-xl" />
+      <Image src="/mascot-360.webp" alt="" width={size} height={size} className="drop-shadow-xl" />
     </div>
   );
 }

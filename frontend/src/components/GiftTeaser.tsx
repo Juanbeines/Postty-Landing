@@ -105,7 +105,7 @@ export default function GiftTeaser() {
         style={{ width: SIZE, height: SIZE }}
       >
         <Image
-          src="/mascot.png"
+          src="/mascot-360.webp"
           alt=""
           width={SIZE}
           height={SIZE}

@@ -554,7 +554,7 @@ function Pieza({ src }: { src: string }) {
     <video src={src} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" />
   ) : (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+    <img src={src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
   );
 }
 
@@ -737,6 +737,7 @@ function StoryBlock({
         <picture>
         {app.media.mob?.src && <source media="(max-width: 767px)" srcSet={app.media.mob.src} />}
         <motion.img
+          loading="lazy"
           src={app.media.src}
           alt=""
           className="absolute inset-0 h-full w-full object-cover max-md:[object-position:var(--pos)]"
@@ -835,7 +836,7 @@ function WideBlock({ app, still }: { app: App; still: boolean }) {
       <div className="relative flex items-center justify-between text-[11px] font-semibold text-[#0D1522]/55">
         <span>posttyai.com</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icon-192.png" alt="" className="h-5 w-5 rounded-md" />
+        <img src="/icon-192.png" alt="" loading="lazy" className="h-5 w-5 rounded-md" />
       </div>
     </div>
   );

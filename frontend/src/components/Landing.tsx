@@ -909,7 +909,7 @@ function PricingSection() {
               className="pointer-events-none absolute left-1/2 top-0 z-0 -translate-x-1/2"
               style={{ width: 120, height: 120, marginTop: -55 }}
             >
-              <Image src="/mascot.png" alt="Postty mascot" width={120} height={120} className="drop-shadow-xl" />
+              <Image src="/mascot-360.webp" alt="Postty mascot" width={120} height={120} className="drop-shadow-xl" />
             </motion.div>
 
             <motion.div
@@ -978,7 +978,7 @@ function PricingSection() {
               className="pointer-events-none absolute left-1/2 top-0 z-0 -translate-x-1/2"
               style={{ width: 120, height: 120, marginTop: -55 }}
             >
-              <Image src="/mascot.png" alt="Postty mascot" width={120} height={120} className="drop-shadow-xl" />
+              <Image src="/mascot-360.webp" alt="Postty mascot" width={120} height={120} className="drop-shadow-xl" />
             </motion.div>
 
             <motion.div
@@ -1120,7 +1120,7 @@ function PricingSection() {
               className="pointer-events-none absolute left-1/2 top-0 z-0 -translate-x-1/2"
               style={{ width: 120, height: 120, marginTop: -55 }}
             >
-              <Image src="/mascot.png" alt="Postty mascot" width={120} height={120} className="drop-shadow-xl" />
+              <Image src="/mascot-360.webp" alt="Postty mascot" width={120} height={120} className="drop-shadow-xl" />
             </motion.div>
 
             <motion.div
