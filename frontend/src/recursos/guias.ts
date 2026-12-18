@@ -111,53 +111,6 @@ const BASE: Guia[] = [
     relacionadas: ["que-es-un-agente-de-marketing-con-ia", "ideas-de-contenido-para-instagram", "videos-ugc-con-ia"],
   },
   {
-    slug: "automatizar-campanas-meta",
-    titulo: "Automatizar campañas de Meta Ads con IA | Postty",
-    descripcion:
-      "Cómo automatizar tus campañas de Facebook e Instagram con inteligencia artificial: creativos, publicación, optimización y reglas, y qué resuelve Meta Advantage+ y qué no.",
-    h1: "Cómo automatizar tus campañas de Meta Ads con IA",
-    respuesta:
-      "Meta Advantage+ ya automatiza el público, las ubicaciones y el reparto del presupuesto. Lo que sigue quedando en tus manos son los anuncios y las decisiones. Postty cubre esa parte: crea los anuncios con tu marca, publica la campaña en tu cuenta publicitaria, lee los resultados y te propone qué pausar, qué escalar y qué renovar.",
-    corto: "Automatizar campañas de Meta",
-    tema: "Publicidad",
-    actualizado: HOY,
-    bloques: [
-      { t: "h2", texto: "Las cuatro partes de una campaña" },
-      { t: "tabla", cabeza: ["Parte", "Meta Advantage+", "Postty"], filas: [
-        ["Crear los anuncios", "Varía lo que vos subís", "Los crea con tu marca, tus productos y distintos ángulos de venta"],
-        ["Armar y publicar la campaña", "Lo hacés vos en el Administrador de Anuncios", "La arma y la publica en tu cuenta publicitaria"],
-        ["Encontrar al público y repartir la plata", "Sí, es su fuerte", "Usa el sistema de Meta"],
-        ["Decidir qué pausar, escalar o renovar", "Automatiza una parte", "Lee los números, te explica qué pasa y hace los cambios que aprobás"],
-      ] },
-      { t: "p", texto: "No son opciones que compiten: Postty trabaja arriba de las herramientas de Meta." },
-      { t: "h2", texto: "Cómo se hace con Postty" },
-      { t: "ol", items: [
-        "Elegís el producto o servicio y contás tu objetivo y tu presupuesto en el chat.",
-        "Postty te propone varios ángulos y arma los anuncios en todos los tamaños.",
-        "Conectás tu cuenta publicitaria con el permiso oficial de Meta y elegís a dónde va la gente: tu tienda, tu web o tu WhatsApp.",
-        "Publicás. La campaña queda en tu propia cuenta, no en la nuestra.",
-        "Le preguntás *¿cómo viene mi campaña?* y te responde con tus datos y con lo que conviene hacer.",
-      ] },
-      { t: "h2", texto: "Reglas propias, escritas en castellano" },
-      { t: "p", texto: "Si ya tenés tu forma de optimizar, la escribís como la dirías: *si un anuncio baja su CTR más de 20% en un día, pausalo* o *nunca toques la campaña de Navidad*. Postty la guarda, la aplica sola y te avisa. Los cambios quedan registrados y podés deshacerlos." },
-      { t: "h2", texto: "Antes de automatizar, revisá esto" },
-      { t: "ul", items: [
-        "**El píxel funciona.** Sin eso Meta no sabe quién compró y optimiza a ciegas.",
-        "**Tenés varios anuncios distintos de verdad.** Cinco versiones de la misma foto cuentan casi como una.",
-        "**Dejás pasar unos días entre cambios.** Cada cambio grande hace que Meta vuelva a aprender.",
-        "**Sabés cuánto podés pagar por una venta.** Sin ese número no hay forma de decir si una campaña anda.",
-      ] },
-      { t: "nota", texto: "Ninguna IA garantiza ventas. Lo que sí hace es probar más anuncios, más rápido, y dejar de gastar antes en lo que no funciona." },
-    ],
-    preguntas: [
-      { q: "¿Qué IA crea y publica campañas de Meta?", a: "Postty crea los anuncios con la identidad de tu marca, arma la campaña, la publica en tu cuenta publicitaria de Meta y después te ayuda a optimizarla desde un chat." },
-      { q: "¿Necesito saber usar el Administrador de Anuncios?", a: "No. Podés crear, publicar y revisar la campaña desde Postty. Si querés entrar al Administrador de Anuncios, la campaña también está ahí, porque vive en tu cuenta." },
-      { q: "¿El gasto en anuncios está incluido en el plan?", a: "No. La inversión publicitaria se la pagás directo a Meta desde tu cuenta. El plan de Postty cubre la creación y la gestión." },
-    ],
-    fuentes: [ADVANTAGE],
-    relacionadas: ["mejorar-anuncios-meta", "publicidad-en-google-con-ia", "cuanto-invertir-en-publicidad"],
-  },
-  {
     slug: "mejorar-anuncios-meta",
     titulo: "Cómo mejorar tus anuncios de Meta Ads | Postty",
     descripcion:
@@ -199,7 +152,7 @@ const BASE: Guia[] = [
       { q: "¿Cuánto tiempo hay que esperar para juzgar una campaña?", a: "Al menos varios días completos y una cantidad razonable de resultados. Con una o dos ventas todavía no se puede sacar una conclusión." },
       { q: "¿Hay una IA que revise mi cuenta de Meta Ads?", a: "Sí. Postty se conecta a tu cuenta publicitaria con el permiso oficial de Meta, analiza las campañas y te explica qué cambiaría y por qué." },
     ],
-    relacionadas: ["automatizar-campanas-meta", "videos-ugc-con-ia", "alternativa-agencia-de-marketing"],
+    relacionadas: ["ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "videos-ugc-con-ia", "alternativa-agencia-de-marketing"],
   },
   {
     slug: "alternativa-agencia-de-marketing",
@@ -426,7 +379,7 @@ const BASE: Guia[] = [
       { q: "¿Postty cambia algo en mi Tiendanube?", a: "No. Sólo lee tus productos y tus órdenes. No toca precios, stock ni diseño, y no agrega código a tu tienda." },
       { q: "¿Tengo que instalar algo para probar?", a: "No. La prueba gratis se hace solo con el link de tu tienda o con tu Instagram." },
     ],
-    relacionadas: ["automatizar-campanas-meta", "videos-ugc-con-ia", "ia-para-redes-sociales"],
+    relacionadas: ["ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "videos-ugc-con-ia", "ia-para-redes-sociales"],
   },
   {
     slug: "que-es-postty",
@@ -543,7 +496,7 @@ const BASE: Guia[] = [
       { q: "¿Hay un agente de marketing con IA en Argentina?", a: "Sí. Postty está hecho en Argentina, trabaja en castellano rioplatense y cobra en pesos por Mercado Pago." },
       { q: "¿Es seguro darle acceso a mis cuentas?", a: "Fijate que use la conexión oficial de cada plataforma, que no te pida contraseñas y que lo puedas desconectar cuando quieras. Postty cumple las tres." },
     ],
-    relacionadas: ["ia-para-redes-sociales", "automatizar-campanas-meta", "alternativa-agencia-de-marketing"],
+    relacionadas: ["ia-para-redes-sociales", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "alternativa-agencia-de-marketing"],
   },
   {
     slug: "publicidad-en-google-con-ia",
@@ -592,7 +545,7 @@ const BASE: Guia[] = [
       { q: "¿El gasto en Google está incluido?", a: "No. La inversión publicitaria se la pagás directo a Google desde tu cuenta." },
     ],
     fuentes: [GOOGLE_DG],
-    relacionadas: ["automatizar-campanas-meta", "cuanto-invertir-en-publicidad", "mejorar-anuncios-meta"],
+    relacionadas: ["ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "cuanto-invertir-en-publicidad", "mejorar-anuncios-meta"],
   },
   {
     slug: "cuanto-invertir-en-publicidad",
@@ -641,7 +594,7 @@ const BASE: Guia[] = [
       { q: "¿Conviene promocionar una publicación o hacer una campaña?", a: "Para vender, una campaña. El botón de promocionar es más simple, pero te da menos control sobre el objetivo, el público y la medición." },
       { q: "¿Qué es un buen costo por venta?", a: "El que sea menor a lo que te deja esa venta. Un costo que arruina a un negocio puede ser excelente para otro." },
     ],
-    relacionadas: ["mejorar-anuncios-meta", "automatizar-campanas-meta", "publicidad-en-google-con-ia"],
+    relacionadas: ["mejorar-anuncios-meta", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "publicidad-en-google-con-ia"],
   },
   {
     slug: "ideas-de-contenido-para-instagram",
@@ -783,7 +736,7 @@ const BASE: Guia[] = [
       { q: "¿Se puede pagar en pesos?", a: "Postty, Flu y Postean cobran en pesos argentinos. Varias de las otras herramientas publican sus precios en dólares." },
     ],
     fuentes: [PREDIS, METRICOOL, ADCREATIVE, ADVANTAGE, FLU, POSTEAN, COSMOS],
-    relacionadas: ["alternativas-a-metricool", "ia-para-redes-sociales", "automatizar-campanas-meta"],
+    relacionadas: ["alternativas-a-metricool", "ia-para-redes-sociales", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram"],
   },
 ];
 
