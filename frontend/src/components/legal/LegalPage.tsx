@@ -116,7 +116,7 @@ export default function LegalPage({ locale, kind }: { locale: Locale; kind: Kind
       <header className="border-b border-[#0D1522]/10 bg-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
           <Link href={home} className="flex items-center gap-2">
-            <Image src="/mascot.png" alt="Postty" width={32} height={32} priority />
+            <Image src="/mascot-360.webp" alt="Postty" width={32} height={32} priority />
             <span className="font-heading text-lg font-semibold tracking-tight">Postty</span>
           </Link>
           <Link

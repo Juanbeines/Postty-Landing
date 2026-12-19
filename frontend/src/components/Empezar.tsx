@@ -269,7 +269,7 @@ export default function Empezar() {
             className="pointer-events-none absolute -top-[76px] h-[76px] w-[172px] -translate-x-1/2 overflow-hidden transition-[left] duration-500 ease-out"
             style={{ left: !marca ? '50%' : pulpo === 'wa' ? 'calc(25% - 4px)' : 'calc(75% + 4px)' }}
           >
-            <img src="/mascot.png" alt="" width={172} height={172} className="h-[172px] w-[172px] object-contain" />
+            <img src="/mascot-360.webp" alt="" width={172} height={172} className="h-[172px] w-[172px] object-contain" />
           </div>
           {!marca ? (
             <form onSubmit={siguiente} noValidate className="flex flex-col gap-3">

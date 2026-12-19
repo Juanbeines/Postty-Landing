@@ -18,7 +18,7 @@ function Trazo({ d, t = 18, g = 2 }: { d: string[]; t?: number; g?: number }) {
 const Pulpo = ({ ancho, alto }: { ancho: number; alto: number }) => (
   <div className="pointer-events-none absolute left-1/2 z-0 -translate-x-1/2 overflow-hidden" style={{ top: -alto, height: alto, width: ancho }} aria-hidden="true">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/mascot.png" alt="" width={ancho} height={ancho} className="max-w-none" />
+    <img src="/mascot-360.webp" alt="" width={ancho} height={ancho} className="max-w-none" />
   </div>
 );
 export { Pulpo };

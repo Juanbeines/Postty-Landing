@@ -141,7 +141,7 @@ export default function GuiaPage({ guia, idioma = "es" }: { guia: Guia; idioma?:
 
         <div className="mx-auto w-full max-w-[820px] px-4 text-[17px] leading-[1.7] text-[#0D1522]/80 sm:px-6">
           <section aria-label={t.corta} className="relative mt-24 sm:mt-28">
-            <Image src="/mascot.png" alt="" width={120} height={120} className="absolute -top-[68px] left-1/2 -translate-x-1/2 drop-shadow-xl" />
+            <Image src="/mascot-360.webp" alt="" width={120} height={120} className="absolute -top-[68px] left-1/2 -translate-x-1/2 drop-shadow-xl" />
             <div className={`relative p-6 sm:p-9 ${VIDRIO}`}>
               <h2 className="font-heading text-center text-xl font-semibold text-[#0D1522] sm:text-2xl">{t.corta}</h2>
               <p className="mt-3 text-[17.5px] leading-[1.65] text-[#0D1522]/85">{guia.respuesta}</p>

@@ -252,13 +252,22 @@ export default function ComoFunciona() {
       if (visible) raf = requestAnimationFrame(cuadro);
     };
 
-    const cerca = new IntersectionObserver(([e]) => { if (e.isIntersecting) preparar(); }, { rootMargin: "200% 0px" });
+    /* En el celular la sección ya está "cerca" apenas abre la página, y bajar la
+       película le sacaba la red al inicio: espera un rato o al primer gesto. */
+    let espera = 0;
+    const yaMismo = () => { clearTimeout(espera); ["scroll", "touchstart", "wheel", "keydown"].forEach((e) => removeEventListener(e, yaMismo)); if (vivo) preparar(); };
+    const cerca = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || pidio || espera) return;
+      if (scrollY > 40) { preparar(); return; }
+      espera = window.setTimeout(yaMismo, 2500);
+      ["scroll", "touchstart", "wheel", "keydown"].forEach((n) => addEventListener(n, yaMismo, { passive: true }));
+    }, { rootMargin: "200% 0px" });
     const ver = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible) { if (!raf) { antes = 0; ultimoY = scrollY; raf = requestAnimationFrame(cuadro); } } else { raiz.removeAttribute("data-oscuro"); mostrar(false); }
     });
     cerca.observe(sec); ver.observe(sec);
-    return () => { vivo = false; visible = false; cancelAnimationFrame(raf); cerca.disconnect(); ver.disconnect(); DEDO.forEach((e) => removeEventListener(e, conDedo)); GESTO.forEach((e) => removeEventListener(e, conGesto)); raiz.removeAttribute("data-oscuro"); mundo?.soltar(); };
+    return () => { vivo = false; visible = false; cancelAnimationFrame(raf); cerca.disconnect(); clearTimeout(espera); ["scroll", "touchstart", "wheel", "keydown"].forEach((e) => removeEventListener(e, yaMismo)); ver.disconnect(); DEDO.forEach((e) => removeEventListener(e, conDedo)); GESTO.forEach((e) => removeEventListener(e, conGesto)); raiz.removeAttribute("data-oscuro"); mundo?.soltar(); };
   }, [textosEscena, ponerFase]);
 
   /* Sin fondos oscuros sobre la foto: el texto se sostiene con una sombra pegada a la letra. */
@@ -302,7 +311,11 @@ export default function ComoFunciona() {
       <div ref={escena} className="sticky inset-x-0 top-0 h-[100lvh] w-full overflow-hidden" style={{ visibility: "hidden" }}>
         <div ref={foto} className="absolute inset-0" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/como-funciona/A-foto.webp" alt="" loading="lazy" className="h-full w-full object-cover" />
+          <picture>
+            {/* Más angosto que 9:16, el recorte de celular es el mismo encuadre y ya lo baja la película. */}
+            <source media="(max-aspect-ratio: 9/16)" srcSet="/como-funciona/m/A-foto.webp" />
+            <img src="/como-funciona/A-foto.webp" alt="" loading="lazy" className="h-full w-full object-cover" />
+          </picture>
         </div>
         <canvas ref={lienzo} aria-hidden="true" className="absolute inset-0 h-full w-full" style={{ opacity: 0 }} />
         {/* La pantalla del celular: HTML proyectado sobre la de la película. */}

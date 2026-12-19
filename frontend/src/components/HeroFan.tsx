@@ -116,6 +116,11 @@ const POSTS = [
   "/hero-posts/beauty-rimel.webp",
 ];
 const N = POSTS.length;
+/* Phones get the 620px copies: the full ones weigh more than everything else
+   above the fold. `sizes` is the post's drawn width — u is min(svh, vw) on
+   phones (see STAGE_VARS). */
+const postSet = (i: number) => `${POSTS[i].replace(".webp", "-620.webp")} 620w, ${POSTS[i]} 810w`;
+const POST_SIZES = "(max-width: 767px) 47vw, 36vh";
 
 /* Side positions (p ≠ 0): resting offset from the centre in u, tilt, scale,
    stacking, and where the card flies to on scroll (vw / vh). */
@@ -188,6 +193,8 @@ function SideCard({ pos, idx, p, off, alt }: {
           <motion.img
             key={idx}
             src={POSTS[idx]}
+            srcSet={postSet(idx)}
+            sizes={POST_SIZES}
             alt={alt}
             loading="eager"
             draggable={false}
@@ -423,6 +430,8 @@ export default function HeroFan({ appUrl }: { appUrl: string }) {
                         blurred copy of itself fills the bands above and below. */}
                     <img
                       src={POSTS[i]}
+                      srcSet={postSet(i)}
+                      sizes={POST_SIZES}
                       alt=""
                       aria-hidden="true"
                       loading="eager"
@@ -431,6 +440,8 @@ export default function HeroFan({ appUrl }: { appUrl: string }) {
                     />
                     <img
                       src={POSTS[i]}
+                      srcSet={postSet(i)}
+                      sizes={POST_SIZES}
                       alt={k === 1 ? t.cards[i].alt : ""}
                       aria-hidden={k === 0 ? true : undefined}
                       loading="eager"
@@ -498,6 +509,7 @@ export default function HeroFan({ appUrl }: { appUrl: string }) {
             >
               <img
                 src="/hero-hand-arm-hole.webp"
+                fetchPriority="low"
                 alt=""
                 aria-hidden="true"
                 draggable={false}
