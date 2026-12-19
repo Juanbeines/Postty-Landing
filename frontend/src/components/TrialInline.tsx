@@ -7,7 +7,7 @@
  *   1. inicio  — el título y «Probar gratis».
  *   2. marca   — las dos barras de /empezar: Instagram y web de la tienda.
  *   3. canal   — Celular (WhatsApp) o Mail (Google).
- *   4. listo   — la confirmación.
+ *   4. falta   — mandar el WhatsApp o entrar con Google: sin eso no llega.
  *   (usada     — esa conexión ya pidió la prueba para otra marca.)
  * Mientras hace la prueba el regalo espera: cada toque reinicia su contador.
  * El pulpo no se mueve: queda asomado arriba de la caja. La validación, los
@@ -18,9 +18,9 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { trackEvent } from '@/lib/pixel';
 import { instagramExiste, pruebaUsada, trackLandingEvent } from '@/lib/analytics';
 import { pausarRegalo } from '@/lib/giftDiscount';
-import { BotonesCanal, Flecha, IconoInstagram, IconoWeb, leerInstagram, leerWeb } from '@/components/Empezar';
+import { BotonesCanal, FaltaUnToque, Flecha, IconoInstagram, IconoWeb, leerInstagram, leerWeb, type Canal } from '@/components/Empezar';
 
-type Paso = 'inicio' | 'marca' | 'canal' | 'listo' | 'usada';
+type Paso = 'inicio' | 'marca' | 'canal' | 'falta' | 'usada';
 
 const BARRA =
   'relative flex items-center h-[52px] rounded-full bg-white/80 shadow-[0_4px_16px_rgba(13,21,34,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] border border-white/80';
@@ -32,6 +32,7 @@ export default function TrialInline({ titulo, sub, abierto = false }: { titulo: 
   const [webTexto, setWebTexto] = useState('');
   const [marca, setMarca] = useState<string | null>(null);
   const [web, setWeb] = useState<string | null>(null);
+  const [canal, setCanal] = useState<Canal>('wa');
   const [error, setError] = useState<'' | 'ig' | 'ig_no' | 'web'>('');
   // El @ que ya avisamos que no existe: si lo vuelve a mandar igual, pasa.
   const avisadoRef = useRef<string | null>(null);
@@ -67,7 +68,7 @@ export default function TrialInline({ titulo, sub, abierto = false }: { titulo: 
     trackEvent('Lead', { content_name: 'empezar_marca', content_category: 'trial_intent' });
   };
 
-  const elegido = () => window.setTimeout(() => setPaso('listo'), 400);
+  const elegido = (c: Canal) => window.setTimeout(() => { setCanal(c); setPaso('falta'); }, 400);
 
   if (paso === 'inicio') {
     return (
@@ -166,15 +167,5 @@ export default function TrialInline({ titulo, sub, abierto = false }: { titulo: 
     );
   }
 
-  return (
-    <div className="flex flex-col items-center" data-testid="trial-inline-listo">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#C7F000] shadow-[0_10px_30px_rgba(160,200,0,0.35)]">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0D1522" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-      <p className="mt-3 text-[17px] font-semibold leading-snug text-[#0D1522]">¡Listo! Estamos armando tu contenido</p>
-      <p className="mt-1 text-[13px] text-[#52525B]">Te lo mandamos en unos minutos.</p>
-    </div>
-  );
+  return marca ? <FaltaUnToque canal={canal} marca={marca} web={web} /> : null;
 }

@@ -14,7 +14,7 @@
 import Link from 'next/link';
 import { useRef, useState, type FormEvent } from 'react';
 import { appendFbclidToUrl, trackEvent } from '@/lib/pixel';
-import { instagramExiste, pruebaUsada, trackLandingEvent } from '@/lib/analytics';
+import { inApp, instagramExiste, pruebaUsada, trackLandingEvent } from '@/lib/analytics';
 import { appendTtclidToUrl } from '@/lib/tiktok';
 import StudioBackdrop from '@/components/StudioBackdrop';
 import { motion } from 'framer-motion';
@@ -142,6 +142,58 @@ export function LogoGoogle() {
   );
 }
 
+export type Canal = 'wa' | 'mail';
+
+/** Abierta desde Instagram, Facebook u otra red. Ahí Google no suele dejar
+ *  entrar: 20 de 36 marcas que eligieron Mail se quedaron sin prueba, contra 1
+ *  de 14 en un navegador común (13 al 18/12/2026). Por eso Celular va primero
+ *  y grande, y Mail queda como segunda opción. */
+export function dentroDeUnaRed(): boolean {
+  return typeof navigator !== 'undefined' && inApp(navigator.userAgent || '') !== null;
+}
+
+function IconoWhatsApp({ lado = 40 }: { lado?: number }) {
+  return (
+    <svg width={lado} height={lado} viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
+      <path fill="#fff" d="M17.2 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z" />
+    </svg>
+  );
+}
+
+/** Después de elegir: la prueba no llega hasta que la persona manda el
+ *  WhatsApp (o entra con Google), y la web no puede saber si lo hizo. Antes
+ *  decía ¡Listo! y 16 de 88 nunca mandaron el mensaje. */
+export function FaltaUnToque({ canal, marca, web, grande = false }: {
+  canal: Canal; marca: string; web: string | null; grande?: boolean;
+}) {
+  const porWhatsApp = buildEmpezarWhatsAppUrl(marca, web);
+  const boton = 'mt-4 inline-flex h-12 items-center gap-2.5 rounded-full border border-white/80 bg-white px-6 text-[15px] font-semibold text-[#0D1522] shadow-[0_8px_24px_rgba(13,21,34,0.12)] transition active:scale-95';
+  return (
+    <div className="flex flex-col items-center text-center" data-testid="falta-un-toque">
+      <p className={`font-semibold leading-snug text-[#0D1522] ${grande ? 'text-[26px] tracking-tight sm:text-[32px]' : 'text-[17px]'}`}>
+        {canal === 'wa' ? 'Falta un toque: mandá el mensaje' : 'Falta un paso: entrá con Google'}
+      </p>
+      <p className={`mt-1.5 max-w-[340px] leading-relaxed text-[#52525B] ${grande ? 'text-[16px]' : 'text-[13.5px]'}`}>
+        {canal === 'wa'
+          ? 'Te lo dejamos escrito en WhatsApp. Apenas nos llega, te mandamos tu prueba por ahí.'
+          : 'Apenas entrás, te mandamos tu prueba a ese mail.'}
+      </p>
+      {canal === 'wa' ? (
+        <>
+          <a href={porWhatsApp} data-testid="falta-whatsapp" className={boton}><IconoWhatsApp lado={22} />Abrir WhatsApp</a>
+          <p className="mt-3 text-[12.5px] text-[#71717A]">¿Ya lo mandaste? Entonces está: te llega en unos minutos.</p>
+        </>
+      ) : (
+        <>
+          <a href={urlDeEntrada(marca, web)} data-testid="falta-google" className={boton}><LogoGoogle />Entrar con Google</a>
+          <a href={porWhatsApp} className="mt-3 text-[12.5px] text-[#52525B] underline underline-offset-2">Mejor mandámela por WhatsApp</a>
+        </>
+      )}
+    </div>
+  );
+}
+
 /** Los botones Celular y Mail del trial. Los usan /empezar y la caja de
  *  «Cómo funciona», así los dos quedan iguales y llevan al mismo lugar. */
 export function BotonesCanal({ marca, web, origen, onHover, onElegido, compacto = false }: {
@@ -149,13 +201,15 @@ export function BotonesCanal({ marca, web, origen, onHover, onElegido, compacto 
   web: string | null;
   origen: string;
   onHover?: (c: 'wa' | 'mail') => void;
-  onElegido: () => void;
+  onElegido: (canal: Canal) => void;
   /** En la caja de Cómo funciona: más bajos, sin tanto aire. */
   compacto?: boolean;
 }) {
   const card = compacto ? { ...CARD, height: 96, borderTopLeftRadius: 20, borderBottomLeftRadius: 20, borderTopRightRadius: 20, borderBottomRightRadius: 20 } : CARD;
+  const red = dentroDeUnaRed();
+  const eligioMail = () => { if (!vieneDeLaApp()) trackEvent('CompleteRegistration', { content_name: `${origen}_google`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'mail' }); onElegido('mail'); };
   return (
-    <div className={`relative grid grid-cols-2 ${compacto ? 'gap-3' : 'gap-4'}`}>
+    <div className={red ? 'relative flex flex-col items-center gap-3' : `relative grid grid-cols-2 ${compacto ? 'gap-3' : 'gap-4'}`}>
       <motion.a
         initial={IZQ}
         animate={card}
@@ -165,15 +219,17 @@ export function BotonesCanal({ marca, web, origen, onHover, onElegido, compacto 
         onMouseEnter={() => onHover?.('wa')}
         onFocus={() => onHover?.('wa')}
         onTouchStart={() => onHover?.('wa')}
-        onClick={() => { if (!vieneDeLaApp()) trackEvent('CompleteRegistration', { content_name: `${origen}_whatsapp`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'whatsapp' }); onElegido(); }}
+        onClick={() => { if (!vieneDeLaApp()) trackEvent('CompleteRegistration', { content_name: `${origen}_whatsapp`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'whatsapp' }); onElegido('wa'); }}
         className={`flex w-full flex-col overflow-hidden items-center justify-center ${compacto ? 'gap-1.5' : 'gap-3'} backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
       >
-        <span className="flex h-10 w-10 items-center justify-center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
-          <path fill="#fff" d="M17.2 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7 7 0 0 1-3.4-3c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z" />
-        </svg></span>
+        <span className="flex h-10 w-10 items-center justify-center"><IconoWhatsApp /></span>
         <span className="text-[16px] font-semibold">Celular</span>
       </motion.a>
+      {red ? (
+        <a href={urlDeEntrada(marca, web)} data-testid={`${origen}-google`} onClick={eligioMail} className="py-1 text-[13.5px] text-[#52525B] underline underline-offset-2">
+          Prefiero por mail
+        </a>
+      ) : (
       <motion.a
         initial={DER}
         animate={card}
@@ -183,12 +239,13 @@ export function BotonesCanal({ marca, web, origen, onHover, onElegido, compacto 
         onMouseEnter={() => onHover?.('mail')}
         onFocus={() => onHover?.('mail')}
         onTouchStart={() => onHover?.('mail')}
-        onClick={() => { if (!vieneDeLaApp()) trackEvent('CompleteRegistration', { content_name: `${origen}_google`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'mail' }); onElegido(); }}
+        onClick={eligioMail}
         className={`flex w-full flex-col overflow-hidden items-center justify-center ${compacto ? 'gap-1.5' : 'gap-3'} backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
       >
         <span className="flex h-10 w-10 items-center justify-center"><span className="scale-[1.6]"><LogoGoogle /></span></span>
         <span className="text-[16px] font-semibold">Mail</span>
       </motion.a>
+      )}
     </div>
   );
 }
@@ -204,9 +261,9 @@ export default function Empezar() {
   // El @ que ya avisamos que no existe: si lo vuelve a mandar igual, pasa.
   const avisadoRef = useRef<string | null>(null);
   const [pulpo, setPulpo] = useState<'wa' | 'mail'>('wa');
-  // Después de tocar WhatsApp o Mail: al volver a la página se ve la confirmación.
-  const [listo, setListo] = useState(false);
-  const confirmar = () => window.setTimeout(() => setListo(true), 400);
+  // Después de tocar WhatsApp o Mail: al volver a la página se ve qué falta.
+  const [elegido, setElegido] = useState<Canal | null>(null);
+  const confirmar = (c: Canal) => window.setTimeout(() => setElegido(c), 400);
 
   const [usada, setUsada] = useState(false);
   const [revisando, setRevisando] = useState(false);
@@ -241,18 +298,9 @@ export default function Empezar() {
   return (
     <main className="relative min-h-[100dvh] text-[#18181B] flex flex-col items-center justify-center px-5 py-16">
       <StudioBackdrop />
-      {listo ? (
-        <div data-testid="empezar-confirmacion" className="relative z-10 flex max-w-[420px] flex-col items-center text-center">
-          <p className="text-[clamp(18px,5.8vw,24px)] sm:text-[34px] leading-[1.2] font-medium tracking-tight">
-            <span className="block">¡Listo!</span>
-            <span className="block whitespace-nowrap">Preparate para recuperar tu</span>
-            <span className="block whitespace-nowrap">libertad con Instagram y Meta 😉</span>
-          </p>
-          <span className="mt-8 flex h-16 w-16 items-center justify-center rounded-full bg-[#C7F000] shadow-[0_10px_30px_rgba(160,200,0,0.35)]">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0D1522" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
+      {elegido && marca ? (
+        <div data-testid="empezar-confirmacion" className="relative z-10 max-w-[420px]">
+          <FaltaUnToque canal={elegido} marca={marca} web={web} grande />
         </div>
       ) : (
       <div className="relative z-10 w-full max-w-[560px]">
@@ -267,7 +315,7 @@ export default function Empezar() {
           {/* El pulpo asomado sobre la barra, como en el chat de la app. */}
           <div
             className="pointer-events-none absolute -top-[76px] h-[76px] w-[172px] -translate-x-1/2 overflow-hidden transition-[left] duration-500 ease-out"
-            style={{ left: !marca ? '50%' : pulpo === 'wa' ? 'calc(25% - 4px)' : 'calc(75% + 4px)' }}
+            style={{ left: !marca || dentroDeUnaRed() ? '50%' : pulpo === 'wa' ? 'calc(25% - 4px)' : 'calc(75% + 4px)' }}
           >
             <img src="/mascot.png" alt="" width={172} height={172} className="h-[172px] w-[172px] object-contain" />
           </div>
