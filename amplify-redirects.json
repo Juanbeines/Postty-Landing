@@ -108,5 +108,15 @@
     "source": "/alternativas-a-predis-ai/",
     "target": "/alternativas-a-metricool/",
     "status": "301"
+  },
+  {
+    "source": "/automatizar-campanas-meta",
+    "target": "/ia-que-crea-y-publica-anuncios-de-facebook-e-instagram/",
+    "status": "301"
+  },
+  {
+    "source": "/automatizar-campanas-meta/",
+    "target": "/ia-que-crea-y-publica-anuncios-de-facebook-e-instagram/",
+    "status": "301"
   }
 ]

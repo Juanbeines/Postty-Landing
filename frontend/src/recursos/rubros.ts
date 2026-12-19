@@ -227,7 +227,7 @@ export const RUBROS: Guia[] = [
       { q: "¿La IA puede equivocarse con información médica?", a: "Sí. Por eso cada pieza la tiene que revisar un profesional antes de publicarse. En Postty nada sale sin tu aprobación." },
       PREGUNTA_PRECIO,
     ],
-    relacionadas: ["ia-para-peluquerias-y-estetica", "ia-para-estudios-profesionales", "automatizar-campanas-meta"],
+    relacionadas: ["ia-para-peluquerias-y-estetica", "ia-para-estudios-profesionales", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram"],
   },
   {
     slug: "ia-para-inmobiliarias",
@@ -324,7 +324,7 @@ export const RUBROS: Guia[] = [
       { q: "¿La IA sirve para un club de pádel?", a: "Sí: para avisar turnos libres, comunicar torneos, dar consejos de juego y mostrar los productos de la tienda." },
       PREGUNTA_PRECIO,
     ],
-    relacionadas: ["cuanto-invertir-en-publicidad", "videos-para-mi-marca", "automatizar-campanas-meta"],
+    relacionadas: ["cuanto-invertir-en-publicidad", "videos-para-mi-marca", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram"],
   },
   {
     slug: "ia-para-estudios-profesionales",
@@ -373,7 +373,7 @@ export const RUBROS: Guia[] = [
       { q: "¿Puedo subir un documento con las reglas del estudio?", a: "Sí. Postty acepta documentos y reglas de marca, como frases obligatorias o palabras prohibidas." },
       PREGUNTA_PRECIO,
     ],
-    relacionadas: ["ia-para-consultorios-y-clinicas", "chatgpt-para-marketing", "automatizar-campanas-meta"],
+    relacionadas: ["ia-para-consultorios-y-clinicas", "chatgpt-para-marketing", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram"],
   },
   {
     slug: "ia-para-muebles-y-decoracion",
