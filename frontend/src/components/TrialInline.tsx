@@ -6,7 +6,7 @@
  * Cuatro pasos en la misma caja, que crece para hacerles lugar:
  *   1. inicio  — el título y «Probar gratis».
  *   2. marca   — las dos barras de /empezar: Instagram y web de la tienda.
- *   3. canal   — Celular (WhatsApp) o Mail (Google).
+ *   3. canal   — Celular (WhatsApp) o Mail (Google); en el celular, sólo WhatsApp.
  *   4. falta   — mandar el WhatsApp o entrar con Google: sin eso no llega.
  *   (usada     — esa conexión ya pidió la prueba para otra marca.)
  * Mientras hace la prueba el regalo espera: cada toque reinicia su contador.
@@ -18,7 +18,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { trackEvent } from '@/lib/pixel';
 import { instagramExiste, pruebaUsada, trackLandingEvent } from '@/lib/analytics';
 import { pausarRegalo } from '@/lib/giftDiscount';
-import { BotonesCanal, FaltaUnToque, Flecha, IconoInstagram, IconoWeb, leerInstagram, leerWeb, type Canal } from '@/components/Empezar';
+import { BotonesCanal, FaltaUnToque, Flecha, IconoInstagram, IconoWeb, leerInstagram, leerWeb, soloWhatsApp, type Canal } from '@/components/Empezar';
 
 type Paso = 'inicio' | 'marca' | 'canal' | 'falta' | 'usada';
 
@@ -139,7 +139,7 @@ export default function TrialInline({ titulo, sub, abierto = false }: { titulo: 
   if (paso === 'canal' && marca) {
     return (
       <div className="flex w-full flex-col" data-testid="trial-inline-canal">
-        <p className="mb-3 text-[15px] font-semibold text-[#0D1522]">¿Dónde te enviamos los resultados?</p>
+        <p className="mb-3 text-[15px] font-semibold text-[#0D1522]">{soloWhatsApp() ? 'Un toque y te mandamos tu prueba' : '¿Dónde te enviamos los resultados?'}</p>
         <BotonesCanal marca={marca} web={web} origen="como_funciona" onElegido={elegido} compacto />
         <p className="mt-2.5 text-[12.5px] text-[#71717A]">
           {marca} · {web} ·{' '}

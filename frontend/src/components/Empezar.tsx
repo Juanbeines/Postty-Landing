@@ -144,12 +144,16 @@ export function LogoGoogle() {
 
 export type Canal = 'wa' | 'mail';
 
-/** Abierta desde Instagram, Facebook u otra red. Ahí Google no suele dejar
- *  entrar: 20 de 36 marcas que eligieron Mail se quedaron sin prueba, contra 1
- *  de 14 en un navegador común (13 al 18/12/2026). Por eso Celular va primero
- *  y grande, y Mail queda como segunda opción. */
-export function dentroDeUnaRed(): boolean {
-  return typeof navigator !== 'undefined' && inApp(navigator.userAgent || '') !== null;
+/** En el celular la prueba se recibe sólo por WhatsApp (Juan, 2026-12-20).
+ *  Casi todos llegan desde adentro de Instagram o Facebook, donde Google no
+ *  suele dejar entrar: del 13 al 19/12/2026, la prueba le llegó a 9 de las 30
+ *  marcas que eligieron Mail ahí, contra 52 de 69 por WhatsApp. En la compu
+ *  quedan los dos (Mail: 10 de 11). Quien viene de la app (?desde=app) ya
+ *  entró con Google en ese navegador: también conserva los dos. */
+export function soloWhatsApp(): boolean {
+  if (typeof navigator === 'undefined' || vieneDeLaApp()) return false;
+  const ua = navigator.userAgent || '';
+  return inApp(ua) !== null || /Mobi|Android|iPhone|iPad/i.test(ua);
 }
 
 function IconoWhatsApp({ lado = 40 }: { lado?: number }) {
@@ -194,7 +198,7 @@ export function FaltaUnToque({ canal, marca, web, grande = false }: {
   );
 }
 
-/** Los botones Celular y Mail del trial. Los usan /empezar y la caja de
+/** Los botones Celular y Mail del trial (en el celular, sólo WhatsApp). Los usan /empezar y la caja de
  *  «Cómo funciona», así los dos quedan iguales y llevan al mismo lugar. */
 export function BotonesCanal({ marca, web, origen, onHover, onElegido, compacto = false }: {
   marca: string;
@@ -206,12 +210,12 @@ export function BotonesCanal({ marca, web, origen, onHover, onElegido, compacto 
   compacto?: boolean;
 }) {
   const card = compacto ? { ...CARD, height: 96, borderTopLeftRadius: 20, borderBottomLeftRadius: 20, borderTopRightRadius: 20, borderBottomRightRadius: 20 } : CARD;
-  const red = dentroDeUnaRed();
+  const solo = soloWhatsApp();
   const eligioMail = () => { if (!vieneDeLaApp()) trackEvent('CompleteRegistration', { content_name: `${origen}_google`, content_category: 'trial_intent' }); trackLandingEvent('marca', { marca, ...(web ? { web } : {}), canal: 'mail' }); onElegido('mail'); };
   return (
-    <div className={red ? 'relative flex flex-col items-center gap-3' : `relative grid grid-cols-2 ${compacto ? 'gap-3' : 'gap-4'}`}>
+    <div className={solo ? 'relative' : `relative grid grid-cols-2 ${compacto ? 'gap-3' : 'gap-4'}`}>
       <motion.a
-        initial={IZQ}
+        initial={solo ? { ...IZQ, borderTopRightRadius: 34, borderBottomRightRadius: 34 } : IZQ}
         animate={card}
         transition={RESORTE}
         href={buildEmpezarWhatsAppUrl(marca, web)}
@@ -223,13 +227,9 @@ export function BotonesCanal({ marca, web, origen, onHover, onElegido, compacto 
         className={`flex w-full flex-col overflow-hidden items-center justify-center ${compacto ? 'gap-1.5' : 'gap-3'} backdrop-saturate-150 transition duration-300 ease-out hover:bg-white/65 hover:shadow-[0_16px_44px_rgba(13,21,34,0.16),inset_0_1px_0_rgba(255,255,255,0.95)] active:scale-[0.98] ${GLASS}`}
       >
         <span className="flex h-10 w-10 items-center justify-center"><IconoWhatsApp /></span>
-        <span className="text-[16px] font-semibold">Celular</span>
+        <span className="text-[16px] font-semibold">{solo ? 'Recibirla por WhatsApp' : 'Celular'}</span>
       </motion.a>
-      {red ? (
-        <a href={urlDeEntrada(marca, web)} data-testid={`${origen}-google`} onClick={eligioMail} className="py-1 text-[13.5px] text-[#52525B] underline underline-offset-2">
-          Prefiero por mail
-        </a>
-      ) : (
+      {!solo && (
       <motion.a
         initial={DER}
         animate={card}
@@ -308,14 +308,14 @@ export default function Empezar() {
           {!marca ? (
             <>Probá <span className="font-heading font-extrabold tracking-[-0.08em] text-[#0D1522] mr-[0.14em]">Postty</span> gratis con tu marca</>
           ) : (
-            <>Elegí dónde te enviamos los resultados</>
+            <>{soloWhatsApp() ? 'Un toque y te mandamos tu prueba' : 'Elegí dónde te enviamos los resultados'}</>
           )}
         </h1>
         <div className="relative">
           {/* El pulpo asomado sobre la barra, como en el chat de la app. */}
           <div
             className="pointer-events-none absolute -top-[76px] h-[76px] w-[172px] -translate-x-1/2 overflow-hidden transition-[left] duration-500 ease-out"
-            style={{ left: !marca || dentroDeUnaRed() ? '50%' : pulpo === 'wa' ? 'calc(25% - 4px)' : 'calc(75% + 4px)' }}
+            style={{ left: !marca || soloWhatsApp() ? '50%' : pulpo === 'wa' ? 'calc(25% - 4px)' : 'calc(75% + 4px)' }}
           >
             <img src="/mascot.png" alt="" width={172} height={172} className="h-[172px] w-[172px] object-contain" />
           </div>
