@@ -409,19 +409,19 @@ export default function Empezar() {
         </div>
       </div>
       )}
-      {/* [iniciar-sesion] Para quien ya tiene cuenta: la app deja elegirla
-          (caso Dario, 2026-12-20: entró una vez con otra cuenta y volvía
-          siempre acá). */}
-      <p className="absolute inset-x-0 bottom-6 z-10 px-5 text-center text-[13.5px] text-[#52525B]">
-        ¿Ya tenés cuenta?{' '}
+      {/* [iniciar-sesion] Para quien ya tiene cuenta, abajo de todo y
+          centrado (Juan, 2026-12-20). La app deja elegir la cuenta: caso
+          Dario, que entró una vez con otra y volvía siempre acá. */}
+      <div className="absolute inset-x-0 bottom-6 z-10 flex items-center justify-center gap-3 px-5 text-[13.5px] text-[#52525B]">
+        <span>¿Ya tenés cuenta?</span>
         <a
           href={INICIAR_SESION_URL}
           data-testid="empezar-iniciar-sesion"
-          className="font-medium text-[#0D1522] underline underline-offset-2"
+          className="inline-flex h-10 items-center justify-center rounded-full border border-white/80 bg-white/70 px-6 text-[14px] font-semibold text-[#0D1522] shadow-[0_6px_18px_rgba(13,21,34,0.10),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md transition hover:bg-white active:scale-95"
         >
           Iniciar sesión
         </a>
-      </p>
+      </div>
     </main>
   );
 }
