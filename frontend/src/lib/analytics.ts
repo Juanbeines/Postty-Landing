@@ -109,7 +109,8 @@ export function flush(): void {
 
 /* ── De dónde viene ── */
 
-function inApp(ua: string): string | null {
+/** La app desde la que se abrió la página (su navegador interno), o null. */
+export function inApp(ua: string): string | null {
   if (/Instagram/i.test(ua)) return 'instagram';
   if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'facebook';
   if (/musical_ly|BytedanceWebview|TikTok/i.test(ua)) return 'tiktok';
