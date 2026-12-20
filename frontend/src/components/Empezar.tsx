@@ -19,6 +19,7 @@ import { appendTtclidToUrl } from '@/lib/tiktok';
 import StudioBackdrop from '@/components/StudioBackdrop';
 import { motion } from 'framer-motion';
 import { buildEmpezarWhatsAppUrl } from '@/lib/whatsapp';
+import { INICIAR_SESION_URL } from '@/lib/iniciarSesion';
 
 const APP_URL = 'https://app.posttyai.com/';
 const HANDLE = /^[A-Za-z0-9._]{1,30}$/;
@@ -408,6 +409,19 @@ export default function Empezar() {
         </div>
       </div>
       )}
+      {/* [iniciar-sesion] Para quien ya tiene cuenta: la app deja elegirla
+          (caso Dario, 2026-12-20: entró una vez con otra cuenta y volvía
+          siempre acá). */}
+      <p className="absolute inset-x-0 bottom-6 z-10 px-5 text-center text-[13.5px] text-[#52525B]">
+        ¿Ya tenés cuenta?{' '}
+        <a
+          href={INICIAR_SESION_URL}
+          data-testid="empezar-iniciar-sesion"
+          className="font-medium text-[#0D1522] underline underline-offset-2"
+        >
+          Iniciar sesión
+        </a>
+      </p>
     </main>
   );
 }
