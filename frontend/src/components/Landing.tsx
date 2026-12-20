@@ -22,6 +22,7 @@ import Facturas from "@/components/Facturas";
 import AppsBento from "@/components/AppsBento";
 import Pie from "@/components/Pie";
 import { EMPEZAR_URL, trackEvent, useAppUrl, useCheckoutUrl } from "@/lib/pixel";
+import { INICIAR_SESION_URL } from "@/lib/iniciarSesion";
 import { onGiftJustClosed, useGiftDiscount } from "@/lib/giftDiscount";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useCopy, useLocale } from "@/i18n/locale";
@@ -1443,7 +1444,9 @@ const PAGE_COPY = {
 export default function Landing() {
   const locale = useLocale();
   const t = useCopy(PAGE_COPY);
-  const appUrl = useAppUrl();
+  // [iniciar-sesion] Deja elegir la cuenta: con una sesión sin plan abierta,
+  // la app ya no lo devuelve a la prueba.
+  const appUrl = useAppUrl(INICIAR_SESION_URL);
   const faqItems = FAQ[locale];
   const [scrolled, setScrolled] = useState(false);
   const [legalModal, setLegalModal] = useState<"tyc" | "privacy" | null>(null);
