@@ -30,6 +30,7 @@ import {
   LayersThree01,
   Minus,
   Plus,
+  Users01,
   Rocket02,
   VideoRecorder as VideoIcon,
 } from "@untitledui/icons";
@@ -73,6 +74,14 @@ const FLEX = {
   agencia: { fijo: 0, porMarca: 120000, porCredito: 260 },
 } as const;
 
+/** Cada persona más de las incluidas (Juan, 2026-12-22). */
+const PERSONA_EXTRA = 29999;
+
+/** Las personas que trae la Flex sin costo: Empresa 3; Agencia 1 por marca, mínimo 2. */
+export function personasIncluidas(segmento: SegmentoEquipo, marcas: number): number {
+  return segmento === "agencia" ? Math.max(2, marcas) : 3;
+}
+
 const creditosPorVideo = (segundos: number) => segundos * CREDITOS_SEGUNDO_VIDEO;
 const VIDEO_10S = creditosPorVideo(VIDEO_REFERENCIA_S);
 
@@ -92,6 +101,12 @@ interface Pedido {
   carruseles: number;
   videos: number;
   duracion: number;
+  /** null = las incluidas (sigue a las marcas hasta que la persona lo toque). */
+  personas: number | null;
+}
+
+function personasDe(segmento: SegmentoEquipo, p: Pedido): number {
+  return p.personas ?? personasIncluidas(segmento, p.marcas);
 }
 
 export function creditosDelPedido(p: Pedido): number {
@@ -105,7 +120,8 @@ export function creditosDelPedido(p: Pedido): number {
 export function precioFlex(segmento: SegmentoEquipo, p: Pedido): number {
   const f = FLEX[segmento];
   const marcas = segmento === "agencia" ? Math.max(1, p.marcas) : 1;
-  const bruto = f.fijo + f.porMarca * marcas + creditosDelPedido(p) * f.porCredito;
+  const extra = Math.max(0, personasDe(segmento, p) - personasIncluidas(segmento, marcas));
+  const bruto = f.fijo + f.porMarca * marcas + creditosDelPedido(p) * f.porCredito + extra * PERSONA_EXTRA;
   return Math.round(bruto / 1000) * 1000;
 }
 
@@ -149,7 +165,7 @@ const COPY = {
       precio: "A tu medida",
       blurb: "Elegís cuánto contenido necesitás por mes y ves el precio al instante",
       abrir: "Armá el tuyo",
-      puntos: ["Posts, carruseles y videos", "La duración de cada video", "Pagás sólo lo que usás"],
+      puntos: ["Posts, carruseles y videos", "La duración de cada video", "Las personas de tu equipo", "Pagás sólo lo que usás"],
       titulo: "Armá tu plan",
       volver: "Volver",
       marcas: "Marcas",
@@ -160,9 +176,9 @@ const COPY = {
       duracion: (s: number) => `Cada video dura ${s} segundos`,
       porMes: "Por mes",
       porMesAgencia: "Por mes, entre todas las marcas",
-      resumen: (c: string, personas: string) => `${c} créditos por mes · ${personas}`,
-      personasEmpresa: "hasta 3 personas",
-      personasAgencia: (n: number) => `hasta ${n} personas`,
+      personas: "Personas",
+      incluidas: (n: number, precio: string) => `${n} incluidas, cada una más suma ${precio}`,
+      resumen: (c: string, n: number) => `${c} créditos por mes · ${n} ${n === 1 ? "persona" : "personas"}`,
       conviene: (plan: string, precio: string) => `Con esto te conviene ${plan}: ${precio} por mes.`,
     },
   },
@@ -203,7 +219,7 @@ const COPY = {
       precio: "Made to fit",
       blurb: "Choose how much content you need a month and see the price instantly",
       abrir: "Build your own",
-      puntos: ["Posts, carousels and videos", "The length of each video", "Pay only for what you use"],
+      puntos: ["Posts, carousels and videos", "The length of each video", "Your team members", "Pay only for what you use"],
       titulo: "Build your plan",
       volver: "Back",
       marcas: "Brands",
@@ -214,9 +230,9 @@ const COPY = {
       duracion: (s: number) => `Each video lasts ${s} seconds`,
       porMes: "Per month",
       porMesAgencia: "Per month, across all brands",
-      resumen: (c: string, personas: string) => `${c} credits a month · ${personas}`,
-      personasEmpresa: "up to 3 people",
-      personasAgencia: (n: number) => `up to ${n} people`,
+      personas: "People",
+      incluidas: (n: number, precio: string) => `${n} included, each extra adds ${precio}`,
+      resumen: (c: string, n: number) => `${c} credits a month · ${n} ${n === 1 ? "person" : "people"}`,
       conviene: (plan: string, precio: string) => `For this, ${plan} is the better deal: ${precio} a month.`,
     },
   },
@@ -497,8 +513,8 @@ function Contador({
 }
 
 const PEDIDO_INICIAL: Record<SegmentoEquipo, Pedido> = {
-  empresa: { marcas: 1, posts: 12, carruseles: 4, videos: 8, duracion: 15 },
-  agencia: { marcas: 3, posts: 36, carruseles: 12, videos: 24, duracion: 15 },
+  empresa: { marcas: 1, posts: 12, carruseles: 4, videos: 8, duracion: 15, personas: null },
+  agencia: { marcas: 3, posts: 36, carruseles: 12, videos: 24, duracion: 15, personas: null },
 };
 
 function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolver: () => void }) {
@@ -509,10 +525,16 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
 
   const creditos = creditosDelPedido(p);
   const precio = precioFlex(segmento, p);
-  const personas =
-    segmento === "agencia" ? t.flex.personasAgencia(Math.max(2, p.marcas)) : t.flex.personasEmpresa;
+  const incluidas = personasIncluidas(segmento, p.marcas);
+  const personas = personasDe(segmento, p);
   const conviene = PLANES[segmento]
-    .filter((plan) => creditos <= plan.creditos && (segmento !== "agencia" || p.marcas <= plan.marcas) && plan.precio < precio)
+    .filter(
+      (plan) =>
+        creditos <= plan.creditos &&
+        personas <= plan.personas &&
+        (segmento !== "agencia" || p.marcas <= plan.marcas) &&
+        plan.precio < precio,
+    )
     .sort((a, b) => a.precio - b.precio)[0];
 
   return (
@@ -539,6 +561,15 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
         {segmento === "agencia" && (
           <Contador icono={Building07} label={t.flex.marcas} valor={p.marcas} min={1} max={50} onChange={set("marcas")} />
         )}
+        <Contador
+          icono={Users01}
+          label={t.flex.personas}
+          sub={t.flex.incluidas(incluidas, f.precio(PERSONA_EXTRA))}
+          valor={personas}
+          min={1}
+          max={100}
+          onChange={set("personas")}
+        />
         <Contador icono={ImageIcon} label={t.flex.posts} valor={p.posts} min={0} max={300} onChange={set("posts")} />
         <Contador
           icono={LayersThree01}
