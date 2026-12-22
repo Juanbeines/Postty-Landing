@@ -21,6 +21,7 @@ import Cierre from "@/components/Cierre";
 import Facturas from "@/components/Facturas";
 import AppsBento from "@/components/AppsBento";
 import Pie from "@/components/Pie";
+import { PlanesEquipo, SegmentoSelector, type Segmento } from "@/components/PlanesEquipo";
 import { EMPEZAR_URL, trackEvent, useCheckoutUrl } from "@/lib/pixel";
 import { onGiftJustClosed, useGiftDiscount } from "@/lib/giftDiscount";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -735,6 +736,9 @@ function PricingSection() {
   const locale = useLocale();
   const [hoveredCard, setHoveredCard] = useState<"starter" | "basic" | "pro" | null>("basic");
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  // [precios por cliente] Emprendedor muestra las tarjetas de siempre; Empresa
+  // y Agencia, las de PlanesEquipo (Basic, Pro y la Flex calculadora).
+  const [segmento, setSegmento] = useState<Segmento>("emprendedor");
   // Whether the user already claimed their gift via the GiftOverlay.
   // Cards only show their OFF pill + strikethrough when this is true;
   // otherwise they render the plain list price.
@@ -842,17 +846,27 @@ function PricingSection() {
           <p className="mx-auto mt-3 max-w-[60ch] text-center text-sm text-[#0D1522]/60">{t.currencyNote}</p>
         )}
 
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, delay: 0.05 }}
+          className="mt-8"
+        >
+          <SegmentoSelector value={segmento} onChange={setSegmento} />
+        </motion.div>
+
         {/* Billing toggle — single pill container holding both options.
             A white-glass thumb slides between them using framer-motion's
             shared layoutId, so toggling looks like an iOS segmented control.
             Not rendered where there are no yearly prices. */}
-        {t.yearlyAvailable && (
+        {t.yearlyAvailable && segmento === "emprendedor" && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="mt-8 flex justify-center"
+          className="mt-5 flex justify-center"
         >
           <div className="inline-flex items-center rounded-full bg-[#0D1522]/[0.05] p-1">
             {(["monthly", "yearly"] as const).map((option) => {
@@ -894,6 +908,9 @@ function PricingSection() {
             reordering. Grid uses items-start so per-card lg:mt-X offsets stagger
             vertically: Gratis + Pro sit lower, Basic sits above them so it reads
             as the recommended plan without needing a "Recommended" tag. */}
+        {segmento !== "emprendedor" ? (
+          <PlanesEquipo segmento={segmento} />
+        ) : (
         <div className="relative mx-auto mt-16 grid items-start gap-[1.5rem] lg:max-w-[1200px] lg:grid-cols-3">
           {/* ── Starter (Gratis) Card ─────────────────────────────────────
               Free tier, glass-on-light, neutral palette. */}
@@ -1227,6 +1244,7 @@ function PricingSection() {
             </motion.div>
           </div>
         </div>
+        )}
 
         {/* Plan-picker escape hatch — glass pill, same language as the
             header circles. Goes to the business WhatsApp. */}
