@@ -105,8 +105,11 @@ interface Pedido {
   personas: number | null;
 }
 
+/** Nunca menos que las incluidas (Juan, 2026-12-22): si el plan ya trae 4, el
+ *  mínimo es 4, también cuando se suman marcas después de tocar personas. */
 function personasDe(segmento: SegmentoEquipo, p: Pedido): number {
-  return p.personas ?? personasIncluidas(segmento, p.marcas);
+  const incluidas = personasIncluidas(segmento, p.marcas);
+  return Math.max(incluidas, p.personas ?? incluidas);
 }
 
 export function creditosDelPedido(p: Pedido): number {
@@ -512,6 +515,52 @@ function Contador({
   );
 }
 
+/** Deslizador de vidrio: carril glass y la parte recorrida en el degradé azul
+ *  de la marca. El input nativo queda encima, invisible, para el mouse, el
+ *  dedo y el teclado. */
+function Deslizador({
+  valor,
+  min,
+  max,
+  step,
+  onChange,
+  label,
+}: {
+  valor: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (v: number) => void;
+  label: string;
+}) {
+  const pct = (valor - min) / (max - min);
+  // El centro del pulgar va de 10px a (ancho - 10px), igual que el nativo.
+  const posicion = `calc(10px + (100% - 20px) * ${pct})`;
+  return (
+    <div className="relative mt-2 h-6">
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={valor}
+        onChange={(e) => onChange(Number(e.target.value))}
+        aria-label={label}
+        className="peer absolute inset-0 z-20 h-full w-full cursor-pointer opacity-0"
+      />
+      <div className="pointer-events-none absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#1881F1]/[0.07] to-white/70 shadow-[inset_0_1px_3px_rgba(13,21,34,0.16),0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md backdrop-saturate-150" />
+      <div
+        className="pointer-events-none absolute left-0 top-1/2 h-2.5 -translate-y-1/2 rounded-full shadow-[0_2px_10px_rgba(24,129,241,0.35)]"
+        style={{ width: posicion, background: "linear-gradient(90deg, #1881F1, #49D3F8)" }}
+      />
+      <div
+        className="pointer-events-none absolute top-1/2 z-10 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/90 bg-white/75 shadow-[0_4px_14px_rgba(13,21,34,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl backdrop-saturate-150 transition-shadow peer-focus-visible:shadow-[0_0_0_3px_rgba(24,129,241,0.35),0_4px_14px_rgba(13,21,34,0.18)]"
+        style={{ left: posicion }}
+      />
+    </div>
+  );
+}
+
 const PEDIDO_INICIAL: Record<SegmentoEquipo, Pedido> = {
   empresa: { marcas: 1, posts: 12, carruseles: 4, videos: 8, duracion: 15, personas: null },
   agencia: { marcas: 3, posts: 36, carruseles: 12, videos: 24, duracion: 15, personas: null },
@@ -566,7 +615,7 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
           label={t.flex.personas}
           sub={t.flex.incluidas(incluidas, f.precio(PERSONA_EXTRA))}
           valor={personas}
-          min={1}
+          min={incluidas}
           max={100}
           onChange={set("personas")}
         />
@@ -584,15 +633,13 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
           <Contador icono={VideoIcon} label={t.flex.videos} valor={p.videos} min={0} max={150} onChange={set("videos")} />
           <div className="pb-2.5 pl-[2.6rem]">
             <p className="text-[0.72rem] font-medium text-[#0D1522]/65">{t.flex.duracion(p.duracion)}</p>
-            <input
-              type="range"
+            <Deslizador
+              valor={p.duracion}
               min={5}
               max={90}
               step={5}
-              value={p.duracion}
-              onChange={(e) => set("duracion")(Number(e.target.value))}
-              aria-label={t.flex.duracion(p.duracion)}
-              className="mt-1.5 h-1.5 w-full cursor-pointer accent-[#1881F1]"
+              onChange={set("duracion")}
+              label={t.flex.duracion(p.duracion)}
             />
           </div>
         </div>
