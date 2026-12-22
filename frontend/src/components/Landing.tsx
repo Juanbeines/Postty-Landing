@@ -175,7 +175,7 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "¿Cuántas imágenes y videos puedo hacer por mes?",
-    a: "Basic incluye 300 créditos por mes: por ejemplo, 10 videos de 10 segundos más 25 imágenes. Pro incluye 650 créditos: por ejemplo, 24 videos de 10 segundos más 42 imágenes, y suma los modelos Pro de IA para video. Es una combinación de referencia, no un límite fijo: los créditos son tuyos y los repartís como te sirva. En Basic podés usarlos todos en 15 videos o en 75 imágenes; en Pro, en 32 videos o en 160 imágenes.",
+    a: "Basic incluye 300 créditos por mes: por ejemplo, 9 videos de 10 segundos más 7 imágenes. Pro incluye 650 créditos: por ejemplo, 20 videos de 10 segundos más 12 imágenes, y suma los modelos Pro de IA para video. Es una combinación de referencia, no un límite fijo: los créditos son tuyos y los repartís como te sirva. En Basic podés usarlos todos en 10 videos o en 75 imágenes; en Pro, en 21 videos o en 162 imágenes.",
   },
 ], en: [
   {
@@ -196,7 +196,7 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "How many images and videos can I make per month?",
-    a: "Basic includes 300 credits a month: for example, 10 videos of 10 seconds plus 25 images. Pro includes 650 credits: for example, 24 videos of 10 seconds plus 42 images, and adds the Pro AI video models. That's a reference mix, not a fixed limit: the credits are yours to split however works for you. On Basic you can spend them all on 15 videos or on 75 images; on Pro, on 32 videos or on 160 images.",
+    a: "Basic includes 300 credits a month: for example, 9 videos of 10 seconds plus 7 images. Pro includes 650 credits: for example, 20 videos of 10 seconds plus 12 images, and adds the Pro AI video models. That's a reference mix, not a fixed limit: the credits are yours to split however works for you. On Basic you can spend them all on 10 videos or on 75 images; on Pro, on 21 videos or on 162 images.",
   },
 ] };
 
@@ -642,10 +642,10 @@ const PRICING_COPY = {
          (TermsContent §4.2/§4.3) still declare the older allowances. */
       credits: {
         total: "300 créditos por mes, que equivalen a:",
-        videos: "10 videos",
+        videos: "9 videos",
         videosSub: "de 10 segundos cada uno",
-        images: "25 imágenes",
-        mix: "Combinalos como quieras: 15 videos o 75 imágenes.",
+        images: "7 imágenes",
+        mix: "Combinalos como quieras: 10 videos o 75 imágenes.",
       },
       features: [
         "Publicación automática en Instagram y Meta",
@@ -664,10 +664,10 @@ const PRICING_COPY = {
       cta: "Convertirme en Pro",
       credits: {
         total: "650 créditos por mes, que equivalen a:",
-        videos: "24 videos",
+        videos: "20 videos",
         videosSub: "de 10 segundos cada uno",
-        images: "42 imágenes",
-        mix: "Combinalos como quieras: 32 videos o 160 imágenes.",
+        images: "12 imágenes",
+        mix: "Combinalos como quieras: 21 videos o 162 imágenes.",
       },
       /* Pro reads as a delta on top of Basic (see `plus`), so it only
          carries what Basic does not. */
@@ -700,10 +700,10 @@ const PRICING_COPY = {
       cta: "Get started",
       credits: {
         total: "300 credits a month, enough for:",
-        videos: "10 videos",
+        videos: "9 videos",
         videosSub: "10 seconds each",
-        images: "25 images",
-        mix: "Mix them however you like: 15 videos or 75 images.",
+        images: "7 images",
+        mix: "Mix them however you like: 10 videos or 75 images.",
       },
       features: [
         "Auto-publishing to Instagram and Meta",
@@ -720,10 +720,10 @@ const PRICING_COPY = {
       cta: "Go Pro",
       credits: {
         total: "650 credits a month, enough for:",
-        videos: "24 videos",
+        videos: "20 videos",
         videosSub: "10 seconds each",
-        images: "42 images",
-        mix: "Mix them however you like: 32 videos or 160 images.",
+        images: "12 images",
+        mix: "Mix them however you like: 21 videos or 162 images.",
       },
       plus: "Everything in Basic, plus:",
       features: ["Pro AI video models", "Unlimited image editing", "Priority support"],
@@ -733,14 +733,14 @@ const PRICING_COPY = {
   },
 };
 
-function PricingSection() {
+function PricingSection({ segmento, setSegmento }: { segmento: Segmento; setSegmento: (s: Segmento) => void }) {
   const t = useCopy(PRICING_COPY);
   const locale = useLocale();
   const [hoveredCard, setHoveredCard] = useState<"starter" | "basic" | "pro" | null>("basic");
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   // [precios por cliente] Emprendedor muestra las tarjetas de siempre; Empresa
-  // y Agencia, las de PlanesEquipo (Basic, Pro y la Flex calculadora).
-  const [segmento, setSegmento] = useState<Segmento>("emprendedor");
+  // y Agencia, las de PlanesEquipo (Basic, Pro y la Flex calculadora). El
+  // segmento vive en Landing: las facturas de abajo también lo siguen.
   // Whether the user already claimed their gift via the GiftOverlay.
   // Cards only show their OFF pill + strikethrough when this is true;
   // otherwise they render the plain list price.
@@ -1467,6 +1467,8 @@ export default function Landing() {
   // prueba; ahí, abajo de todo, está el botón para quien ya tiene cuenta.
   const appUrl = EMPEZAR_URL;
   const faqItems = FAQ[locale];
+  // [precios por cliente] Lo elige el selector de precios y lo leen las facturas.
+  const [segmento, setSegmento] = useState<Segmento>("emprendedor");
   const [scrolled, setScrolled] = useState(false);
   const [legalModal, setLegalModal] = useState<"tyc" | "privacy" | null>(null);
   const [isMobile, setIsMobile] = useState<boolean | null>(null);
@@ -1691,12 +1693,12 @@ export default function Landing() {
       <AppsBento />
 
       {/* ── Pricing ── */}
-      <PricingSection />
+      <PricingSection segmento={segmento} setSegmento={setSegmento} />
 
       {/* ── Compará las facturas ──
           Replaced "Hecho para marcas que ya venden" (archived at
           _extras/BusinessCloud.tsx). */}
-      <Facturas />
+      <Facturas segmento={segmento} />
 
       {/* ── Tu equipo / ¿Por qué Postty? ──
           One white glass card per person: framed photo on top (name + role

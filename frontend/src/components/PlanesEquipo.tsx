@@ -43,8 +43,8 @@ type IconType = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
 /* ── Los números (una sola fuente para tarjetas y calculadora) ───────────── */
 
 const CREDITOS_IMAGEN = 4;
-/** Segundo de video (Juan, 2026-12-22: priorizar cantidad; el video queda barato en créditos). */
-const CREDITOS_SEGUNDO_VIDEO = 2;
+/** Segundo de video con Happy Wan a 720p: lo mismo que cobra la app (Juan, 2026-12-22). */
+const CREDITOS_SEGUNDO_VIDEO = 3;
 const CARDS_POR_CARRUSEL = 5;
 const VIDEO_REFERENCIA_S = 10;
 
@@ -54,20 +54,20 @@ interface Plan {
   creditos: number;
   marcas: number;
   personas: number;
-  /** La mezcla de referencia: videos de 10 s + imágenes (suma los créditos). Va cargada a
-   *  video: es lo que más valora la gente (Juan, 2026-12-22). */
+  /** La mezcla de referencia: videos de 10 s + imágenes. Va cargada a video (~90 % de los
+   *  créditos): todos quieren video y hay que mostrar que entran muchos (Juan, 2026-12-22). */
   mezclaVideos: number;
 }
 
 const PLANES: Record<SegmentoEquipo, [Plan, Plan]> = {
   empresa: [
-    { id: "basic", precio: 399999, creditos: 1000, marcas: 1, personas: 3, mezclaVideos: 40 },
-    { id: "pro", precio: 749999, creditos: 2500, marcas: 1, personas: 8, mezclaVideos: 100 },
+    { id: "basic", precio: 399999, creditos: 1000, marcas: 1, personas: 3, mezclaVideos: 30 },
+    { id: "pro", precio: 749999, creditos: 2500, marcas: 1, personas: 8, mezclaVideos: 80 },
   ],
   agencia: [
-    { id: "basic", precio: 999999, creditos: 2000, marcas: 5, personas: 5, mezclaVideos: 80 },
+    { id: "basic", precio: 999999, creditos: 2000, marcas: 5, personas: 5, mezclaVideos: 60 },
     // Más marcas y créditos que la Basic por el mismo escalón: por marca sale más barato.
-    { id: "pro", precio: 2499999, creditos: 6000, marcas: 15, personas: 12, mezclaVideos: 240 },
+    { id: "pro", precio: 2499999, creditos: 6000, marcas: 15, personas: 12, mezclaVideos: 180 },
   ],
 };
 
@@ -89,7 +89,7 @@ const creditosPorVideo = (segundos: number) => segundos * CREDITOS_SEGUNDO_VIDEO
 const VIDEO_10S = creditosPorVideo(VIDEO_REFERENCIA_S);
 
 function mezclaDe(plan: Plan) {
-  const imagenes = (plan.creditos - plan.mezclaVideos * VIDEO_10S) / CREDITOS_IMAGEN;
+  const imagenes = Math.floor((plan.creditos - plan.mezclaVideos * VIDEO_10S) / CREDITOS_IMAGEN);
   return {
     videos: plan.mezclaVideos,
     imagenes,
