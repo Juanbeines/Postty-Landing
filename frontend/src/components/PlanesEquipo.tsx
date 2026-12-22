@@ -9,12 +9,15 @@
  * se da vuelta y se vuelve la calculadora: posts, carruseles y videos con su
  * duración (y cuántas marcas, en Agencia), con el precio por mes al toque.
  *
- * Los créditos son los de la app: una imagen = 4, un segundo de video = 2 (lo
- * que la landing promete desde el 16/12), un carrusel = 5 imágenes.
+ * Los créditos son los de la app: una imagen = 4, un segundo de video = 3, un
+ * carrusel = 5 imágenes.
  *
- * Estos planes todavía no se cobran solos en la app: el botón lleva a la agenda
- * de demos (#agenda). Ningún botón de acá dispara eventos del píxel (CLAUDE.md:
- * la medición no se toca como efecto secundario).
+ * «Empezar ahora» lleva a la app con el plan (`?plan=empresa-basic`, …,
+ * `agencia-flex&marcas=&creditos=&personas=`): la app abre el pago de Mercado
+ * Pago apenas la persona entra con Google, y el precio lo calcula el server con
+ * las mismas reglas que esta página (`backend/equipo/planes.py`). Ningún botón
+ * de acá dispara eventos del píxel (CLAUDE.md: la medición no se toca como
+ * efecto secundario).
  */
 
 import { AnimatePresence, motion } from "framer-motion";
@@ -24,7 +27,6 @@ import {
   ArrowLeft,
   Briefcase02,
   Building07,
-  CalendarCheck01,
   Calculator,
   Image01 as ImageIcon,
   LayersThree01,
@@ -32,9 +34,19 @@ import {
   Plus,
   Users01,
   Rocket02,
+  ShoppingCart01,
   VideoRecorder as VideoIcon,
 } from "@untitledui/icons";
 import { useCopy, useLocale } from "@/i18n/locale";
+import { useAppUrl } from "@/lib/pixel";
+
+const APP = "https://app.posttyai.com";
+
+/** El botón de un plan de equipo lleva a la app, que abre el pago de Mercado
+ *  Pago apenas la persona entra con Google (el precio lo calcula el server). */
+function useCompraEquipoUrl(segmento: SegmentoEquipo, nivel: "basic" | "pro" | "flex", extra = ""): string {
+  return useAppUrl(`${APP}/?plan=${segmento}-${nivel}&period=monthly&flow=trial${extra}`);
+}
 
 export type Segmento = "emprendedor" | "empresa" | "agencia";
 type SegmentoEquipo = Exclude<Segmento, "emprendedor">;
@@ -142,6 +154,7 @@ const COPY = {
     },
     perMonth: "/mes",
     demo: "Agendá una demo",
+    empezar: "Empezar ahora",
     plan: { basic: "Basic", pro: "Pro", flex: "Flex" },
     blurb: {
       empresa: {
@@ -198,6 +211,7 @@ const COPY = {
     },
     perMonth: "ARS/mo",
     demo: "Book a demo",
+    empezar: "Get started",
     plan: { basic: "Basic", pro: "Pro", flex: "Flex" },
     blurb: {
       empresa: {
@@ -425,6 +439,7 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
   const t = useCopy(COPY);
   const f = useFormato();
   const vivo = plan.id === "basic";
+  const compraUrl = useCompraEquipoUrl(segmento, plan.id);
   const features =
     plan.id === "basic"
       ? [t.marcas(plan.marcas), t.personas(plan.personas, segmento), ...t.featuresBase[segmento]]
@@ -467,7 +482,7 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
           {t.blurb[segmento][plan.id]}
         </p>
         <a
-          href="#agenda"
+          href={compraUrl}
           className={
             vivo
               ? "mt-6 block w-full rounded-full py-[0.66rem] text-center text-[0.78rem] font-semibold text-[#0D1522] transition hover:shadow-lg hover:brightness-105"
@@ -475,7 +490,7 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
           }
           style={vivo ? { background: "linear-gradient(135deg, #b5ff00, #eeff64)" } : undefined}
         >
-          {t.demo}
+          {t.empezar}
         </a>
         <BloqueCreditos plan={plan} vivo={vivo} />
         <ListaFeatures
@@ -594,6 +609,11 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
   const precio = precioFlex(segmento, p);
   const incluidas = personasIncluidas(segmento, p.marcas);
   const personas = personasDe(segmento, p);
+  const compraUrl = useCompraEquipoUrl(
+    segmento,
+    "flex",
+    `${segmento === "agencia" ? `&marcas=${p.marcas}` : ""}&creditos=${creditos}&personas=${personas}`,
+  );
   const conviene = PLANES[segmento]
     .filter(
       (plan) =>
@@ -693,11 +713,12 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
       </div>
 
       <a
-        href="#agenda"
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#0D1522] py-[0.7rem] text-center text-[0.8rem] font-semibold text-white transition hover:bg-[#0D1522]/90"
+        href={creditos > 0 ? compraUrl : undefined}
+        aria-disabled={creditos <= 0}
+        className={`mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#0D1522] py-[0.7rem] text-center text-[0.8rem] font-semibold text-white transition hover:bg-[#0D1522]/90 ${creditos > 0 ? "" : "pointer-events-none opacity-40"}`}
       >
-        <CalendarCheck01 className="size-4" />
-        {t.demo}
+        <ShoppingCart01 className="size-4" />
+        {t.empezar}
       </a>
     </div>
   );
