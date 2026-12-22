@@ -616,7 +616,8 @@ const PRICING_COPY = {
     yearly: "Anual",
     perMonth: "/mes",
     currencyNote: "",
-    yearlyAvailable: true,
+    // [Juan 2026-12-22] Sin selector mensual/anual: nadie lo tocaba.
+    yearlyAvailable: false,
     free: {
       name: "Gratis",
       price: "$0.00",
@@ -682,7 +683,8 @@ const PRICING_COPY = {
     yearly: "Yearly",
     perMonth: "ARS/mo",
     currencyNote: "Prices in Argentine pesos (ARS), charged through Mercado Pago.",
-    yearlyAvailable: true,
+    // [Juan 2026-12-22] Sin selector mensual/anual: nadie lo tocaba.
+    yearlyAvailable: false,
     free: {
       name: "Free",
       price: "$0.00",
