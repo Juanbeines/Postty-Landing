@@ -25,8 +25,8 @@ const PLANS: Bloque = {
   cabeza: ["Plan", "Price", "What you get"],
   filas: [
     ["Trial", "Free, no card", "One post, one carousel and one video made with your real brand"],
-    ["Basic", `${B} per month`, "300 credits: for example, ten 10-second videos and 25 images"],
-    ["Pro", `${P} per month`, "650 credits: for example, twenty-four 10-second videos and 42 images, plus Pro video models"],
+    ["Basic", `${B} per month`, "300 credits: for example, five 10-second videos and 25 images"],
+    ["Pro", `${P} per month`, "650 credits: for example, twelve 10-second videos and 42 images, plus Pro video models"],
   ],
   nota: "List prices in Argentine pesos, December 2026. Paid through Mercado Pago. Ad spend is separate and goes straight to Meta or Google.",
 };

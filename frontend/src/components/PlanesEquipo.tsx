@@ -43,7 +43,8 @@ type IconType = ComponentType<SVGProps<SVGSVGElement> & { className?: string }>;
 /* ── Los números (una sola fuente para tarjetas y calculadora) ───────────── */
 
 const CREDITOS_IMAGEN = 4;
-const CREDITOS_SEGUNDO_VIDEO = 2;
+/** Segundo de video con Happy Wan a 720p (Juan, 2026-12-22: video con 70 % de margen). */
+const CREDITOS_SEGUNDO_VIDEO = 4;
 const CARDS_POR_CARRUSEL = 5;
 const VIDEO_REFERENCIA_S = 10;
 
@@ -59,12 +60,13 @@ interface Plan {
 
 const PLANES: Record<SegmentoEquipo, [Plan, Plan]> = {
   empresa: [
-    { id: "basic", precio: 399999, creditos: 1000, marcas: 1, personas: 3, mezclaVideos: 25 },
-    { id: "pro", precio: 749999, creditos: 2500, marcas: 1, personas: 8, mezclaVideos: 60 },
+    { id: "basic", precio: 399999, creditos: 1000, marcas: 1, personas: 3, mezclaVideos: 12 },
+    { id: "pro", precio: 749999, creditos: 2500, marcas: 1, personas: 8, mezclaVideos: 30 },
   ],
   agencia: [
-    { id: "basic", precio: 999999, creditos: 2000, marcas: 5, personas: 5, mezclaVideos: 50 },
-    { id: "pro", precio: 2499999, creditos: 5000, marcas: 12, personas: 12, mezclaVideos: 125 },
+    { id: "basic", precio: 999999, creditos: 2000, marcas: 5, personas: 5, mezclaVideos: 25 },
+    // Más marcas y créditos que la Basic por el mismo escalón: por marca sale más barato.
+    { id: "pro", precio: 2499999, creditos: 6000, marcas: 15, personas: 12, mezclaVideos: 75 },
   ],
 };
 
@@ -157,7 +159,9 @@ const COPY = {
     mix: (v: string, i: string) => `Combinalos como quieras: ${v} videos o ${i} imágenes.`,
     compartidos: "Los créditos se reparten entre todas las marcas.",
     marcas: (n: number) => (n === 1 ? "1 marca" : `Hasta ${n} marcas`),
-    personas: (n: number) => `Hasta ${n} personas del equipo`,
+    // Cada persona ocupa un lugar, aunque trabaje en varias marcas (Juan, 2026-12-22).
+    personas: (n: number, s: SegmentoEquipo) =>
+      s === "agencia" ? `Hasta ${n} personas, en las marcas que quieras` : `Hasta ${n} personas del equipo`,
     featuresBase: {
       empresa: ["Publicación automática en Instagram y Meta", "Optimización de campañas de Meta"],
       agencia: ["Cada marca con su Instagram y su Meta", "Optimización de campañas de cada cliente"],
@@ -211,7 +215,8 @@ const COPY = {
     mix: (v: string, i: string) => `Mix them however you like: ${v} videos or ${i} images.`,
     compartidos: "Credits are shared across all brands.",
     marcas: (n: number) => (n === 1 ? "1 brand" : `Up to ${n} brands`),
-    personas: (n: number) => `Up to ${n} team members`,
+    personas: (n: number, s: SegmentoEquipo) =>
+      s === "agencia" ? `Up to ${n} people, on any of your brands` : `Up to ${n} team members`,
     featuresBase: {
       empresa: ["Automatic publishing to Instagram and Meta", "Meta campaign optimization"],
       agencia: ["Each brand with its own Instagram and Meta", "Campaign optimization for every client"],
@@ -409,8 +414,8 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
   const vivo = plan.id === "basic";
   const features =
     plan.id === "basic"
-      ? [t.marcas(plan.marcas), t.personas(plan.personas), ...t.featuresBase[segmento]]
-      : [...(segmento === "agencia" ? [t.marcas(plan.marcas)] : []), t.personas(plan.personas), ...t.featuresPro];
+      ? [t.marcas(plan.marcas), t.personas(plan.personas, segmento), ...t.featuresBase[segmento]]
+      : [...(segmento === "agencia" ? [t.marcas(plan.marcas)] : []), t.personas(plan.personas, segmento), ...t.featuresPro];
   return (
     <>
       <Mascota visible={activa} />
