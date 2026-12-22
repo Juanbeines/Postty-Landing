@@ -268,9 +268,21 @@ export function SegmentoSelector({ value, onChange }: { value: Segmento; onChang
   const t = useCopy(COPY);
   return (
     <div className="flex justify-center">
+      {/* Todo el carril es clickeable y lleva la mano (Juan, 2026-12-22): el borde y
+          los huecos entre opciones no eran botón y ahí salía la flecha. Un click
+          en el carril elige la opción más cercana. */}
       <div
         role="tablist"
-        className="inline-flex items-center gap-0.5 rounded-full bg-[#0D1522]/[0.05] p-1 sm:gap-1"
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest("button")) return;
+          const botones = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button")];
+          const distancia = (b: HTMLButtonElement) => {
+            const r = b.getBoundingClientRect();
+            return e.clientX < r.left ? r.left - e.clientX : e.clientX > r.right ? e.clientX - r.right : 0;
+          };
+          botones.sort((x, y) => distancia(x) - distancia(y))[0]?.click();
+        }}
+        className="inline-flex cursor-pointer select-none items-center gap-0.5 rounded-full bg-[#0D1522]/[0.05] p-1 sm:gap-1 [&_*]:cursor-pointer"
       >
         {(["emprendedor", "empresa", "agencia"] as const).map((opcion) => {
           const elegido = value === opcion;
