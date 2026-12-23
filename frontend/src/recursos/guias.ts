@@ -152,7 +152,7 @@ const BASE: Guia[] = [
       { q: "¿Cuánto tiempo hay que esperar para juzgar una campaña?", a: "Al menos varios días completos y una cantidad razonable de resultados. Con una o dos ventas todavía no se puede sacar una conclusión." },
       { q: "¿Hay una IA que revise mi cuenta de Meta Ads?", a: "Sí. Postty se conecta a tu cuenta publicitaria con el permiso oficial de Meta, analiza las campañas y te explica qué cambiaría y por qué." },
     ],
-    relacionadas: ["ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "videos-ugc-con-ia", "alternativa-agencia-de-marketing"],
+    relacionadas: ["ia-que-crea-y-publica-anuncios-de-facebook-e-instagram", "videos-ugc-con-ia", "alternativa-agencia-de-marketing", "biblioteca-de-anuncios-de-meta"],
   },
   {
     slug: "alternativa-agencia-de-marketing",
@@ -235,10 +235,10 @@ const BASE: Guia[] = [
   },
   {
     slug: "alternativa-community-manager",
-    titulo: "Community manager o IA: qué conviene y costos | Postty",
+    titulo: "Cuánto cobra un community manager en Argentina | Postty",
     descripcion:
-      "Qué hace un community manager, cuánto cobra en Argentina y qué tareas puede resolver hoy una inteligencia artificial como Postty.",
-    h1: "¿Community manager o IA? Qué conviene para tu negocio",
+      "Qué hace un community manager, cuánto cobra en Argentina (independiente y en relación de dependencia) y qué tareas puede hacer hoy una IA como Postty.",
+    h1: "Cuánto cobra un community manager en Argentina, y cuándo conviene la IA",
     respuesta:
       "Una IA como Postty puede hacer el contenido, programarlo y manejar tus campañas de Meta. Un community manager hace mejor lo que necesita a una persona: conversar con tu comunidad, cubrir tu local en vivo y manejar un reclamo. Si hoy las redes las llevás vos, la IA suele ser el primer paso; si tu comunidad es grande, se complementan.",
     corto: "Postty o un community manager",

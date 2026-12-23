@@ -9,6 +9,9 @@ const META_IVA = { texto: "Meta: IVA de Argentina", url: "https://www.facebook.c
 const ARCA_5617 = { texto: "ARCA: Resolución General 5617/2024, percepción del 30%", url: "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto" };
 const IG_APPLE = { texto: "Instagram: evitar el cargo por servicio de Apple", url: "https://help.instagram.com/898715828241123" };
 
+const META_BIBLIOTECA = { texto: "Meta: Biblioteca de anuncios", url: "https://www.facebook.com/ads/library/" };
+const META_BIBLIOTECA_AYUDA = { texto: "Meta: información sobre la biblioteca de anuncios", url: "https://www.facebook.com/business/help/2405092116183307" };
+
 /* Preguntas que nos faltaban según el mapa de palabras clave: fotos de
    producto, creativos, emprendedores, ecommerce y calendario. */
 
@@ -280,5 +283,61 @@ export const HUECOS: Guia[] = [
       { q: "¿Con cuánta anticipación lo armo?", a: "Dos semanas alcanzan para lo habitual. Para fechas fuertes, un mes." },
     ],
     relacionadas: ["ideas-de-contenido-para-instagram", "ia-para-redes-sociales", "fechas-comerciales-argentina-2027"],
+  },
+  {
+    slug: "biblioteca-de-anuncios-de-meta",
+    titulo: "Biblioteca de anuncios de Meta: cómo usarla | Postty",
+    descripcion:
+      "Qué es la biblioteca de anuncios de Facebook e Instagram, cómo buscar los anuncios de tu competencia desde Argentina, qué muestra y qué no, y cómo sacarle ideas.",
+    h1: "Biblioteca de anuncios de Meta: cómo ver los anuncios de tu competencia",
+    respuesta:
+      "La biblioteca de anuncios es una base pública y gratis de Meta con todos los anuncios activos de Facebook e Instagram. Entrás a facebook.com/ads/library, elegís Argentina, buscás una palabra o el nombre de una marca y ves sus anuncios, desde cuándo están en circulación y en qué plataformas salen. En Argentina no muestra cuánto gastan ni a quién le apuntan.",
+    corto: "Biblioteca de anuncios de Meta",
+    tema: "Publicidad",
+    actualizado: "2026-12-23",
+    bloques: [
+      { t: "h2", texto: "Qué es" },
+      { t: "p", texto: "Es la base de datos donde Meta publica **todos los anuncios activos** que se muestran en sus apps, y también el contenido de marca con etiqueta de colaboración pagada. Cualquier persona puede verla y buscar en ella. Para descargar los resultados hay que iniciar sesión en Facebook." },
+      { t: "h2", texto: "Cómo buscar los anuncios de otra marca, paso a paso" },
+      { t: "ol", items: [
+        "Entrá a [facebook.com/ads/library](https://www.facebook.com/ads/library/).",
+        "Arriba a la izquierda elegí el país: **Argentina**.",
+        "En el tipo de anuncio dejá **Todos los anuncios**.",
+        "Escribí una palabra (por ejemplo, *zapatillas*) o el nombre de la página de la marca.",
+        "Tocá **Filtros** para elegir idioma, anunciante, plataforma, tipo de contenido (imagen o video), si está activo y un rango de fechas.",
+        "En **Ordenar por** elegí *Impresiones: de más a menos* o *Más recientes*.",
+        "Tocá **Ver detalles del anuncio** para ver el texto completo, el link y sus otras versiones.",
+      ] },
+      { t: "h2", texto: "Qué te muestra y qué no" },
+      { t: "tabla", cabeza: ["Dato", "¿Lo ves en Argentina?"], filas: [
+        ["El anuncio: imagen o video, texto, título y botón", "Sí"],
+        ["Desde qué fecha está en circulación", "Sí"],
+        ["En qué plataformas sale (Facebook, Instagram y otras)", "Sí"],
+        ["Si tiene varias versiones", "Sí"],
+        ["A qué página o link manda", "Sí"],
+        ["Cuánto gasta", "No, salvo los anuncios de política o temas sociales"],
+        ["A qué público le apunta", "No, salvo los de política y los que se ven en la Unión Europea, el Reino Unido o Brasil"],
+      ], nota: "Revisado en la biblioteca y en la ayuda de Meta el 23 de diciembre de 2026." },
+      { t: "h2", texto: "Cómo sacarle ideas" },
+      { t: "ul", items: [
+        "**Mirá los que llevan semanas activos.** Nadie paga mucho tiempo un anuncio que no le vende: es una señal, no una garantía.",
+        "**Contá las versiones.** Una marca que prueba seis versiones del mismo anuncio está buscando cuál funciona: mirá qué cambia entre una y otra.",
+        "**Anotá los ganchos.** La primera frase y la primera imagen son lo que más se repite en los que duran.",
+        "**Fijate el botón y el destino.** Si mandan a WhatsApp, a la tienda o a un formulario te dice cómo venden.",
+        "**Buscá por palabra, no solo por marca.** Así aparecen competidores que no conocías.",
+      ] },
+      { t: "nota", texto: "Usala para entender qué funciona en tu rubro, no para copiar. Las fotos, los textos y las marcas de otros tienen dueño." },
+      { t: "h2", texto: "Con las ideas listas, falta tu anuncio" },
+      { t: "p", texto: "Cuando sepas qué te gusta, contale a Postty AI qué querés mostrar. Crea los anuncios con tu logo, tus colores y tus productos, arma la campaña y la publica en tu cuenta de Meta cuando la aprobás. Después te dice cuáles andan y cuáles conviene cambiar. Si recién empezás, mirá antes [cuánto invertir](/cuanto-invertir-en-publicidad/)." },
+    ],
+    preguntas: [
+      { q: "¿La biblioteca de anuncios es gratis?", a: "Sí. Cualquier persona puede buscar sin pagar. Para descargar resultados hay que iniciar sesión en Facebook." },
+      { q: "¿Se puede ver cuánto gasta mi competencia en anuncios?", a: "En Argentina, no. Meta muestra el gasto solo en anuncios de política o temas sociales." },
+      { q: "¿Se ven los anuncios de Instagram?", a: "Sí. La biblioteca tiene los anuncios activos de Facebook, Instagram y las otras apps de Meta, y en cada uno dice en qué plataformas sale." },
+      { q: "¿Se ven los anuncios que ya terminaron?", a: "Meta asegura que estén los activos. Los de política y temas sociales se guardan aunque terminen, así que para ver qué funcionó antes conviene mirar seguido." },
+      { q: "¿Mi competencia puede ver mis anuncios?", a: "Sí. Todos los anuncios activos son públicos en la biblioteca, también los tuyos." },
+    ],
+    fuentes: [META_BIBLIOTECA, META_BIBLIOTECA_AYUDA],
+    relacionadas: ["mejorar-anuncios-meta", "cuanto-invertir-en-publicidad", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram"],
   },
 ];
