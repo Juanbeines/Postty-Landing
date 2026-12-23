@@ -341,7 +341,8 @@ html[data-oscuro] .cabecera svg {
 }
 
 /* El botón principal: negro, con la flecha en chartreuse. Al pasar el mouse el
-   chartreuse lo llena entero, la flecha cruza a la derecha y el texto se corre. */
+   chartreuse lo llena por dentro, dejando el mismo borde negro que rodea al
+   círculo; la flecha cruza a la derecha y el texto se corre. */
 .boton-postty { --alto: 58px; --aire: 5px; --chapa: calc(var(--alto) - 2 * var(--aire)); position: relative; display: inline-flex; align-items: center; height: var(--alto); padding: 0 calc(var(--alto) * 0.5) 0 calc(var(--alto) + 14px); border-radius: 999px; background: linear-gradient(180deg, #1b2433, #0a0f19); color: #fff; font-weight: 600; white-space: nowrap; box-shadow: 0 14px 30px -10px rgba(13, 21, 34, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.16); transition: color 0.4s ease, box-shadow 0.5s ease, transform 0.2s ease; }
 .boton-postty .chapa { position: absolute; top: var(--aire); bottom: var(--aire); left: var(--aire); width: var(--chapa); border-radius: 999px; background: radial-gradient(120% 120% at 30% 10%, #eeffa2 0%, #d6f951 45%, #b7df2c 100%); box-shadow: 0 0 18px rgba(214, 249, 81, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -5px 9px -4px rgba(96, 128, 0, 0.45); transition: width 0.55s cubic-bezier(0.6, 0, 0.1, 1), top 0.4s ease, bottom 0.4s ease, left 0.4s ease; }
 .boton-postty .flecha { position: absolute; top: 0; left: var(--aire); display: grid; width: var(--chapa); height: 100%; place-items: center; color: #0d1522; transition: left 0.55s cubic-bezier(0.6, 0, 0.1, 1); }
@@ -352,7 +353,7 @@ html[data-oscuro] .cabecera svg {
 @keyframes flecha-asoma { 0%, 60%, 100% { transform: none; } 75% { transform: translateX(4px); } 88% { transform: translateX(-1px); } }
 @media (hover: hover) {
   .boton-postty:hover { color: #0d1522; box-shadow: 0 18px 42px -8px rgba(183, 223, 44, 0.75), 0 2px 8px rgba(13, 21, 34, 0.18); }
-  .boton-postty:hover .chapa { top: 0; bottom: 0; left: 0; width: 100%; }
+  .boton-postty:hover .chapa { width: calc(100% - 2 * var(--aire)); }
   .boton-postty:hover .flecha { left: calc(100% - var(--chapa) - var(--aire)); }
   .boton-postty:hover .texto { transform: translateX(calc((var(--alto) * -0.5) - 14px)); }
 }
