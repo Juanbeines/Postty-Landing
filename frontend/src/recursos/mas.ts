@@ -276,17 +276,17 @@ export const MAS: Guia[] = [
   },
   {
     slug: "medidas-imagenes-instagram-y-anuncios",
-    titulo: "Medidas de Instagram y anuncios de Meta 2026 | Postty",
+    titulo: "Tamaño de post e historia de Instagram 2026: medidas",
     descripcion:
-      "Tabla de medidas para posts, carruseles, historias, reels y anuncios de Meta en 2026, con las zonas que tapan los botones y qué formato conviene usar.",
-    h1: "Medidas para Instagram y anuncios de Meta en 2026",
+      "El tamaño de un post, una historia y un reel de Instagram en 2026, en píxeles y proporción, más las medidas de los anuncios de Meta y las zonas que tapan los botones.",
+    h1: "Tamaño y medidas de Instagram 2026: post, historia, reels y anuncios",
     respuesta:
       "Para el feed de Instagram, 1080 x 1350 (4:5) o 1080 x 1440 (3:4). Para historias y reels, 1080 x 1920 (9:16). Para un anuncio de Meta conviene llevar tres versiones de la misma pieza: 4:5, 1:1 y 9:16. La cuadrícula del perfil muestra todo recortado a 3:4.",
     corto: "Medidas de Instagram y anuncios",
     tema: "Redes",
     actualizado: HOY,
     bloques: [
-      { t: "h2", texto: "Todas las medidas" },
+      { t: "h2", texto: "Tamaño de un post, una historia y un reel de Instagram" },
       { t: "tabla", cabeza: ["Dónde", "Medida en píxeles", "Proporción"], filas: [
         ["Post vertical", "1080 x 1350", "4:5"],
         ["Post vertical nuevo", "1080 x 1440", "3:4"],
@@ -322,6 +322,8 @@ export const MAS: Guia[] = [
       { t: "p", texto: "Postty arma cada pieza en el tamaño de su lugar y, para los anuncios, prepara las versiones por ubicación. Si ya tenés una imagen, le podés pedir: *pasala a historia*." },
     ],
     preguntas: [
+      { q: "¿Qué proporción es 1080 x 1350?", a: "Es 4:5, el formato vertical del feed de Instagram. Es la medida más usada para posts y carruseles." },
+      { q: "¿Cuánto mide un reel de Instagram?", a: "1080 x 1920 píxeles, en proporción 9:16, igual que una historia." },
       { q: "¿Cuál es el tamaño de un post de Instagram en 2026?", a: "Vertical de 1080 x 1350 píxeles (4:5) o de 1080 x 1440 (3:4). El cuadrado de 1080 x 1080 sigue funcionando." },
       { q: "¿Qué medida lleva una historia?", a: "1080 x 1920 píxeles, proporción 9:16. Es la misma de los reels." },
       { q: "¿Qué tamaño uso para un anuncio de Meta?", a: "Lo mejor es llevar la misma pieza en 4:5, 1:1 y 9:16, para que se vea bien en cada ubicación." },

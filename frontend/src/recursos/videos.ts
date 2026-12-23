@@ -18,17 +18,17 @@ const ETIQUETAS = {
 export const VIDEOS: Guia[] = [
   {
     slug: "que-es-el-contenido-ugc",
-    titulo: "Qué es el contenido UGC: tipos, ejemplos y usos | Postty",
+    titulo: "Qué es UGC: significado, tipos y ejemplos de contenido UGC",
     descripcion:
       "Qué significa UGC, qué tipos de contenido UGC existen, en qué se diferencia de un influencer y tres formas de conseguirlo: clientes, creadores o IA.",
-    h1: "Qué es el contenido UGC y cómo usarlo en tu marca",
+    h1: "Qué es UGC (contenido generado por usuarios) y cómo usarlo en tu marca",
     respuesta:
       "UGC significa contenido generado por usuarios: fotos, videos y reseñas que parecen hechos por una persona común y no por una marca. Lo podés conseguir de tus clientes, contratando a un creador o haciéndolo con IA. Las marcas lo usan en sus redes y en anuncios porque se siente cercano y se mira como un video más.",
     corto: "Qué es el contenido UGC",
     tema: "Videos",
     actualizado: HOY,
     bloques: [
-      { t: "h2", texto: "Los tipos de contenido UGC" },
+      { t: "h2", texto: "Tipos y ejemplos de contenido UGC" },
       { t: "tabla", cabeza: ["Tipo", "Cómo es", "Sirve para"], filas: [
         ["Reseña a cámara", "Una persona cuenta su experiencia", "Generar confianza"],
         ["Unboxing", "Abre el paquete en vivo", "Mostrar la presentación y el tamaño"],
