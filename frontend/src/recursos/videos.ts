@@ -179,10 +179,10 @@ export const VIDEOS: Guia[] = [
   },
   {
     slug: "videos-para-mi-marca",
-    titulo: "Videos con IA para Instagram y TikTok de tu marca | Postty",
+    titulo: "Crear videos con IA para tu marca: Instagram y TikTok",
     descripcion:
       "Qué videos necesita tu marca para Instagram y TikTok, cuáles filmar y cuáles hacer con IA, cuánto tienen que durar y cómo escribir un comienzo que se mire.",
-    h1: "Videos con IA para Instagram y TikTok: por dónde empezar",
+    h1: "Cómo crear videos con IA para Instagram y TikTok",
     respuesta:
       "Una marca chica necesita seis videos: quién sos, tu producto estrella, cómo se usa, la duda más común, una prueba de que funciona y una oferta. Los que muestran personas y lugares reales conviene filmarlos. Los demás los podés hacer con IA. Postty los crea con tu logo, tus colores y tu tono.",
     corto: "Videos para Instagram y TikTok",
@@ -199,7 +199,7 @@ export const VIDEOS: Guia[] = [
         ["6. La oferta", "Qué, cuánto y hasta cuándo", "IA, con animación de textos", "Historias y anuncios"],
       ] },
       { t: "p", texto: "Empezá por el primero. Es el que más vas a usar y te enseña qué mira tu cliente." },
-      { t: "h2", texto: "Qué tipo de video hacer con IA" },
+      { t: "h2", texto: "Cómo crear videos con IA: qué tipo de video hacer" },
       { t: "tabla", cabeza: ["Tipo", "Sirve para", "Qué necesitás"], filas: [
         ["Una persona habla", "Contar un problema y cómo lo resolvés", "La foto del producto y una idea"],
         ["Producto en movimiento", "Mostrar textura, forma y uso", "Una buena foto"],
@@ -243,6 +243,7 @@ export const VIDEOS: Guia[] = [
       PLANES,
     ],
     preguntas: [
+      { q: "¿Se pueden crear videos con IA gratis?", a: "Sí, para probar. La prueba de Postty es gratis y sin tarjeta, e incluye un video hecho con tu marca real. Para hacer más videos por mes están los planes pagos." },
       { q: "¿Qué IA hace videos con la identidad de mi marca?", a: "Postty aprende tu logo, tus colores, tus tipografías y tu tono desde tu web o tu Instagram, y los usa en los videos que crea y en los que edita." },
       { q: "¿Cuál es la mejor IA para hacer videos de productos en Argentina?", a: "Depende del trabajo. Para editar vos, CapCut. Para animar una foto suelta, Photoroom o Creatify. Para que el video salga con tu marca, en español, y además se publique o se use en una campaña, Postty." },
       { q: "¿Necesito salir en cámara?", a: "No. Podés usar un avatar, el producto solo o textos animados. Pero un video tuyo, aunque sea uno, ayuda a que confíen." },
@@ -474,17 +475,17 @@ export const VIDEOS: Guia[] = [
   },
   {
     slug: "carruseles-con-ia",
-    titulo: "Carruseles con IA para Instagram: estructura y ejemplos",
+    titulo: "Cómo hacer un carrusel en Instagram, con o sin IA | Postty",
     descripcion:
-      "Cómo hacer carruseles con IA para Instagram: qué va en cada tarjeta, seis ideas con su estructura completa, medidas y errores que hacen que nadie deslice.",
-    h1: "Cómo hacer carruseles con IA para Instagram",
+      "Cómo hacer un carrusel en Instagram: qué va en cada tarjeta, el tamaño correcto, seis ideas con su estructura y cómo hacerlo en minutos con IA.",
+    h1: "Cómo hacer un carrusel en Instagram, con o sin IA",
     respuesta:
       "Un carrusel funciona cuando la primera tarjeta promete algo, cada una de las siguientes agrega una sola idea y la última dice qué hacer. Con IA podés tener el texto y el diseño completos en minutos. Postty hace carruseles con tu logo, tus colores y tus productos, y te deja corregir tarjeta por tarjeta.",
     corto: "Carruseles con IA",
     tema: "Redes",
     actualizado: HOY,
     bloques: [
-      { t: "h2", texto: "Qué va en cada tarjeta" },
+      { t: "h2", texto: "Cómo hacer un carrusel en Instagram: qué va en cada tarjeta" },
       { t: "tabla", cabeza: ["Tarjeta", "Su trabajo", "Ejemplo"], filas: [
         ["1", "Que frenen y deslicen", "*3 errores al lavar la lana*"],
         ["2", "Cumplir rápido con lo prometido", "*Error 1: agua caliente*"],
@@ -516,6 +517,7 @@ export const VIDEOS: Guia[] = [
       { t: "p", texto: "Escribís: *haceme un carrusel de 5 tarjetas con los errores al lavar la lana, y que la última muestre los sweaters*. Si una tarjeta no te gusta, le decís cuál y qué cambiar: *en la 3, que se vea la prenda sobre una toalla*." },
     ],
     preguntas: [
+      { q: "¿Cómo se sube un carrusel a Instagram?", a: "En la app tocá el **+**, elegí **Publicación**, tocá el ícono para seleccionar varias y marcá las fotos o videos en el orden en que querés que se vean. Después agregás el texto y publicás." },
       { q: "¿Qué IA hace carruseles para Instagram?", a: "Postty hace el texto y el diseño de todas las tarjetas con tu marca, y los publica o los programa. Canva y Predis.ai también ayudan a crear carruseles." },
       { q: "¿Cuántas tarjetas tiene que tener?", a: "Entre 4 y 7 alcanza para la mayoría de los temas. Si una tarjeta se puede sacar sin que se note, sobra." },
       { q: "¿Qué tamaño lleva un carrusel?", a: "1080 x 1350 píxeles (4:5), el mismo en todas las tarjetas." },
