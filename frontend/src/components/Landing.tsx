@@ -159,44 +159,60 @@ type FaqItem = { q: string; a: string };
 const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   {
     q: "¿Qué es Postty?",
-    a: "Un agente de marketing con IA. Aprende tu marca una vez y después produce todos los meses el contenido y las campañas que tu negocio necesita: videos, posts, historias y ads, con tu identidad, publicados en Instagram y Meta y optimizados solos. Hace el trabajo que hoy hacés vos, un community manager o una agencia.",
+    a: "Un agente de marketing con IA. Aprende tu marca y hace todos los meses tus videos, posts, historias y ads, los publica en Instagram y Meta y optimiza las campañas solo.",
   },
   {
     q: "¿Por qué Postty y no una agencia o un community manager?",
-    a: "Por volumen, velocidad y control. Una agencia te entrega unas pocas piezas por mes, con briefs, rondas de correcciones y tiempos de espera de por medio; Postty produce decenas en el mismo día y las publica sin que tengas que perseguir a nadie. Y si ya contrataste una y no te movió la aguja, acá ves el resultado antes de pagar: la prueba gratuita te arma un post, un carrusel y un video con tu marca real.",
+    a: "Porque hace decenas de piezas en el día, sin briefs ni esperas, y ves el resultado antes de pagar con la prueba gratis.",
   },
   {
     q: "¿Tengo que aprender a usar el Administrador de Meta?",
-    a: "No. Postty crea las piezas, arma la campaña y la publica en tu cuenta publicitaria, y después la optimiza sola. Vos aprobás y ves los resultados; no tenés que entrar al Administrador de Anuncios ni una vez.",
+    a: "No. Postty arma la campaña, la publica en tu cuenta y la optimiza. Vos aprobás y ves los resultados.",
   },
   {
     q: "¿Tienen prueba gratuita?",
-    a: "Sí. Dejás el Instagram o la web de tu marca y elegís si te la mandamos por mail o por WhatsApp. Postty arma con tu marca real un post, un carrusel y un video, y te los manda para que los veas. Es gratis, sin tarjeta y sin conectar ninguna cuenta. Después podés elegir un plan y seguir creando.",
+    a: "Sí. Dejás el Instagram o la web de tu marca y te mandamos un post, un carrusel y un video hechos con ella. Sin tarjeta y sin conectar cuentas.",
   },
   {
-    q: "¿Cuántas imágenes y videos puedo hacer por mes?",
-    a: "Basic incluye 300 créditos por mes: por ejemplo, 9 videos de 10 segundos más 7 imágenes. Pro incluye 650 créditos: por ejemplo, 20 videos de 10 segundos más 12 imágenes, y suma los modelos Pro de IA para video. Es una combinación de referencia, no un límite fijo: los créditos son tuyos y los repartís como te sirva. En Basic podés usarlos todos en 10 videos o en 75 imágenes; en Pro, en 21 videos o en 162 imágenes.",
+    q: "¿Cuánto cuesta?",
+    a: "Emprendedor: Basic $79.999 y Pro $169.999 por mes. Empresa: Basic $399.999, Pro $749.999 o Flex a tu medida. Agencia: Basic $999.999 (5 marcas) y Pro $2.499.999 (15 marcas).",
+  },
+  {
+    q: "¿Cuánto contenido puedo hacer por mes?",
+    a: "Por ejemplo, en videos de 10 segundos más imágenes: Emprendedor Basic 9 videos y 7 imágenes, Pro 20 y 12. Empresa Basic 30 y 25, Pro 80 y 25. Agencia Basic 60 y 50, Pro 180 y 150. Los créditos los repartís como quieras.",
+  },
+  {
+    q: "¿Puedo trabajar en equipo o con varias marcas?",
+    a: "Sí. Los planes Empresa suman personas a tu equipo, y los de Agencia manejan varias marcas con un mismo pozo de créditos.",
   },
 ], en: [
   {
     q: "What is Postty?",
-    a: "An AI marketing agent. It learns your brand once and then produces, every month, the content and campaigns your business needs: videos, posts, stories and ads, in your brand identity, published on Instagram and Meta and optimized on their own. It does the work that you, a social media manager or an agency do today.",
+    a: "An AI marketing agent. It learns your brand and makes your videos, posts, stories and ads every month, publishes them on Instagram and Meta and optimizes the campaigns on its own.",
   },
   {
     q: "Why Postty instead of an agency or a social media manager?",
-    a: "Volume, speed and control. An agency delivers a handful of pieces a month, with briefs, rounds of revisions and waiting in between; Postty produces dozens the same day and publishes them without you having to chase anyone. And if you already hired one and it didn't move the needle, here you see the result before you pay: the free trial makes a post, a carousel and a video with your real brand.",
+    a: "It makes dozens of pieces the same day, with no briefs or waiting, and you see the result before paying with the free trial.",
   },
   {
     q: "Do I need to learn Meta Ads Manager?",
-    a: "No. Postty creates the assets, builds the campaign, publishes it to your ad account and then optimizes it on its own. You approve and see the results; you never have to open Ads Manager.",
+    a: "No. Postty builds the campaign, publishes it to your account and optimizes it. You approve and see the results.",
   },
   {
     q: "Do you have a free trial?",
-    a: "Yes. You leave your brand's Instagram or website and choose whether we send it by email or WhatsApp. Postty makes a post, a carousel and a video with your real brand and sends them over for you to see. It's free, with no credit card and no accounts to connect. Afterwards you can pick a plan and keep creating.",
+    a: "Yes. Leave your brand's Instagram or website and we send you a post, a carousel and a video made with it. No card and no accounts to connect.",
   },
   {
-    q: "How many images and videos can I make per month?",
-    a: "Basic includes 300 credits a month: for example, 9 videos of 10 seconds plus 7 images. Pro includes 650 credits: for example, 20 videos of 10 seconds plus 12 images, and adds the Pro AI video models. That's a reference mix, not a fixed limit: the credits are yours to split however works for you. On Basic you can spend them all on 10 videos or on 75 images; on Pro, on 21 videos or on 162 images.",
+    q: "How much does it cost?",
+    a: "Solo founder: Basic $79,999 and Pro $169,999 ARS a month. Company: Basic $399,999, Pro $749,999 or Flex, made to fit. Agency: Basic $999,999 (5 brands) and Pro $2,499,999 (15 brands).",
+  },
+  {
+    q: "How much content can I make per month?",
+    a: "For example, in 10-second videos plus images: Solo founder Basic 9 videos and 7 images, Pro 20 and 12. Company Basic 30 and 25, Pro 80 and 25. Agency Basic 60 and 50, Pro 180 and 150. You split the credits however you like.",
+  },
+  {
+    q: "Can I work with a team or several brands?",
+    a: "Yes. Company plans add people to your team, and Agency plans run several brands from one shared pool of credits.",
   },
 ] };
 
