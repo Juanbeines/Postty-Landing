@@ -245,6 +245,8 @@ const BASE: Guia[] = [
     tema: "Comparativas",
     actualizado: HOY,
     bloques: [
+      { t: "h2", texto: "Qué hace un community manager" },
+      { t: "p", texto: "Planifica y publica el contenido de las redes de una marca, responde comentarios y mensajes, mide qué funciona y muchas veces maneja también los anuncios. Algunas de esas tareas ya las puede hacer una IA, y otras siguen necesitando a una persona." },
       { t: "h2", texto: "Quién hace mejor cada tarea" },
       { t: "tabla", cabeza: ["Tarea", "Community manager", "Postty"], filas: [
         ["Diseñar posts, carruseles e historias", "Sí", "Sí, en minutos"],
@@ -256,7 +258,7 @@ const BASE: Guia[] = [
         ["Manejar una crisis o un reclamo", "Sí", "No"],
         ["Trabajar un domingo a la noche", "No debería", "Sí"],
       ] },
-      { t: "h2", texto: "Cuánto cobra un community manager en Argentina" },
+      { t: "h2", texto: "Cuánto cobra un community manager en Argentina y cuál es su sueldo" },
       { t: "p", texto: "Los valores cambian rápido. Como referencia, en junio de 2025 [iProfesional](" + IPROFESIONAL.url + ") publicó que los community managers independientes ganaban **entre 325 y 750 dólares por mes**, según cuántos clientes y redes atendían. En relación de dependencia, la guía de Randstad que cita la misma nota ubicaba los sueldos más bajos de un perfil semi senior en torno a **$1.774.946 brutos**." },
       { t: "p", texto: `Postty cuesta desde ${BASIC} por mes, con la creación de las piezas y el manejo de campañas incluidos (precio de lista, ${VIGENCIA}).` },
       { t: "h2", texto: "Si sos community manager" },
@@ -269,6 +271,7 @@ const BASE: Guia[] = [
       ] },
     ],
     preguntas: [
+      { q: "¿Cuál es el sueldo de un community manager en relación de dependencia?", a: "La guía de Randstad que citó iProfesional en junio de 2025 ubicaba los sueldos más bajos de un perfil semi senior en torno a $1.774.946 brutos por mes. Los valores cambian seguido: tomalo como referencia." },
       { q: "¿Hay una IA que haga de community manager?", a: "Postty hace la parte de producción: crea posts, carruseles, historias y videos con tu marca, los programa y maneja tus campañas de Meta. La atención de mensajes directos sigue siendo tuya o de tu equipo." },
       { q: "¿Cuánto cobra un community manager en Argentina?", a: "En junio de 2025, iProfesional publicó que los independientes ganaban entre 325 y 750 dólares por mes. Pedí presupuestos actuales, porque los valores cambian seguido." },
       { q: "¿Puedo usar Postty si ya tengo community manager?", a: "Sí. Puede trabajar en la misma cuenta para producir más rápido y concentrarse en la comunidad." },

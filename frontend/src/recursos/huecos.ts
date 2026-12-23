@@ -286,10 +286,10 @@ export const HUECOS: Guia[] = [
   },
   {
     slug: "biblioteca-de-anuncios-de-meta",
-    titulo: "Biblioteca de anuncios de Meta: cómo usarla | Postty",
+    titulo: "Biblioteca de anuncios de Meta y Facebook: cómo usarla",
     descripcion:
       "Qué es la biblioteca de anuncios de Facebook e Instagram, cómo buscar los anuncios de tu competencia desde Argentina, qué muestra y qué no, y cómo sacarle ideas.",
-    h1: "Biblioteca de anuncios de Meta: cómo ver los anuncios de tu competencia",
+    h1: "Biblioteca de anuncios de Meta (Facebook e Instagram): cómo ver los anuncios de tu competencia",
     respuesta:
       "La biblioteca de anuncios es una base pública y gratis de Meta con todos los anuncios activos de Facebook e Instagram. Entrás a facebook.com/ads/library, elegís Argentina, buscás una palabra o el nombre de una marca y ves sus anuncios, desde cuándo están en circulación y en qué plataformas salen. En Argentina no muestra cuánto gastan ni a quién le apuntan.",
     corto: "Biblioteca de anuncios de Meta",
@@ -331,6 +331,7 @@ export const HUECOS: Guia[] = [
       { t: "p", texto: "Cuando sepas qué te gusta, contale a Postty AI qué querés mostrar. Crea los anuncios con tu logo, tus colores y tus productos, arma la campaña y la publica en tu cuenta de Meta cuando la aprobás. Después te dice cuáles andan y cuáles conviene cambiar. Si recién empezás, mirá antes [cuánto invertir](/cuanto-invertir-en-publicidad/)." },
     ],
     preguntas: [
+      { q: "¿Cómo entro a la biblioteca de anuncios de Facebook?", a: "Desde facebook.com/ads/library, en el navegador de la computadora o del celular. No hace falta tener cuenta publicitaria ni iniciar sesión para buscar." },
       { q: "¿La biblioteca de anuncios es gratis?", a: "Sí. Cualquier persona puede buscar sin pagar. Para descargar resultados hay que iniciar sesión en Facebook." },
       { q: "¿Se puede ver cuánto gasta mi competencia en anuncios?", a: "En Argentina, no. Meta muestra el gasto solo en anuncios de política o temas sociales." },
       { q: "¿Se ven los anuncios de Instagram?", a: "Sí. La biblioteca tiene los anuncios activos de Facebook, Instagram y las otras apps de Meta, y en cada uno dice en qué plataformas sale." },
