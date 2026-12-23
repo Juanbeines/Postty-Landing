@@ -32,7 +32,7 @@ import { useCopy, useLocale } from "@/i18n/locale";
 import { trackEvent } from "@/lib/pixel";
 
 const BOOKING_BASE =
-  "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1TD24k5sv2ZCEuXh4IYNozbXo--HFzpW-pPRebY9bJt_RNy7B1BNOCUOjafKBZ1OONFAkFknz_?gv=true";
+  "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2jFo-3dIXukKePuTPFtS1vCrNFs631HwmCvVJITN7mDPrwYIi47EQVYpV3pIyjrx70fMKDQsnD?gv=true";
 
 /* Google's layout at two fixed widths. `crop` = px of Google's header to
    hide (measured: the picker box starts at 262 es / 243 en wide, 357
