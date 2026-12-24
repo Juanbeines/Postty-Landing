@@ -118,5 +118,285 @@
     "source": "/automatizar-campanas-meta/",
     "target": "/ia-que-crea-y-publica-anuncios-de-facebook-e-instagram/",
     "status": "301"
+  },
+  {
+    "source": "/precios",
+    "target": "/precios-de-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/precios/",
+    "target": "/precios-de-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/pricing",
+    "target": "/precios-de-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/pricing/",
+    "target": "/precios-de-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/planes",
+    "target": "/precios-de-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/planes/",
+    "target": "/precios-de-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/precio",
+    "target": "/precios-de-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/precio/",
+    "target": "/precios-de-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/blog",
+    "target": "/recursos/",
+    "status": "301"
+  },
+  {
+    "source": "/blog/",
+    "target": "/recursos/",
+    "status": "301"
+  },
+  {
+    "source": "/guias",
+    "target": "/recursos/",
+    "status": "301"
+  },
+  {
+    "source": "/guias/",
+    "target": "/recursos/",
+    "status": "301"
+  },
+  {
+    "source": "/articulos",
+    "target": "/recursos/",
+    "status": "301"
+  },
+  {
+    "source": "/articulos/",
+    "target": "/recursos/",
+    "status": "301"
+  },
+  {
+    "source": "/faq",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/faq/",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/preguntas-frecuentes",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/preguntas-frecuentes/",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/about",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/about/",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/nosotros",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/nosotros/",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/quienes-somos",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/quienes-somos/",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/sobre-nosotros",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/sobre-nosotros/",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/features",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/features/",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/funciones",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/funciones/",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/como-funciona",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/como-funciona/",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/caracteristicas",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/caracteristicas/",
+    "target": "/que-es-postty/",
+    "status": "301"
+  },
+  {
+    "source": "/login",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/login/",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/signup",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/signup/",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/registro",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/registro/",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/registrarse",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/registrarse/",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/prueba-gratis",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/prueba-gratis/",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/iniciar-sesion",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/iniciar-sesion/",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/crear-cuenta",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/crear-cuenta/",
+    "target": "/empezar/",
+    "status": "301"
+  },
+  {
+    "source": "/contacto",
+    "target": "/",
+    "status": "301"
+  },
+  {
+    "source": "/contacto/",
+    "target": "/",
+    "status": "301"
+  },
+  {
+    "source": "/contact",
+    "target": "/",
+    "status": "301"
+  },
+  {
+    "source": "/contact/",
+    "target": "/",
+    "status": "301"
+  },
+  {
+    "source": "/alternativas",
+    "target": "/mejores-ia-marketing-pymes-argentina/",
+    "status": "301"
+  },
+  {
+    "source": "/alternativas/",
+    "target": "/mejores-ia-marketing-pymes-argentina/",
+    "status": "301"
+  },
+  {
+    "source": "/comparativa",
+    "target": "/mejores-ia-marketing-pymes-argentina/",
+    "status": "301"
+  },
+  {
+    "source": "/comparativa/",
+    "target": "/mejores-ia-marketing-pymes-argentina/",
+    "status": "301"
   }
 ]
