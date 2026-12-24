@@ -1,8 +1,6 @@
 import { BASIC, PRO, VIGENCIA } from "./precios";
 import type { Bloque } from "./tipos";
 
-export const HOY = "2026-12-22";
-
 /** La tabla de precios de las guías en español. */
 export const PLANES: Bloque = {
   t: "tabla",

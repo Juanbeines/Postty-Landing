@@ -11,6 +11,12 @@ const landing = leer("src/components/Landing.tsx");
 const precios = leer("src/recursos/precios.ts");
 const slugs = [...["guias", "videos", "huecos", "mas", "rubros"].flatMap(deArchivo), ...deArchivo("en").map((s) => `en/${s}`)];
 
+// La fecha de cada guía es el día en que cambió su contenido: una fecha que sube sola sin cambiar el texto
+// es una "fecha falsa" para Google (guías de calidad del 10/12/2026). Nada de constantes compartidas.
+for (const f of ["guias", "videos", "huecos", "mas", "rubros", "en"]) {
+  const t = leer(`src/recursos/${f}.ts`);
+  ok(!/actualizado: (?!"\d{4}-\d{2}-\d{2}")/.test(t), `${f}.ts: actualizado tiene que ser una fecha escrita, la del día en que cambió el contenido`);
+}
 ok(slugs.length >= 10 && new Set(slugs).size === slugs.length, "slugs repetidos o faltantes");
 for (const [plan, nombre] of [["basic", "BASIC"], ["pro", "PRO"]]) {
   const enLanding = landing.match(new RegExp(`${plan}: \\{\\s+monthly: \\{ list: "([^"]+)"[^}]*listValue: (\\d+)`));

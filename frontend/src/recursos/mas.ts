@@ -1,4 +1,4 @@
-import { HOY, PLANES } from "./comun";
+import { PLANES } from "./comun";
 import { BASIC, PRO, VIGENCIA } from "./precios";
 import type { Guia } from "./tipos";
 
@@ -48,7 +48,7 @@ export const MAS: Guia[] = [
       "Postty tiene un servidor MCP: lo conectás a ChatGPT, Claude u otro asistente y le pedís posts, videos, campañas de Meta o tu calendario sin salir del chat. La dirección es https://app.posttyai.com/mcp. Necesitás un plan pago de Postty. Nada se publica ni se gasta sin tu aprobación.",
     corto: "Postty en ChatGPT y Claude",
     tema: "Publicidad",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Qué le podés pedir" },
       { t: "ul", items: [
@@ -107,7 +107,7 @@ export const MAS: Guia[] = [
     respuesta: `Postty tiene una prueba gratis y dos planes mensuales en pesos argentinos: Basic, ${BASIC} con 300 créditos, y Pro, ${PRO} con 650 créditos (precios de lista, ${VIGENCIA}). Se paga por Mercado Pago. La inversión en publicidad va aparte y se la pagás directo a Meta o a Google.`,
     corto: "Precios de Postty",
     tema: "Comparativas",
-    actualizado: HOY,
+    actualizado: "2026-12-22",
     bloques: [
       { t: "h2", texto: "Los planes" },
       PLANES,
@@ -241,7 +241,7 @@ export const MAS: Guia[] = [
       "ChatGPT es muy bueno para ideas, textos y análisis, y alcanza si tenés tiempo de armar el resto. No conoce tu marca si no se la explicás, y por sí solo no maneja tu Instagram ni tus campañas de Meta. Para eso está un agente de marketing como Postty, que además se puede usar desde ChatGPT.",
     corto: "ChatGPT para marketing",
     tema: "Comparativas",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "ChatGPT y Postty, tarea por tarea" },
       { t: "tabla", cabeza: ["Tarea", "ChatGPT", "Postty"], filas: [
@@ -284,7 +284,7 @@ export const MAS: Guia[] = [
       "Para el feed de Instagram, 1080 x 1350 (4:5) o 1080 x 1440 (3:4). Para historias y reels, 1080 x 1920 (9:16). Para un anuncio de Meta conviene llevar tres versiones de la misma pieza: 4:5, 1:1 y 9:16. La cuadrícula del perfil muestra todo recortado a 3:4.",
     corto: "Medidas de Instagram y anuncios",
     tema: "Redes",
-    actualizado: HOY,
+    actualizado: "2026-12-23",
     bloques: [
       { t: "h2", texto: "Tamaño de un post, una historia y un reel de Instagram" },
       { t: "tabla", cabeza: ["Dónde", "Medida en píxeles", "Proporción"], filas: [
@@ -341,7 +341,7 @@ export const MAS: Guia[] = [
       "Las fechas de venta más fuertes de 2027 en Argentina son el Hot Sale (mayo), el Día del Padre (20 de junio), el Día del Amigo (20 de julio), el Día de las Infancias (15 de agosto), el Día de la Madre (17 de octubre), el CyberMonday (noviembre) y Navidad. El contenido sale entre 5 y 10 días antes.",
     corto: "Fechas comerciales 2027",
     tema: "Redes",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
       { t: "h2", texto: "El calendario" },
       { t: "tabla", cabeza: ["Fecha", "Qué es", "Empezá a publicar"], filas: [

@@ -1,4 +1,4 @@
-import { HOY, PLANES } from "./comun";
+import { PLANES } from "./comun";
 import { BASIC, VIGENCIA } from "./precios";
 import type { Bloque, Guia } from "./tipos";
 
@@ -23,7 +23,7 @@ export const RUBROS: Guia[] = [
       "Una marca de ropa puede usar IA para tres cosas: hacer el contenido de Instagram, crear videos de las prendas sin filmar y armar los anuncios de Meta. Postty es una IA argentina que hace las tres desde un chat: lee tu tienda online, usa las fotos de tus prendas y tu logo, y publica cuando aprobás.",
     corto: "Marcas de ropa",
     tema: "Rubros",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Qué publicar en una marca de ropa" },
       { t: "tabla", cabeza: ["Tema", "Ejemplo de gancho", "¿Necesita una prenda?"], filas: [
@@ -83,7 +83,7 @@ export const RUBROS: Guia[] = [
       "Para el marketing de un restaurante conviene separar dos cosas. Para crear el contenido de Instagram y los anuncios de tu zona, Postty los hace con IA a partir de tu marca. Para tomar pedidos, reservas y fidelizar por WhatsApp hacen falta otras herramientas, de gestión gastronómica. Se complementan.",
     corto: "Restaurantes y gastronomía",
     tema: "Rubros",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
       { t: "h2", texto: "Qué herramienta sirve para cada cosa" },
       { t: "tabla", cabeza: ["Necesitás…", "Qué tipo de herramienta"], filas: [
@@ -139,7 +139,7 @@ export const RUBROS: Guia[] = [
       "En belleza la IA sirve para sostener el Instagram y los anuncios: consejos, turnos disponibles, promociones y videos. Las fotos de los trabajos tienen que ser reales. Postty arma ese contenido con tu marca, lo programa y crea campañas de Meta para tu zona, cuidando lo que Meta rechaza en este rubro.",
     corto: "Peluquerías y estética",
     tema: "Rubros",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Qué hacer con IA y qué con tu cámara" },
       { t: "tabla", cabeza: ["Contenido", "¿Con IA?", "Por qué"], filas: [
@@ -190,7 +190,7 @@ export const RUBROS: Guia[] = [
       "En salud el contenido tiene que generar confianza, no prometer. La IA ayuda a explicar tratamientos, responder dudas frecuentes y avisar turnos de forma constante. Postty hace esos posts, videos y anuncios con la identidad de tu consultorio. Un profesional tiene que revisar cada pieza antes de que salga.",
     corto: "Consultorios y clínicas",
     tema: "Rubros",
-    actualizado: HOY,
+    actualizado: "2026-12-18",
     bloques: [
       { t: "h2", texto: "Qué contenido funciona en salud" },
       { t: "tabla", cabeza: ["Tipo", "Ejemplo"], filas: [
@@ -239,7 +239,7 @@ export const RUBROS: Guia[] = [
       "En una inmobiliaria la IA sirve para el contenido que no es una propiedad: requisitos, dudas, barrio, operaciones cerradas. Las propiedades van siempre con fotos reales. Postty arma los posts, carruseles, videos y anuncios con tu marca y con las fotos que le pasás, y los programa.",
     corto: "Inmobiliarias",
     tema: "Rubros",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
       { t: "nota", texto: "La regla del rubro: no inventes ni mejores una propiedad con IA. La confianza se pierde en la primera visita y no vuelve." },
       { t: "h2", texto: "Qué automatizar" },
@@ -288,7 +288,7 @@ export const RUBROS: Guia[] = [
       "Antes de hacer contenido con IA para un gimnasio o un club, elegí a quién le hablás: al que arranca o al que ya entrena. Con eso claro, Postty te arma los posts, videos y anuncios con tu marca, los programa y maneja la campaña de Meta para llenar clases, turnos o membresías.",
     corto: "Gimnasios y deportes",
     tema: "Rubros",
-    actualizado: HOY,
+    actualizado: "2026-12-18",
     bloques: [
       { t: "h2", texto: "El que arranca y el que ya entrena" },
       { t: "tabla", cabeza: ["", "El que arranca", "El que ya entrena"], filas: [
@@ -336,7 +336,7 @@ export const RUBROS: Guia[] = [
       "Un estudio profesional consigue consultas explicando bien, no vendiendo. La IA sirve para convertir lo que respondés todas las semanas en posts, carruseles y videos, y para programarlos alrededor de los vencimientos. Postty hace las piezas con tu identidad; vos revisás que el dato sea correcto.",
     corto: "Estudios profesionales",
     tema: "Rubros",
-    actualizado: HOY,
+    actualizado: "2026-12-18",
     bloques: [
       { t: "h2", texto: "De dónde salen los temas" },
       { t: "tabla", cabeza: ["Fuente", "Ejemplo"], filas: [
@@ -385,7 +385,7 @@ export const RUBROS: Guia[] = [
       "En muebles y decoración la IA tiene un uso claro: mostrar tu producto en un ambiente, que es como la gente lo imagina en su casa. Postty toma la foto de tu producto y arma posts, videos y anuncios en contexto, con tu marca. Los trabajos terminados y las obras van con fotos reales.",
     corto: "Muebles y decoración",
     tema: "Rubros",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Del fondo blanco a un living" },
       { t: "p", texto: "La foto sobre fondo blanco sirve para la ficha de la tienda. En redes la gente compra la escena: el sillón en un living armado, la mesa servida. Con IA podés poner tu producto en un ambiente sin alquilar una casa ni contratar una producción." },
