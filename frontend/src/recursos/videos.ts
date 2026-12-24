@@ -1,4 +1,4 @@
-import { HOY, PLANES } from "./comun";
+import { PLANES } from "./comun";
 import { BASIC, VIGENCIA } from "./precios";
 import type { Guia } from "./tipos";
 
@@ -26,7 +26,7 @@ export const VIDEOS: Guia[] = [
       "UGC significa contenido generado por usuarios: fotos, videos y reseñas que parecen hechos por una persona común y no por una marca. Lo podés conseguir de tus clientes, contratando a un creador o haciéndolo con IA. Las marcas lo usan en sus redes y en anuncios porque se siente cercano y se mira como un video más.",
     corto: "Qué es el contenido UGC",
     tema: "Videos",
-    actualizado: HOY,
+    actualizado: "2026-12-23",
     bloques: [
       { t: "h2", texto: "Tipos y ejemplos de contenido UGC" },
       { t: "tabla", cabeza: ["Tipo", "Cómo es", "Sirve para"], filas: [
@@ -73,7 +73,7 @@ export const VIDEOS: Guia[] = [
     respuesta: `En Argentina un video UGC hecho por un creador cuesta entre USD 33 y USD 230, según su experiencia, sin contar el uso en anuncios (AG Creators Hub, noviembre de 2026). Con IA, el plan Basic de Postty cuesta ${BASIC} por mes y alcanza para unos 10 videos de 10 segundos: cerca de $16.000 cada uno.`,
     corto: "Cuánto cuesta un video UGC",
     tema: "Videos",
-    actualizado: HOY,
+    actualizado: "2026-12-22",
     bloques: [
       { t: "h2", texto: "Precios de un creador UGC" },
       { t: "tabla", cabeza: ["Experiencia", "En dólares", "En pesos"], filas: [
@@ -131,7 +131,7 @@ export const VIDEOS: Guia[] = [
       "Un buen guion UGC tiene tres partes: un comienzo que nombra un problema concreto, el producto resolviéndolo a la vista y una sola acción al final. Tiene que sonar a conversación y durar entre 10 y 30 segundos. Abajo hay doce para copiar: cambiá lo que está entre corchetes por tu producto.",
     corto: "Guiones para videos UGC",
     tema: "Videos",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Para mostrar un problema" },
       { t: "ul", items: [
@@ -187,7 +187,7 @@ export const VIDEOS: Guia[] = [
       "Una marca chica necesita seis videos: quién sos, tu producto estrella, cómo se usa, la duda más común, una prueba de que funciona y una oferta. Los que muestran personas y lugares reales conviene filmarlos. Los demás los podés hacer con IA. Postty los crea con tu logo, tus colores y tu tono.",
     corto: "Videos para Instagram y TikTok",
     tema: "Videos",
-    actualizado: "2026-12-16",
+    actualizado: "2026-12-23",
     bloques: [
       { t: "h2", texto: "Los seis videos, en orden" },
       { t: "tabla", cabeza: ["Video", "Qué cuenta", "¿Filmar o IA?", "Dónde va"], filas: [
@@ -261,7 +261,7 @@ export const VIDEOS: Guia[] = [
       "Para crear un video desde una foto necesitás una imagen nítida del producto, una acción simple y una herramienta de imagen a video. Photoroom y Creatify animan fotos de producto. Postty además suma una persona, un guion y tu marca, y lo publica. Antes de usarlo, compará el producto del video con el real.",
     corto: "Videos con IA desde una foto",
     tema: "Videos",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "1. Elegí bien la foto" },
       { t: "tabla", cabeza: ["Sirve", "No sirve"], filas: [
@@ -319,7 +319,7 @@ export const VIDEOS: Guia[] = [
       "Un avatar con IA es una persona digital que habla en tus videos sin que nadie filme. Podés elegir uno de una biblioteca, crear uno para tu marca o usar tu propia imagen y tu voz. En Postty están las tres opciones, con voces en español de Argentina. El avatar presenta el producto: no se hace pasar por cliente.",
     corto: "Avatares con IA",
     tema: "Videos",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Qué tipo de avatar te conviene" },
       { t: "tabla", cabeza: ["Tipo", "A favor", "Para tener en cuenta"], filas: [
@@ -368,7 +368,7 @@ export const VIDEOS: Guia[] = [
       "Un anuncio en video con IA se arma en cuatro partes: gancho, problema, producto en uso y una sola acción, en 10 a 20 segundos. La ventaja de la IA es probar: hacé el mismo video con tres comienzos distintos y dejá que los números elijan. Postty crea los videos, arma la campaña de Meta y te dice cuál pausar.",
     corto: "Anuncios en video con IA",
     tema: "Videos",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "La estructura, segundo a segundo" },
       { t: "tabla", cabeza: ["Segundo", "Qué pasa", "Ejemplo: una botella térmica"], filas: [
@@ -426,7 +426,7 @@ export const VIDEOS: Guia[] = [
       "El contenido con IA parece genérico cuando el pedido es genérico. Para evitarlo dale cuatro cosas: un producto, un cliente, una situación y un dato real. Después sacá los adjetivos y revisá que el producto se vea igual. Una herramienta que ya conoce tu marca, como Postty, te ahorra repetir ese contexto cada vez.",
     corto: "Crear contenido con IA",
     tema: "Redes",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
       { t: "h2", texto: "El mismo pedido, mal y bien" },
       { t: "tabla", cabeza: ["Genérico", "Con contexto"], filas: [
@@ -483,7 +483,7 @@ export const VIDEOS: Guia[] = [
       "Un carrusel funciona cuando la primera tarjeta promete algo, cada una de las siguientes agrega una sola idea y la última dice qué hacer. Con IA podés tener el texto y el diseño completos en minutos. Postty hace carruseles con tu logo, tus colores y tus productos, y te deja corregir tarjeta por tarjeta.",
     corto: "Carruseles con IA",
     tema: "Redes",
-    actualizado: HOY,
+    actualizado: "2026-12-23",
     bloques: [
       { t: "h2", texto: "Cómo hacer un carrusel en Instagram: qué va en cada tarjeta" },
       { t: "tabla", cabeza: ["Tarjeta", "Su trabajo", "Ejemplo"], filas: [

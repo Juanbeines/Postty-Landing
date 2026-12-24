@@ -1,4 +1,4 @@
-import { HOY, PLANES } from "./comun";
+import { PLANES } from "./comun";
 import { BASIC } from "./precios";
 import type { Guia } from "./tipos";
 
@@ -89,7 +89,7 @@ export const HUECOS: Guia[] = [
       "Para hacer fotos de producto con IA sacá una foto nítida con el celular y pedile a la herramienta una escena concreta, con el mismo producto. Sirve para redes y anuncios. Para la ficha de la tienda seguí usando la foto real. Postty hace las imágenes con IA a partir de tus productos, con tu logo y tus colores.",
     corto: "Fotos de producto con IA",
     tema: "Redes",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "La foto de base, en cinco minutos" },
       { t: "ol", items: [
@@ -146,7 +146,7 @@ export const HUECOS: Guia[] = [
       "Empezá por la tarea que más horas te lleva y menos te gusta. Para la mayoría de los emprendedores es el marketing: contenido, videos y anuncios. Ahí conviene una IA que conozca tu marca, como Postty. Para textos, cuentas y consultas, un chat como ChatGPT, Gemini o Claude. Sumá una por mes, no cinco juntas.",
     corto: "IA para emprendedores",
     tema: "Comparativas",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Qué tarea, con qué herramienta" },
       { t: "tabla", cabeza: ["Tarea", "Herramienta", "Ejemplo de pedido"], filas: [
@@ -193,7 +193,7 @@ export const HUECOS: Guia[] = [
       "El orden que funciona en un ecommerce es: página del producto, contenido, anuncios y recompra. La IA acelera los cuatro, pero no arregla un precio malo ni un envío caro. Postty lee los productos de tu Tiendanube, de Mercado Libre o de tu web y arma el contenido, los videos y las campañas de Meta de cada uno.",
     corto: "Marketing para ecommerce",
     tema: "Publicidad",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Primero, que la tienda convierta" },
       { t: "ul", items: [
@@ -248,7 +248,7 @@ export const HUECOS: Guia[] = [
       "Un calendario de contenido simple tiene tres publicaciones por semana: una que enseña, una que muestra el producto y una que vende. Abajo hay un modelo de cuatro semanas para copiar. Con Postty lo pedís en el chat, te crea las piezas y programa las publicaciones en tus redes cuando las aprobás.",
     corto: "Calendario de contenido",
     tema: "Redes",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
       { t: "h2", texto: "El modelo, para copiar" },
       { t: "tabla", cabeza: ["Semana", "Lunes: enseñar", "Miércoles: mostrar", "Viernes: vender"], filas: [

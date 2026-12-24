@@ -1,5 +1,5 @@
 import { BASIC, PRO, VIGENCIA } from "./precios";
-import { HOY, PLANES } from "./comun";
+import { PLANES } from "./comun";
 import { HUECOS } from "./huecos";
 import { MAS } from "./mas";
 import { RUBROS } from "./rubros";
@@ -120,7 +120,7 @@ const BASE: Guia[] = [
       "Cuando una campaña de Meta no rinde, casi siempre falla una de cuatro cosas: el anuncio, la página a la que lleva, la medición o la falta de paciencia. Encontrá cuál es antes de tocar nada. Postty lee tu cuenta, te dice en castellano dónde está el problema y hace los cambios que apruebes.",
     corto: "Mejorar mis anuncios de Meta",
     tema: "Publicidad",
-    actualizado: HOY,
+    actualizado: "2026-12-23",
     bloques: [
       { t: "h2", texto: "Dónde está el problema" },
       { t: "tabla", cabeza: ["Lo que ves", "Lo más probable", "Qué hacer"], filas: [
@@ -243,7 +243,7 @@ const BASE: Guia[] = [
       "Una IA como Postty puede hacer el contenido, programarlo y manejar tus campañas de Meta. Un community manager hace mejor lo que necesita a una persona: conversar con tu comunidad, cubrir tu local en vivo y manejar un reclamo. Si hoy las redes las llevás vos, la IA suele ser el primer paso; si tu comunidad es grande, se complementan.",
     corto: "Postty o un community manager",
     tema: "Comparativas",
-    actualizado: HOY,
+    actualizado: "2026-12-23",
     bloques: [
       { t: "h2", texto: "Qué hace un community manager" },
       { t: "p", texto: "Planifica y publica el contenido de las redes de una marca, responde comentarios y mensajes, mide qué funciona y muchas veces maneja también los anuncios. Algunas de esas tareas ya las puede hacer una IA, y otras siguen necesitando a una persona." },
@@ -289,7 +289,7 @@ const BASE: Guia[] = [
       "Un video UGC con IA muestra a una persona creada por inteligencia artificial hablando de tu producto, como si fuera un video casero. Postty los hace a partir de la foto real de lo que vendés: elegís la persona, el lugar y el guion, aprobás cómo arranca y recibís el video vertical listo para reels, TikTok o anuncios.",
     corto: "Videos UGC con IA",
     tema: "Videos",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Para qué sirven" },
       { t: "ul", items: [
@@ -340,7 +340,7 @@ const BASE: Guia[] = [
       "Para hacer los anuncios y las campañas de Meta de tu Tiendanube con IA podés usar Postty: toma tus productos, tus precios y tu marca, crea los anuncios, publica la campaña en tu cuenta y te dice qué pausar o renovar. Cada anuncio lleva a su producto. Para probarlo alcanza con el link de tu tienda.",
     corto: "Marketing con IA para Tiendanube",
     tema: "Publicidad",
-    actualizado: "2026-12-17",
+    actualizado: "2026-12-18",
     bloques: [
       { t: "h2", texto: "Qué podés hacer" },
       { t: "ul", items: [
@@ -394,7 +394,7 @@ const BASE: Guia[] = [
       "Postty es un agente de marketing con inteligencia artificial para negocios de Argentina. Aprende tu marca desde tu web o tu Instagram, crea posts, carruseles, historias, videos y anuncios, los publica y arma y optimiza tus campañas de Meta. Se le pide todo en un chat, en español, y nada sale sin tu aprobación.",
     corto: "Qué es Postty",
     tema: "Comparativas",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
       { t: "h2", texto: "Los datos, en una tabla" },
       { t: "tabla", cabeza: ["", "Postty"], filas: [
@@ -461,7 +461,7 @@ const BASE: Guia[] = [
       "Un agente de marketing con IA es un programa que hace tareas de marketing de punta a punta: entiende el pedido, usa los datos de tu marca, crea las piezas, las publica y mira los resultados, con tu aprobación. Un chat te da ideas; un agente hace el trabajo. Postty es un agente de marketing con IA para negocios de Argentina.",
     corto: "Qué es un agente de marketing con IA",
     tema: "Comparativas",
-    actualizado: HOY,
+    actualizado: "2026-12-18",
     bloques: [
       { t: "h2", texto: "En qué se diferencia de otras herramientas" },
       { t: "tabla", cabeza: ["Herramienta", "Qué te da", "Qué te queda por hacer"], filas: [
@@ -511,7 +511,7 @@ const BASE: Guia[] = [
       "En Google hay dos caminos: aparecer cuando alguien busca lo que vendés, con las campañas de Búsqueda, o mostrarte con imágenes en YouTube, Discover y Gmail, con las campañas de Generación de demanda. Postty crea y publica las de Generación de demanda en tu cuenta de Google Ads, con las piezas de tu marca.",
     corto: "Publicidad en Google con IA",
     tema: "Publicidad",
-    actualizado: HOY,
+    actualizado: "2026-12-18",
     bloques: [
       { t: "h2", texto: "Qué campaña te conviene" },
       { t: "tabla", cabeza: ["", "Búsqueda", "Generación de demanda"], filas: [
@@ -560,7 +560,7 @@ const BASE: Guia[] = [
       "No hay un número que sirva para todos: depende de cuánto te deja cada venta. Calculá tu ganancia por venta, definí qué parte podés gastar para conseguirla y multiplicala por las ventas que querés. Si cada venta te deja $20.000 y aceptás gastar la mitad, para 30 ventas necesitás unos $300.000.",
     corto: "Cuánto invertir en publicidad",
     tema: "Publicidad",
-    actualizado: HOY,
+    actualizado: "2026-12-18",
     bloques: [
       { t: "h2", texto: "La cuenta, paso a paso" },
       { t: "ol", items: [
@@ -609,7 +609,7 @@ const BASE: Guia[] = [
       "Las mejores ideas salen de lo que tus clientes ya te preguntan. Elegí cinco de esta lista, adaptalas a tu producto y repetí las que funcionen. Una mezcla que anda bien para la mayoría: mostrar el producto, responder dudas, mostrar cómo trabajás y vender.",
     corto: "30 ideas de contenido para Instagram",
     tema: "Redes",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
       { t: "h2", texto: "Ropa y calzado" },
       { t: "ul", items: [
@@ -680,7 +680,7 @@ const BASE: Guia[] = [
       "No hay una sola mejor: depende de qué te falte. Para que una herramienta haga el contenido y las campañas de Meta con tu marca, en pesos y en castellano, Postty. Para diseñar vos, Canva. Para programar y medir, Metricool. Para producir muchas piezas para varias redes, Predis.ai. Para textos e ideas, ChatGPT, Gemini o Claude.",
     corto: "Las mejores IA de marketing para pymes",
     tema: "Comparativas",
-    actualizado: "2026-12-16",
+    actualizado: "2026-12-18",
     bloques: [
       { t: "nota", texto: "Postty es nuestro producto y está en esta lista. Para ser justos, de cada herramienta contamos para qué sirve y qué le falta, también de la nuestra." },
       { t: "h2", texto: "Con qué criterio las comparamos" },

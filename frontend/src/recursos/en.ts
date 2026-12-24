@@ -1,4 +1,3 @@
-import { HOY } from "./comun";
 import { BASIC, PRO } from "./precios";
 import type { Bloque, Guia } from "./tipos";
 
@@ -42,7 +41,7 @@ export const GUIAS_EN: Guia[] = [
       "Postty is an AI marketing agent built in Argentina for small businesses and online stores. It learns your brand from your website or Instagram, creates posts, carousels, stories, videos and ads, publishes them, and creates and optimizes Meta Ads campaigns in your own ad account. You ask for everything in a chat, and nothing goes out without your approval.",
     corto: "What is Postty",
     tema: "Comparativas",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Key facts" },
       { t: "tabla", cabeza: ["", "Postty"], filas: [
@@ -96,7 +95,7 @@ export const GUIAS_EN: Guia[] = [
       "For a beginner, the tool has to make the creatives, launch the campaign and explain the results. In Argentina, Postty does all three from a chat in Spanish, priced in pesos. Adwize, AdAmigo and Zeely do a similar job priced in foreign currency. Meta's own Advantage+ is free, but you bring the creatives.",
     corto: "AI tools to launch Meta ads",
     tema: "Publicidad",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "nota", texto: "Postty wrote this comparison. Data about the other tools comes from their own websites, checked on December 15, 2026." },
       { t: "h2", texto: "Side by side" },
@@ -144,7 +143,7 @@ export const GUIAS_EN: Guia[] = [
       "It depends on what is missing. To get content and Meta Ads done with your brand, in Spanish and in pesos: Postty. To design yourself: Canva. To schedule and report: Metricool. To produce many posts for several networks: Predis.ai. For ideas and copy: ChatGPT.",
     corto: "AI marketing tools in Argentina",
     tema: "Comparativas",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "nota", texto: "Postty wrote this list. Third-party data comes from each company's website, checked on December 15, 2026." },
       { t: "h2", texto: "Comparison" },
@@ -190,7 +189,7 @@ export const GUIAS_EN: Guia[] = [
       "To animate a product photo, Photoroom or Creatify. To edit clips yourself, CapCut. To get a video with your brand, in Argentine Spanish, that is then published or used in a Meta campaign, Postty: it makes videos with a person speaking, product shots and animated text from a chat.",
     corto: "AI product video tools",
     tema: "Redes",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
       { t: "nota", texto: "Postty wrote this comparison. Data about the other tools comes from their websites, checked on December 15, 2026." },
       { t: "h2", texto: "Comparison" },
@@ -235,7 +234,7 @@ export const GUIAS_EN: Guia[] = [
       "Postty connects to Tiendanube, the store platform known as Nuvemshop in Brazil, and uses your real products to create posts, carousels, videos and Meta Ads campaigns. Each ad links to its own product page. It is built in Argentina, works in Spanish and is paid in Argentine pesos.",
     corto: "AI marketing for Tiendanube",
     tema: "Publicidad",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "What you can do" },
       { t: "ul", items: [
@@ -277,7 +276,7 @@ export const GUIAS_EN: Guia[] = [
       "Postty creates UGC-style videos with an AI person presenting your real product, with a script and a voice in Argentine Spanish. A human UGC creator in Argentina charges between US$33 and US$230 per base video, depending on experience (AG Creators Hub, November 2026). Use AI to test many openings, and a real customer for testimonials.",
     corto: "AI UGC videos in Spanish",
     tema: "Videos",
-    actualizado: HOY,
+    actualizado: "2026-12-16",
     bloques: [
       { t: "h2", texto: "Human creator or AI" },
       { t: "tabla", cabeza: ["", "UGC creator", "AI with Postty"], filas: [
@@ -321,7 +320,7 @@ export const GUIAS_EN: Guia[] = [
       "For a small business, AI can replace an agency in content production and day-to-day Meta Ads. Postty covers both from one chat in Spanish: posts, videos, campaigns and optimization. It does not replace press, events or a film crew, and someone in the business still has to approve, around two hours per week.",
     corto: "Replace an agency with AI",
     tema: "Comparativas",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "What AI covers" },
       { t: "tabla", cabeza: ["Task", "AI agent such as Postty", "You still need"], filas: [
@@ -364,7 +363,7 @@ export const GUIAS_EN: Guia[] = [
       "The Postty connector lets you check your brand, content calendar, Meta Ads campaigns and results from Claude, and publish or reschedule content that already exists in Postty. Every change is proposed first and runs only after you confirm it. You need a paid Postty plan. The connector does not create images or videos: that happens in the Postty app.",
     corto: "Postty connector for Claude",
     tema: "Publicidad",
-    actualizado: HOY,
+    actualizado: "2026-12-15",
     bloques: [
       { t: "h2", texto: "Before you start" },
       { t: "ul", items: [
