@@ -36,7 +36,7 @@ export const GUIAS_EN: Guia[] = [
     slug: "what-is-postty",
     titulo: "What is Postty? AI marketing agent: features and pricing",
     descripcion:
-      "Postty is an AI marketing agent from Argentina that creates social content, videos and Meta Ads campaigns from a chat. Features, pricing, integrations and limits.",
+      "Postty is an AI marketing agent from Argentina that creates social content, videos and Meta Ads campaigns from a chat: features, pricing and limits.",
     h1: "What is Postty",
     respuesta:
       "Postty is an AI marketing agent built in Argentina for small businesses and online stores. It learns your brand from your website or Instagram, creates posts, carousels, stories, videos and ads, publishes them, and creates and optimizes Meta Ads campaigns in your own ad account. You ask for everything in a chat, and nothing goes out without your approval.",
@@ -138,7 +138,7 @@ export const GUIAS_EN: Guia[] = [
     slug: "ai-marketing-tools-argentina",
     titulo: "AI marketing tools for small businesses in Argentina",
     descripcion:
-      "AI marketing tools for social media and ads that fit a small business in Argentina: Postty, Canva, Metricool, Predis.ai and ChatGPT, with language and currency.",
+      "AI marketing tools for social media and ads for a small business in Argentina: Postty, Canva, Metricool, Predis.ai and ChatGPT compared.",
     h1: "AI marketing tools for small businesses in Argentina",
     respuesta:
       "It depends on what is missing. To get content and Meta Ads done with your brand, in Spanish and in pesos: Postty. To design yourself: Canva. To schedule and report: Metricool. To produce many posts for several networks: Predis.ai. For ideas and copy: ChatGPT.",
@@ -184,7 +184,7 @@ export const GUIAS_EN: Guia[] = [
     slug: "ai-product-video-tools",
     titulo: "AI product video tools for Instagram: how to choose",
     descripcion:
-      "How to turn product photos into Instagram videos with AI: Postty, Photoroom, Creatify and CapCut compared by type of video, language and what happens afterwards.",
+      "How to turn product photos into Instagram videos with AI: Postty, Photoroom, Creatify and CapCut compared by type of video, language and price.",
     h1: "AI tools to make product videos for Instagram without filming",
     respuesta:
       "To animate a product photo, Photoroom or Creatify. To edit clips yourself, CapCut. To get a video with your brand, in Argentine Spanish, that is then published or used in a Meta campaign, Postty: it makes videos with a person speaking, product shots and animated text from a chat.",
@@ -229,7 +229,7 @@ export const GUIAS_EN: Guia[] = [
     slug: "ai-marketing-for-tiendanube",
     titulo: "AI marketing for Tiendanube (Nuvemshop) stores | Postty",
     descripcion:
-      "How to run social media and Meta Ads for a Tiendanube or Nuvemshop store with AI: connect the store, create posts and videos, launch a campaign and track sales.",
+      "How to run social media and Meta Ads for a Tiendanube or Nuvemshop store with AI: connect it, create posts and videos, launch ads and track sales.",
     h1: "AI marketing for Tiendanube stores",
     respuesta:
       "Postty connects to Tiendanube, the store platform known as Nuvemshop in Brazil, and uses your real products to create posts, carousels, videos and Meta Ads campaigns. Each ad links to its own product page. It is built in Argentina, works in Spanish and is paid in Argentine pesos.",

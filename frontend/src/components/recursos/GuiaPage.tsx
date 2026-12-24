@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { guiaEnPorSlug } from "@/recursos/en";
-import { guiaPorSlug } from "@/recursos/guias";
+import { GUIAS_EN, guiaEnPorSlug } from "@/recursos/en";
+import { GUIAS, guiaPorSlug } from "@/recursos/guias";
 import { inline, plano } from "@/recursos/texto";
 import type { Bloque, Guia, Idioma } from "@/recursos/tipos";
 import Abanico from "./Abanico";
@@ -13,8 +13,8 @@ export const SITIO = "https://www.posttyai.com";
 export const urlGuia = (slug: string, idioma: Idioma = "es") => `${SITIO}${idioma === "en" ? "/en" : ""}/${slug}/`;
 
 const TEXTOS = {
-  es: { por: "Por el equipo de Postty", corta: "La respuesta corta", faq: "Preguntas frecuentes", seguir: "Seguí leyendo", fuentes: "Fuentes", inicio: "Inicio" },
-  en: { por: "By the Postty team", corta: "The short answer", faq: "Frequently asked questions", seguir: "Keep reading", fuentes: "Sources", inicio: "Home" },
+  es: { por: "Por el equipo de Postty", corta: "La respuesta corta", faq: "Preguntas frecuentes", seguir: "Seguí leyendo", mas: "Más guías de este tema", fuentes: "Fuentes", inicio: "Inicio" },
+  en: { por: "By the Postty team", corta: "The short answer", faq: "Frequently asked questions", seguir: "Keep reading", mas: "More guides on this topic", fuentes: "Sources", inicio: "Home" },
 };
 
 const ancla = (t: string) =>
@@ -92,6 +92,8 @@ export default function GuiaPage({ guia, idioma = "es" }: { guia: Guia; idioma?:
   const base = idioma === "en" ? "/en" : "";
   const url = urlGuia(guia.slug, idioma);
   const relacionadas = guia.relacionadas.map(idioma === "en" ? guiaEnPorSlug : guiaPorSlug).filter((g): g is Guia => !!g);
+  // Todas las guías del mismo tema enlazadas entre sí: ninguna queda con un solo link que llegue.
+  const delTema = (idioma === "en" ? GUIAS_EN : GUIAS).filter((g) => g.tema === guia.tema && g.slug !== guia.slug && !guia.relacionadas.includes(g.slug));
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -175,6 +177,17 @@ export default function GuiaPage({ guia, idioma = "es" }: { guia: Guia; idioma?:
               ))}
             </ul>
           </section>
+
+          {delTema.length > 0 && (
+            <nav aria-label={t.mas} className="pt-10 text-center">
+              <h2 className="text-[14px] font-semibold text-[#0D1522]/70">{t.mas}</h2>
+              <ul className="mx-auto mt-3 flex max-w-3xl flex-wrap justify-center gap-x-5 gap-y-2 text-[14px]">
+                {delTema.map((g) => (
+                  <li key={g.slug}><Link href={`${base}/${g.slug}/`} className="text-[#0D1522]/60 underline decoration-[#0D1522]/15 underline-offset-4 hover:text-[#0D1522]">{g.corto}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           {guia.fuentes && (
             <section className="pt-12 text-center text-[14px] text-[#0D1522]/60">

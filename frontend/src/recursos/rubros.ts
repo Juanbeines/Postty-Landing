@@ -77,7 +77,7 @@ export const RUBROS: Guia[] = [
     slug: "ia-para-restaurantes-y-gastronomia",
     titulo: "IA para el marketing de restaurantes | Postty",
     descripcion:
-      "Cómo usar IA en un restaurante, bar, cafetería o delivery de Argentina: qué publicar, qué mostrar en los anuncios, qué herramienta sirve para cada cosa y cuánto cuesta.",
+      "Cómo usar IA en un restaurante, bar, cafetería o delivery de Argentina: qué publicar, qué mostrar en los anuncios, qué herramienta usar y cuánto cuesta.",
     h1: "IA para el marketing de restaurantes, bares y cafeterías",
     respuesta:
       "Para el marketing de un restaurante conviene separar dos cosas. Para crear el contenido de Instagram y los anuncios de tu zona, Postty los hace con IA a partir de tu marca. Para tomar pedidos, reservas y fidelizar por WhatsApp hacen falta otras herramientas, de gestión gastronómica. Se complementan.",
@@ -133,7 +133,7 @@ export const RUBROS: Guia[] = [
     slug: "ia-para-peluquerias-y-estetica",
     titulo: "IA para peluquerías y centros de estética | Postty",
     descripcion:
-      "Cómo usar IA para llenar la agenda de una peluquería, barbería, salón de uñas o centro de estética: qué publicar, qué anuncios rechaza Meta y qué hacer en su lugar.",
+      "Cómo usar IA para llenar la agenda de una peluquería, barbería o centro de estética: qué publicar, qué anuncios rechaza Meta y qué hacer en su lugar.",
     h1: "IA para peluquerías, barberías y centros de estética",
     respuesta:
       "En belleza la IA sirve para sostener el Instagram y los anuncios: consejos, turnos disponibles, promociones y videos. Las fotos de los trabajos tienen que ser reales. Postty arma ese contenido con tu marca, lo programa y crea campañas de Meta para tu zona, cuidando lo que Meta rechaza en este rubro.",
@@ -184,7 +184,7 @@ export const RUBROS: Guia[] = [
     slug: "ia-para-consultorios-y-clinicas",
     titulo: "IA para el marketing de consultorios y clínicas | Postty",
     descripcion:
-      "Cómo hacer el marketing de un consultorio, clínica u odontología con IA sin prometer resultados: qué contenido genera confianza, qué límites pone Meta y qué herramienta usar.",
+      "Marketing con IA para un consultorio, clínica u odontología sin prometer resultados: qué contenido genera confianza, qué límites pone Meta y qué usar.",
     h1: "IA para el marketing de consultorios, clínicas y odontólogos",
     respuesta:
       "En salud el contenido tiene que generar confianza, no prometer. La IA ayuda a explicar tratamientos, responder dudas frecuentes y avisar turnos de forma constante. Postty hace esos posts, videos y anuncios con la identidad de tu consultorio. Un profesional tiene que revisar cada pieza antes de que salga.",
@@ -233,7 +233,7 @@ export const RUBROS: Guia[] = [
     slug: "ia-para-inmobiliarias",
     titulo: "IA para inmobiliarias: redes y anuncios | Postty",
     descripcion:
-      "Cómo usar IA en una inmobiliaria sin inventar propiedades: qué publicar, cómo repartir la semana, qué no tiene que tocar la IA y qué herramienta hace el contenido.",
+      "Cómo usar IA en una inmobiliaria sin inventar propiedades: qué publicar, cómo repartir la semana, qué no tiene que tocar la IA y qué herramienta usar.",
     h1: "IA para inmobiliarias: qué automatizar y qué no",
     respuesta:
       "En una inmobiliaria la IA sirve para el contenido que no es una propiedad: requisitos, dudas, barrio, operaciones cerradas. Las propiedades van siempre con fotos reales. Postty arma los posts, carruseles, videos y anuncios con tu marca y con las fotos que le pasás, y los programa.",
@@ -330,7 +330,7 @@ export const RUBROS: Guia[] = [
     slug: "ia-para-estudios-profesionales",
     titulo: "IA para estudios contables, jurídicos y consultoras | Postty",
     descripcion:
-      "Cómo conseguir consultas con IA en un estudio contable, jurídico o una consultora: contenido alrededor de los vencimientos, qué no prometer y qué herramienta usar.",
+      "Cómo conseguir consultas con IA en un estudio contable, jurídico o una consultora: contenido según los vencimientos, qué no prometer y qué usar.",
     h1: "IA para el marketing de estudios contables, jurídicos y consultoras",
     respuesta:
       "Un estudio profesional consigue consultas explicando bien, no vendiendo. La IA sirve para convertir lo que respondés todas las semanas en posts, carruseles y videos, y para programarlos alrededor de los vencimientos. Postty hace las piezas con tu identidad; vos revisás que el dato sea correcto.",
