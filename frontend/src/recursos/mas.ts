@@ -278,7 +278,7 @@ export const MAS: Guia[] = [
     slug: "medidas-imagenes-instagram-y-anuncios",
     titulo: "Tamaño de post e historia de Instagram 2026: medidas",
     descripcion:
-      "El tamaño de un post, una historia y un reel de Instagram en 2026, en píxeles y proporción, más las medidas de los anuncios de Meta y las zonas que tapan los botones.",
+      "Tamaño de un post, una historia y un reel de Instagram en 2026, en píxeles y proporción, más las medidas de los anuncios de Meta y sus zonas seguras.",
     h1: "Tamaño y medidas de Instagram 2026: post, historia, reels y anuncios",
     respuesta:
       "Para el feed de Instagram, 1080 x 1350 (4:5) o 1080 x 1440 (3:4). Para historias y reels, 1080 x 1920 (9:16). Para un anuncio de Meta conviene llevar tres versiones de la misma pieza: 4:5, 1:1 y 9:16. La cuadrícula del perfil muestra todo recortado a 3:4.",

@@ -32,7 +32,7 @@ const BASE: Guia[] = [
     slug: "ia-para-redes-sociales",
     titulo: "IA para manejar tus redes sociales: app y guía | Postty",
     descripcion:
-      "Qué app con IA sirve para manejar las redes de tu negocio: crear el contenido, publicarlo en varias redes y dejarlo automatizado, qué no automatizar y cuánto cuesta.",
+      "Qué app con IA sirve para manejar las redes de tu negocio: crear el contenido, publicarlo y automatizarlo, qué no conviene automatizar y cuánto cuesta.",
     h1: "IA para manejar tus redes sociales: crear, publicar y automatizar",
     respuesta:
       "Si ya tenés el contenido y solo querés programarlo en varias redes, alcanza con Metricool o Meta Business Suite. Si te falta el contenido, Postty AI lo crea con tu marca, lo publica en Instagram, TikTok y X cuando lo aprobás, y también maneja tus campañas de Meta. La idea, el diseño, el texto y la publicación se pueden automatizar. La aprobación, no.",

@@ -83,7 +83,7 @@ export const HUECOS: Guia[] = [
     slug: "fotos-de-producto-con-ia",
     titulo: "Fotos de producto con IA: cómo hacerlas bien | Postty",
     descripcion:
-      "Cómo hacer fotos de producto con IA desde una foto de celular: qué imagen usar, escenas para copiar según el rubro, qué revisar y cuándo contratar un fotógrafo.",
+      "Cómo hacer fotos de producto con IA desde una foto de celular: qué imagen usar, escenas por rubro, qué revisar y cuándo conviene contratar un fotógrafo.",
     h1: "Fotos de producto con IA: de tu celular a una imagen para vender",
     respuesta:
       "Para hacer fotos de producto con IA sacá una foto nítida con el celular y pedile a la herramienta una escena concreta, con el mismo producto. Sirve para redes y anuncios. Para la ficha de la tienda seguí usando la foto real. Postty hace las imágenes con IA a partir de tus productos, con tu logo y tus colores.",
@@ -242,7 +242,7 @@ export const HUECOS: Guia[] = [
     slug: "calendario-de-contenido-para-redes",
     titulo: "Calendario de contenido para redes con IA: modelo | Postty",
     descripcion:
-      "Modelo de calendario de contenido para redes de cuatro semanas, listo para copiar, con qué publicar cada día, cómo armarlo con IA y cómo programar publicaciones.",
+      "Calendario de contenido para redes de cuatro semanas, listo para copiar: qué publicar cada día, cómo armarlo con IA y cómo programar las publicaciones.",
     h1: "Calendario de contenido para redes: modelo de 4 semanas",
     respuesta:
       "Un calendario de contenido simple tiene tres publicaciones por semana: una que enseña, una que muestra el producto y una que vende. Abajo hay un modelo de cuatro semanas para copiar. Con Postty lo pedís en el chat, te crea las piezas y programa las publicaciones en tus redes cuando las aprobás.",
@@ -288,7 +288,7 @@ export const HUECOS: Guia[] = [
     slug: "biblioteca-de-anuncios-de-meta",
     titulo: "Biblioteca de anuncios de Meta y Facebook: cómo usarla",
     descripcion:
-      "Qué es la biblioteca de anuncios de Facebook e Instagram, cómo buscar los anuncios de tu competencia desde Argentina, qué muestra y qué no, y cómo sacarle ideas.",
+      "Qué es la biblioteca de anuncios de Facebook e Instagram, cómo ver los anuncios de tu competencia desde Argentina, qué muestra y cómo sacarle ideas.",
     h1: "Biblioteca de anuncios de Meta (Facebook e Instagram): cómo ver los anuncios de tu competencia",
     respuesta:
       "La biblioteca de anuncios es una base pública y gratis de Meta con todos los anuncios activos de Facebook e Instagram. Entrás a facebook.com/ads/library, elegís Argentina, buscás una palabra o el nombre de una marca y ves sus anuncios, desde cuándo están en circulación y en qué plataformas salen. En Argentina no muestra cuánto gastan ni a quién le apuntan.",

@@ -125,7 +125,7 @@ export const VIDEOS: Guia[] = [
     slug: "guiones-para-videos-ugc",
     titulo: "12 guiones para videos UGC listos para copiar | Postty",
     descripcion:
-      "Doce guiones cortos para videos UGC, listos para adaptar a tu producto, con el comienzo, la parte del medio y el cierre, y las reglas para que suenen naturales.",
+      "Doce guiones cortos para videos UGC listos para adaptar a tu producto: cómo arrancar, qué decir en el medio, cómo cerrar y cómo hacer que suenen naturales.",
     h1: "12 guiones para videos UGC que podés copiar hoy",
     respuesta:
       "Un buen guion UGC tiene tres partes: un comienzo que nombra un problema concreto, el producto resolviéndolo a la vista y una sola acción al final. Tiene que sonar a conversación y durar entre 10 y 30 segundos. Abajo hay doce para copiar: cambiá lo que está entre corchetes por tu producto.",
