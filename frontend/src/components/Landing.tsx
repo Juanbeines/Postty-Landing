@@ -1680,8 +1680,7 @@ export default function Landing() {
       <main className="flex-1 md:flex-initial">
       {/* ── Hero ──
           Studio set with five finished ads fanned like a hand of cards; they
-          tip back into the backdrop on scroll. The previous still-image hero
-          (hero-final.webp / hero-mobile.webp) stays in /public. */}
+          tip back into the backdrop on scroll. */}
       <HeroFan appUrl={EMPEZAR_URL} />
 
       {/* Problem cards removed — archived in src/components/_extras/ProblemCardsStack.tsx */}
