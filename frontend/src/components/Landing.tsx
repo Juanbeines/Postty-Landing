@@ -1591,6 +1591,13 @@ export default function Landing() {
               {t.howItWorks}
             </a>
             <a
+              href="#como-funciona"
+              onClick={(e) => { e.preventDefault(); trackEvent("Lead", { content_name: "header_probar", content_category: "trial_intent" }); irALaPrueba(); }}
+              className={"whitespace-nowrap transition hover:text-[#0D1522]"}
+            >
+              {t.probar}
+            </a>
+            <a
               href="#pricing"
               className={"whitespace-nowrap transition hover:text-[#0D1522]"}
             >
@@ -1603,8 +1610,8 @@ export default function Landing() {
               neutral pill copy); hero CTA keeps the green brand color. */}
           <a
             href="#como-funciona"
-            onClick={(e) => { e.preventDefault(); trackEvent("Lead", { content_name: "header_probar", content_category: "trial_intent" }); irALaPrueba(); }}
-            className="inline-flex h-9 shrink-0 items-center justify-center rounded-full leading-none bg-white/15 px-4 text-sm font-medium text-[#0D1522] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-xl transition hover:bg-white/25"
+            onClick={(e) => { e.preventDefault(); trackEvent("Lead", { content_name: "header_probar_mobile", content_category: "trial_intent" }); irALaPrueba(); }}
+            className="inline-flex h-9 shrink-0 items-center justify-center rounded-full leading-none bg-white/15 px-4 md:hidden text-sm font-medium text-[#0D1522] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-xl transition hover:bg-white/25"
           >
             {t.probar}
           </a>
