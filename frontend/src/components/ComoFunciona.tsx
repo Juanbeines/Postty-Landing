@@ -69,6 +69,13 @@ const LOGOS = ["instagram", "tiendanube", "meta", "tiktok", "mercadolibre", "goo
 const TIEMPOS: [number, number][] = [[-1, 0.7], [0.95, 2.12], [3.72, 5.15], [5.3, 6.52], [7.05, 9.55]];
 const IAS: [string, string][] = [["whatsapp", "WhatsApp"], ["claude", "Claude"], ["gemini", "Gemini"], ["openai", "GPT"], ["grok", "Grok"]];
 const PANTALLA = 72; // svh de scroll por cada «pantalla» del recorrido
+/** El botón «Probar» del encabezado: salta derecho a la prueba gratis del final.
+ *  La sección escucha el aviso y sabe dónde queda; sin ella, cae al ancla. */
+const PROBAR = "postty:ir-a-la-prueba";
+export function irALaPrueba() {
+  const ev = new Event(PROBAR, { cancelable: true });
+  if (dispatchEvent(ev)) document.getElementById("como-funciona")?.scrollIntoView({ behavior: "smooth" });
+}
 const CAJA: [number, number] = [360, 794];
 
 /** Al irse, la escena sube a la mitad de la velocidad de la página (el borde con el que entra y sale lo dibuja la escena). */
@@ -266,9 +273,23 @@ export default function ComoFunciona() {
       visible = e.isIntersecting;
       if (visible) { if (!raf) { antes = 0; ultimoY = scrollY; raf = requestAnimationFrame(cuadro); } } else { raiz.removeAttribute("data-oscuro"); mostrar(false); }
     });
+    /* «Probar» del encabezado: un salto derecho al final del recorrido, con la prueba puesta. */
+    const aLaPrueba = (e: Event) => {
+      e.preventDefault(); preparar();
+      const r = sec.getBoundingClientRect(), tramo = Math.max(1, r.height - zon.offsetHeight) / FIN;
+      scrollTo({ top: scrollY + r.top + HASTA * tramo, behavior: "instant" as ScrollBehavior });
+    };
+    addEventListener(PROBAR, aLaPrueba);
     cerca.observe(sec); ver.observe(sec);
-    return () => { vivo = false; visible = false; cancelAnimationFrame(raf); cerca.disconnect(); clearTimeout(espera); ["scroll", "touchstart", "wheel", "keydown"].forEach((e) => removeEventListener(e, yaMismo)); ver.disconnect(); DEDO.forEach((e) => removeEventListener(e, conDedo)); GESTO.forEach((e) => removeEventListener(e, conGesto)); raiz.removeAttribute("data-oscuro"); mundo?.soltar(); };
+    return () => { removeEventListener(PROBAR, aLaPrueba); vivo = false; visible = false; cancelAnimationFrame(raf); cerca.disconnect(); clearTimeout(espera); ["scroll", "touchstart", "wheel", "keydown"].forEach((e) => removeEventListener(e, yaMismo)); ver.disconnect(); DEDO.forEach((e) => removeEventListener(e, conDedo)); GESTO.forEach((e) => removeEventListener(e, conGesto)); raiz.removeAttribute("data-oscuro"); mundo?.soltar(); };
   }, [textosEscena, ponerFase]);
+
+  /* Sin película (movimiento reducido o sin WebGL): «Probar» baja a la caja de la prueba. */
+  useEffect(() => {
+    if (!quieto) return;
+    const ir = (e: Event) => { e.preventDefault(); document.getElementById("prueba-gratis")?.scrollIntoView({ behavior: "smooth", block: "center" }); };
+    addEventListener(PROBAR, ir); return () => removeEventListener(PROBAR, ir);
+  }, [quieto]);
 
   /* Sin fondos oscuros sobre la foto: el texto se sostiene con una sombra pegada a la letra. */
   const sombra = "[text-shadow:0_0_2px_rgba(44,25,8,.28),0_1px_18px_rgba(44,25,8,.42)]";
@@ -289,7 +310,7 @@ export default function ComoFunciona() {
             </li>
           ))}
         </ol>
-        <div className="mx-auto mt-10 max-w-[620px] rounded-[32px] bg-[#8A6A48] px-5 py-12"><Prueba titulo={c.prueba} /></div>
+        <div id="prueba-gratis" className="mx-auto mt-10 max-w-[620px] scroll-mt-24 rounded-[32px] bg-[#8A6A48] px-5 py-12"><Prueba titulo={c.prueba} /></div>
       </section>
     );
   }

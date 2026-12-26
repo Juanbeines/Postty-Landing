@@ -14,7 +14,7 @@ import GiftTeaser from "@/components/GiftTeaser";
 import CreativeSphereSection from "@/components/CreativeSphereSection";
 import BrandContentModal from "@/components/BrandContentModal";
 import Confetti from "@/components/Confetti";
-import ComoFunciona from "@/components/ComoFunciona";
+import ComoFunciona, { irALaPrueba } from "@/components/ComoFunciona";
 import HeroFan from "@/components/HeroFan";
 import StudioBackdrop from "@/components/StudioBackdrop";
 import Cierre from "@/components/Cierre";
@@ -1448,6 +1448,7 @@ const PAGE_COPY = {
     pricing: "Precios",
     whatsapp: "Contactar por WhatsApp",
     login: "Iniciar sesión",
+    probar: "Probar",
     whyTitle: "¿Por qué Postty?",
     whySub: "Tu equipo",
     linkedin: (name: string) => `LinkedIn de ${name}`,
@@ -1463,6 +1464,7 @@ const PAGE_COPY = {
     pricing: "Pricing",
     whatsapp: "Contact us on WhatsApp",
     login: "Log in",
+    probar: "Try it",
     whyTitle: "Why Postty?",
     whySub: "Your team",
     linkedin: (name: string) => `${name} on LinkedIn`,
@@ -1589,6 +1591,13 @@ export default function Landing() {
               {t.howItWorks}
             </a>
             <a
+              href="#como-funciona"
+              onClick={(e) => { e.preventDefault(); trackEvent("Lead", { content_name: "header_probar", content_category: "trial_intent" }); irALaPrueba(); }}
+              className={"whitespace-nowrap transition hover:text-[#0D1522]"}
+            >
+              {t.probar}
+            </a>
+            <a
               href="#pricing"
               className={"whitespace-nowrap transition hover:text-[#0D1522]"}
             >
@@ -1599,6 +1608,13 @@ export default function Landing() {
               so it shows on every viewport, sitting between the brand
               and the Iniciar sesión pill. Icon is dark (matches the
               neutral pill copy); hero CTA keeps the green brand color. */}
+          <a
+            href="#como-funciona"
+            onClick={(e) => { e.preventDefault(); trackEvent("Lead", { content_name: "header_probar_mobile", content_category: "trial_intent" }); irALaPrueba(); }}
+            className="inline-flex h-9 shrink-0 items-center justify-center rounded-full leading-none bg-white/15 px-4 md:hidden text-sm font-medium text-[#0D1522] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] backdrop-blur-xl transition hover:bg-white/25"
+          >
+            {t.probar}
+          </a>
           <a
             href={buildWhatsAppUrl(locale)}
             target="_blank"
@@ -1655,6 +1671,13 @@ export default function Landing() {
             transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
             className="flex items-center gap-2"
           >
+            <a
+              href="#como-funciona"
+              onClick={(e) => { e.preventDefault(); trackEvent("Lead", { content_name: "header_probar_scrolled", content_category: "trial_intent" }); irALaPrueba(); }}
+              className="inline-flex h-9 items-center justify-center rounded-full bg-white/25 px-5 text-sm font-medium text-[#0D1522] shadow-[0_8px_32px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.5)] backdrop-blur-2xl backdrop-saturate-150 transition hover:bg-white/40"
+            >
+              {t.probar}
+            </a>
             <a
               href={buildWhatsAppUrl(locale)}
               target="_blank"
