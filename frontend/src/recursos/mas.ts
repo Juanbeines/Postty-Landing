@@ -5,6 +5,10 @@ import type { Guia } from "./tipos";
 const METRICOOL = { texto: "Metricool: planes y precios", url: "https://metricool.com/pricing/" };
 const METRICOOL_ADS = { texto: "Metricool: crear campañas de Meta Ads", url: "https://help.metricool.com/create-meta-ads-campaigns-from-metricool-4t3tx" };
 const SALEADS = { texto: "SaleADS.ai: sitio oficial y precios", url: "https://saleads.ai/" };
+const CREATIFY = { texto: "Creatify: precios", url: "https://creatify.ai/pricing" };
+const ZEELY_PRECIOS = { texto: "Zeely: precios", url: "https://zeely.ai/price/" };
+const ADLY = { texto: "Adly: precios", url: "https://getadly.com/ui/pricing.html" };
+const ADCREATIVE = { texto: "AdCreative.ai: sitio oficial", url: "https://www.adcreative.ai/" };
 const PREDIS = { texto: "Predis.ai: planes y precios", url: "https://predis.ai/pricing/" };
 const CANVA_GROW = { texto: "Canva: novedades de Canva Grow (junio de 2026)", url: "https://www.canva.com/newsroom/news/canva-grow/" };
 const CANVA_META = { texto: "Canva: publicar anuncios en Meta", url: "https://www.canva.com/help/publish-to-meta/" };
@@ -394,15 +398,15 @@ export const MAS: Guia[] = [
     slug: "alternativas-a-metricool",
     titulo: "Alternativas a Metricool, Canva y Predis.ai (2026) | Postty",
     descripcion:
-      "Metricool, Canva, Predis.ai y Postty comparados con el mismo criterio: qué hace cada una, qué te queda a vos, precios y cuándo conviene quedarte donde estás.",
+      "Metricool, Canva, Predis.ai, Creatify, Zeely y Postty comparados: qué hace cada una, si publica en Meta, precios y cuándo conviene quedarte donde estás.",
     h1: "Alternativas a Metricool, Canva y Predis.ai",
     respuesta:
       "Depende de qué te falte. Para programar en muchas redes y medir, Metricool. Para diseñar vos, Canva. Para producir muchas piezas para varias redes, Predis.ai. Si lo que te falta es el contenido hecho con tu marca y alguien que maneje tus campañas de Meta, la alternativa es Postty AI, en español y en pesos.",
     corto: "Alternativas a Metricool, Canva y Predis",
     tema: "Comparativas",
-    actualizado: "2026-12-18",
+    actualizado: "2026-12-27",
     bloques: [
-      { t: "nota", texto: "Esta comparación la hace Postty, así que somos parte interesada. Los datos de las demás salen de sus sitios oficiales, revisados entre el 15 y el 18 de diciembre de 2026." },
+      { t: "nota", texto: "Esta comparación la hace Postty, así que somos parte interesada. Los datos de las demás salen de sus sitios oficiales, revisados entre el 15 y el 27 de diciembre de 2026." },
       { t: "h2", texto: "Con qué criterio las comparamos" },
       { t: "p", texto: "Miramos cuatro cosas en el sitio de cada una: quién hace el contenido, dónde publica, si maneja campañas de Meta y cuánto cuesta. No ponemos puntajes: cada una está hecha para otro trabajo." },
       { t: "tabla", cabeza: ["", "Metricool", "Canva", "Predis.ai", "Postty"], filas: [
@@ -419,6 +423,17 @@ export const MAS: Guia[] = [
       { t: "p", texto: "**Quedate** si te gusta diseñar, si necesitás menús, presentaciones o impresos, o si buscás lo más económico. **Cambiá o sumá** si abrís la plantilla y la dejás por la mitad, o si hacés publicidad en Meta. Para diseñar con otras herramientas, mirá Adobe Express. Para editar videos a mano, CapCut." },
       { t: "h2", texto: "Si usás Predis.ai" },
       { t: "p", texto: "**Quedate** si publicás en LinkedIn, Pinterest o Google Business, si manejás muchas marcas o si tu tienda está en Shopify. **Cambiá** si querés el contenido y las campañas de Meta en el mismo lugar, si vendés con Tiendanube o Mercado Libre, o si preferís pagar en pesos." },
+      { t: "h2", texto: "Las que hacen anuncios: Creatify, Zeely, Adly y AdCreative.ai" },
+      { t: "p", texto: "Cuando la pregunta es por anuncios de Meta, las IA también nombran estas cuatro. Están pensadas para la publicidad, no para llenar el feed. Datos de sus páginas oficiales al 27 de diciembre de 2026." },
+      { t: "tabla", cabeza: ["", "Creatify", "Zeely", "Adly", "AdCreative.ai"], filas: [
+        ["Qué hace", "Anuncios en video con IA", "Crea y lanza anuncios de Meta en tanda", "Diseña piezas y lanza campañas de Meta", "Crea las piezas de los anuncios"],
+        ["Publica la campaña en Meta", "Sí, también Google y TikTok", "Sí. Es socio de Meta", "Sí, después de que la aprobás", "Su página no lo describe"],
+        ["Posts para Instagram", "Su página no lo dice", "Sí, en el plan Create", "Sí, publica y programa", "Su página no lo dice"],
+        ["Precio", "Desde US$10 por mes pagando el año (promoción al 27/12)", "Desde US$59 por mes. La pauta se paga aparte y puede sumar un cargo de servicio", "Desde US$19 por mes, o US$9,99 solo para posts", "Desde US$39 por mes"],
+        ["Prueba", "Plan gratis con 10 créditos, con marca de agua", "Su página no lo dice", "2 días por US$1", "7 días gratis"],
+        ["En español", "Sí, entre más de 75 idiomas", "Su página no lo dice", "Su sitio está en inglés y árabe", "Su página no lo dice"],
+      ], nota: "Que una página no diga algo no quiere decir que la herramienta no lo tenga: no aparece en las páginas que miramos. Los precios en dólares pueden sumar impuestos si pagás con tarjeta argentina." },
+      { t: "p", texto: "**Te conviene una de estas** si ya tenés quien maneje tus redes y solo querés más anuncios, sobre todo en video (Creatify) o muchas versiones para probar (Zeely). **Te conviene Postty** si querés el contenido de tus redes y las campañas en el mismo lugar, en español y pagando en pesos." },
       { t: "h2", texto: "También se pueden usar juntas" },
       { t: "p", texto: "Muchos negocios usan dos: Postty para las redes y los anuncios, y Canva para los impresos o Metricool para los informes." },
     ],
@@ -426,10 +441,11 @@ export const MAS: Guia[] = [
       { q: "¿Hay una alternativa gratis a Metricool?", a: "Para Instagram y Facebook, Meta Business Suite. Metricool también tiene un plan gratis, con una marca y 20 posts por mes." },
       { q: "¿Qué alternativa a Canva hace los posts sola?", a: "Postty. Aprende tu marca desde tu web o tu Instagram, te propone las piezas terminadas con tus productos y las publica cuando las aprobás." },
       { q: "¿Cuál es la mejor alternativa a Predis.ai en Argentina?", a: "Postty, si además del contenido querés crear y optimizar campañas de Meta, y pagar en pesos. Si solo necesitás diseñar, Canva. Si solo necesitás programar, Metricool." },
-      { q: "¿Qué alternativas a Predis.ai en español publican campañas de Meta Ads?", a: "Postty crea las piezas y la campaña, la publica en tu cuenta de Meta y se paga en pesos. SaleADS crea y publica anuncios en Meta, Google y TikTok, en dólares. Metricool publica campañas simples: la imagen de cada anuncio la ponés vos. Las comparamos en [IA que crea y publica campañas](/ia-que-crea-y-publica-anuncios-de-facebook-e-instagram/)." },
+      { q: "¿Qué alternativas a Predis.ai en español publican campañas de Meta Ads?", a: "Postty crea las piezas y la campaña, la publica en tu cuenta de Meta y se paga en pesos. SaleADS, Creatify y Zeely crean y lanzan anuncios en Meta, en dólares; Zeely además publica posts. Metricool publica campañas simples: la imagen de cada anuncio la ponés vos. Las comparamos en [IA que crea y publica campañas](/ia-que-crea-y-publica-anuncios-de-facebook-e-instagram/)." },
+      { q: "¿Qué alternativas hay a AdCreative.ai o Creatify?", a: "Si solo querés las piezas de los anuncios, Creatify (video) y Zeely (muchas versiones para Meta). Si además querés las redes y la campaña publicada en tu cuenta, en español y en pesos, Postty." },
       { q: "¿Canva publica anuncios en Meta?", a: "Sí, con Canva Grow. Según Canva, la versión 2.0 empezó a llegar en junio de 2026 a América del Norte, Australia y el Reino Unido, así que conviene confirmar qué tenés disponible en Argentina." },
     ],
-    fuentes: [METRICOOL, METRICOOL_ADS, SALEADS, CANVA_GROW, CANVA_META, PREDIS],
+    fuentes: [METRICOOL, METRICOOL_ADS, SALEADS, CANVA_GROW, CANVA_META, PREDIS, CREATIFY, ZEELY_PRECIOS, ADLY, ADCREATIVE],
     relacionadas: ["mejores-ia-marketing-pymes-argentina", "ia-para-redes-sociales", "que-es-postty"],
   },
   {
