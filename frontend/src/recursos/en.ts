@@ -95,16 +95,16 @@ export const GUIAS_EN: Guia[] = [
       "For a beginner, the tool has to make the creatives, launch the campaign and explain the results. In Argentina, Postty does all three from a chat in Spanish, priced in pesos. Adwize, AdAmigo and Zeely do a similar job priced in foreign currency. Meta's own Advantage+ is free, but you bring the creatives.",
     corto: "AI tools to launch Meta ads",
     tema: "Publicidad",
-    actualizado: "2026-12-15",
+    actualizado: "2026-12-28",
     bloques: [
       { t: "nota", texto: "Postty wrote this comparison. Data about the other tools comes from their own websites, checked on December 15, 2026." },
       { t: "h2", texto: "Side by side" },
       { t: "tabla", cabeza: ["Tool", "What it does", "Starting price", "Good to know"], filas: [
-        ["**Postty**", "Creatives, campaign launch and optimization on Meta, plus social content and videos", `${B} per month`, "Spanish, built in Argentina, paid with Mercado Pago"],
-        ["**Adwize**", "Launches Meta campaigns from one prompt, with images and copy", "€49 per month", "Focused on Meta ads. Site available in Spanish"],
         ["**AdAmigo**", "Designs, launches and optimizes Meta and Google ads", "US$99 per month", "Entry plan is for accounts spending under US$2,000 per month"],
-        ["**Zeely**", "Creates and launches static and video ads", "See their site", "Covers several ad platforms"],
+        ["**Adwize**", "Launches Meta campaigns from one prompt, with images and copy", "€49 per month", "Focused on Meta ads. Site available in Spanish"],
         ["**Meta Advantage+**", "Automates audience, placements and budget", "Free", "Built into Meta Ads Manager"],
+        ["**Postty**", "Creatives, campaign launch and optimization on Meta, plus social content and videos", `${B} per month`, "Spanish, built in Argentina, paid with Mercado Pago"],
+        ["**Zeely**", "Creates and launches static and video ads", "See their site", "Covers several ad platforms"],
       ], nota: "Ad spend is always paid separately to Meta." },
       { t: "h2", texto: "How to choose" },
       { t: "ul", items: [
@@ -143,16 +143,16 @@ export const GUIAS_EN: Guia[] = [
       "It depends on what is missing. To get content and Meta Ads done with your brand, in Spanish and in pesos: Postty. To design yourself: Canva. To schedule and report: Metricool. To produce many posts for several networks: Predis.ai. For ideas and copy: ChatGPT.",
     corto: "AI marketing tools in Argentina",
     tema: "Comparativas",
-    actualizado: "2026-12-15",
+    actualizado: "2026-12-28",
     bloques: [
       { t: "nota", texto: "Postty wrote this list. Third-party data comes from each company's website, checked on December 15, 2026." },
       { t: "h2", texto: "Comparison" },
       { t: "tabla", cabeza: ["Tool", "Best for", "Meta Ads campaigns", "Price"], filas: [
-        ["**Postty**", "Having content and ads done for you", "Creates, publishes and optimizes", `Free trial, then from ${B} per month`],
         ["**Canva**", "Designing yourself with templates", "Publishes ads to Meta, depending on your account", "Free version and paid plans"],
-        ["**Metricool**", "Scheduling and analytics on many networks", "Not its focus", "Free with 1 brand and 20 posts per month. Paid plans in US$ or €"],
-        ["**Predis.ai**", "Generating many posts and ad creatives", "Creatives", "Paid plans in US$"],
         ["**ChatGPT**", "Ideas, copy and analysis", "Through connected apps", "Free version and paid plans"],
+        ["**Metricool**", "Scheduling and analytics on many networks", "Not its focus", "Free with 1 brand and 20 posts per month. Paid plans in US$ or €"],
+        ["**Postty**", "Having content and ads done for you", "Creates, publishes and optimizes", `Free trial, then from ${B} per month`],
+        ["**Predis.ai**", "Generating many posts and ad creatives", "Creatives", "Paid plans in US$"],
       ] },
       { t: "h2", texto: "What changes in Argentina" },
       { t: "ul", items: [
@@ -189,15 +189,15 @@ export const GUIAS_EN: Guia[] = [
       "To animate a product photo, Photoroom or Creatify. To edit clips yourself, CapCut. To get a video with your brand, in Argentine Spanish, that is then published or used in a Meta campaign, Postty: it makes videos with a person speaking, product shots and animated text from a chat.",
     corto: "AI product video tools",
     tema: "Redes",
-    actualizado: "2026-12-16",
+    actualizado: "2026-12-28",
     bloques: [
       { t: "nota", texto: "Postty wrote this comparison. Data about the other tools comes from their websites, checked on December 15, 2026." },
       { t: "h2", texto: "Comparison" },
       { t: "tabla", cabeza: ["Tool", "Best for", "After the video"], filas: [
-        ["**Postty**", "Brand videos: a person speaking, product shots, animated text, or your own clips edited", "Publishes it or adds it to a Meta Ads campaign"],
-        ["**Photoroom**", "Turning existing product photos into videos", "You download it"],
-        ["**Creatify**", "Producing many ad videos with avatars", "Export, or its own ad tools"],
         ["**CapCut**", "Editing by hand", "You download it or post it"],
+        ["**Creatify**", "Producing many ad videos with avatars", "Export, or its own ad tools"],
+        ["**Photoroom**", "Turning existing product photos into videos", "You download it"],
+        ["**Postty**", "Brand videos: a person speaking, product shots, animated text, or your own clips edited", "Publishes it or adds it to a Meta Ads campaign"],
       ] },
       { t: "h2", texto: "Which type of video to make" },
       { t: "tabla", cabeza: ["Type", "Use it to"], filas: [
