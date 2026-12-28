@@ -10,6 +10,11 @@ const ARCA_5617 = { texto: "ARCA: Resolución General 5617/2024, percepción del
 const IG_APPLE = { texto: "Instagram: evitar el cargo por servicio de Apple", url: "https://help.instagram.com/898715828241123" };
 
 const META_BIBLIOTECA = { texto: "Meta: Biblioteca de anuncios", url: "https://www.facebook.com/ads/library/" };
+const META_ADS_MANAGER = { texto: "Meta: qué es el administrador de anuncios", url: "https://www.facebook.com/business/tools/ads-manager" };
+const META_ADS_MANAGER_EMPEZAR = { texto: "Meta: cómo empezar con el administrador de anuncios", url: "https://www.facebook.com/business/tools/ads-manager/get-started" };
+const META_SUITE = { texto: "Meta: qué es Meta Business Suite", url: "https://www.facebook.com/business/tools/meta-business-suite" };
+const META_SUITE_EMPEZAR = { texto: "Meta: cómo empezar con Meta Business Suite", url: "https://www.facebook.com/business/tools/meta-business-suite/get-started" };
+const META_OBJETIVOS = { texto: "Meta: objetivos publicitarios", url: "https://www.facebook.com/business/ads/ad-objectives" };
 const META_BIBLIOTECA_AYUDA = { texto: "Meta: información sobre la biblioteca de anuncios", url: "https://www.facebook.com/business/help/2405092116183307" };
 
 /* Preguntas que nos faltaban según el mapa de palabras clave: fotos de
@@ -340,5 +345,57 @@ export const HUECOS: Guia[] = [
     ],
     fuentes: [META_BIBLIOTECA, META_BIBLIOTECA_AYUDA],
     relacionadas: ["mejorar-anuncios-meta", "cuanto-invertir-en-publicidad", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram"],
+  },
+  {
+    slug: "administrador-de-anuncios-de-meta",
+    titulo: "Administrador de anuncios y Meta Business Suite: guía",
+    descripcion:
+      "Qué es el administrador de anuncios de Meta, en qué se diferencia de Meta Business Suite, cuál te conviene y cómo empezar a publicitar desde Argentina.",
+    h1: "Administrador de anuncios de Meta y Meta Business Suite: qué es cada uno y cuál usar",
+    respuesta:
+      "El administrador de anuncios es la herramienta de Meta para crear, publicar y medir campañas en Facebook, Instagram y Messenger. Meta Business Suite es el lugar para manejar el día a día de tu empresa: publicaciones, historias, mensajes y estadísticas, y también anuncios simples. Los dos son gratis: solo pagás lo que invertís en anuncios.",
+    corto: "Administrador de anuncios y Business Suite",
+    tema: "Publicidad",
+    actualizado: "2026-12-28",
+    bloques: [
+      { t: "h2", texto: "Qué es el administrador de anuncios" },
+      { t: "p", texto: "Según Meta, es **el punto de partida para poner en circulación tus anuncios** en Facebook, Instagram, Messenger y Audience Network. Ahí creás los anuncios, decidís cuándo y dónde salen y seguís cómo rinden contra el objetivo de la campaña. Se usa desde la computadora o desde su app para iOS y Android." },
+      { t: "h2", texto: "Qué es Meta Business Suite" },
+      { t: "p", texto: "Es la herramienta de Meta para **administrar toda la actividad de tu empresa** en Facebook, Messenger e Instagram en un solo lugar: ver notificaciones, responder mensajes, crear o programar publicaciones, historias y anuncios, y mirar estadísticas. Se abre en [business.facebook.com](https://business.facebook.com/) o desde su app." },
+      { t: "h2", texto: "Cuál usar para cada cosa" },
+      { t: "tabla", cabeza: ["Quiero…", "Administrador de anuncios", "Meta Business Suite"], filas: [
+        ["Programar posts e historias de Instagram y Facebook", "No", "Sí"],
+        ["Responder mensajes de clientes", "No", "Sí, desde la bandeja de entrada"],
+        ["Ver estadísticas de mi página y mi Instagram", "No", "Sí"],
+        ["Crear una campaña eligiendo objetivo, público, presupuesto y ubicaciones", "Sí, es su función", "Puede crear anuncios"],
+        ["Seguir el rendimiento de cada campaña y anuncio", "Sí", "Muestra estadísticas"],
+      ], nota: "Armado con las páginas oficiales de Meta, revisadas el 28 de diciembre de 2026. Meta cambia sus herramientas seguido." },
+      { t: "p", texto: "En pocas palabras: **Business Suite para lo orgánico y el día a día, el administrador de anuncios para la publicidad en serio.** Muchos negocios usan los dos." },
+      { t: "h2", texto: "Cómo empezar con el administrador de anuncios" },
+      { t: "ol", items: [
+        "Tené una **página de Facebook de tu empresa**. Según Meta, al crearla ya tenés una cuenta del administrador de anuncios.",
+        "Revisá la configuración de tu **cuenta publicitaria**: nombre, país y moneda.",
+        "Cargá un **método de pago**. Si es tu primera vez, mirá [cómo pagar la publicidad desde Argentina](/como-pagar-publicidad-en-instagram/).",
+        "Creá tu primera campaña y elegí el **objetivo**: vender más, llevar gente a tu sitio web o conseguir contactos, entre otros.",
+        "Definí el presupuesto. Para saber cuánto poner, mirá [cuánto invertir en publicidad](/cuanto-invertir-en-publicidad/).",
+      ] },
+      { t: "h2", texto: "Cómo empezar con Meta Business Suite" },
+      { t: "ol", items: [
+        "Tené una página de Facebook de tu empresa.",
+        "Entrá a [business.facebook.com](https://business.facebook.com/) desde la computadora o bajá la app.",
+        "Conectá tu página de Facebook y tu cuenta de Instagram para manejar las dos desde ahí.",
+      ] },
+      { t: "h2", texto: "Si el administrador de anuncios te resulta complicado" },
+      { t: "p", texto: "Es potente, pero tiene muchas pantallas y decisiones: objetivo, público, ubicaciones, presupuesto, piezas y textos. Si no tenés tiempo de aprenderlo, Postty AI arma la campaña por vos: crea los anuncios con tu marca y tus productos, la publica en tu propia cuenta de Meta cuando la aprobás, y después te dice qué pausar y qué escalar. Todo queda visible en tu administrador de anuncios. Antes de arrancar, podés mirar qué hace tu competencia en la [biblioteca de anuncios](/biblioteca-de-anuncios-de-meta/)." },
+    ],
+    preguntas: [
+      { q: "¿Cómo entro al administrador de anuncios de Facebook?", a: "Desde adsmanager.facebook.com o desde Meta Business Suite, con tu cuenta de Facebook. También tiene app para iOS y Android." },
+      { q: "¿El administrador de anuncios es gratis?", a: "Sí. Usarlo no cuesta nada: solo pagás lo que invertís en los anuncios." },
+      { q: "¿Qué diferencia hay entre Meta Business Suite y el administrador de anuncios?", a: "Business Suite es para el día a día: publicar, programar, responder mensajes y ver estadísticas. El administrador de anuncios es para crear y medir campañas con todo el detalle." },
+      { q: "¿Necesito una página de Facebook para hacer anuncios en Instagram?", a: "Según Meta, para empezar con el administrador de anuncios tenés que tener una página comercial de Facebook. Después conectás tu Instagram." },
+      { q: "¿Puedo programar publicaciones de Instagram gratis?", a: "Sí, con Meta Business Suite podés crear y programar publicaciones e historias de Facebook e Instagram sin pagar." },
+    ],
+    fuentes: [META_ADS_MANAGER, META_ADS_MANAGER_EMPEZAR, META_SUITE, META_SUITE_EMPEZAR, META_OBJETIVOS],
+    relacionadas: ["biblioteca-de-anuncios-de-meta", "como-pagar-publicidad-en-instagram", "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram"],
   },
 ];
