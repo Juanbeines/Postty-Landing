@@ -12,9 +12,9 @@
  * Los créditos son los de la app: una imagen = 4, un segundo de video = 2 (lo
  * que la landing promete desde el 16/12), un carrusel = 5 imágenes.
  *
- * Estos planes todavía no se cobran solos en la app: el botón lleva a la agenda
- * de demos (#agenda). Ningún botón de acá dispara eventos del píxel (CLAUDE.md:
- * la medición no se toca como efecto secundario).
+ * El botón abre el pago de Mercado Pago (la app recibe `?plan=empresa-basic` y
+ * el servidor calcula el precio). Lo que pasa de MAXIMO_MERCADO_PAGO no se puede
+ * pagar solo: ahí el botón lleva a la agenda (#agenda).
  */
 
 import { AnimatePresence, motion } from "framer-motion";
@@ -24,6 +24,7 @@ import {
   ArrowLeft,
   Briefcase02,
   Building07,
+  ArrowRight,
   CalendarCheck01,
   Calculator,
   Image01 as ImageIcon,
@@ -35,6 +36,7 @@ import {
   VideoRecorder as VideoIcon,
 } from "@untitledui/icons";
 import { useCopy, useLocale } from "@/i18n/locale";
+import { trackEvent, useCheckoutEquipoUrl } from "@/lib/pixel";
 
 export type Segmento = "emprendedor" | "empresa" | "agencia";
 type SegmentoEquipo = Exclude<Segmento, "emprendedor">;
@@ -76,6 +78,10 @@ const FLEX = {
   empresa: { fijo: 160000, porMarca: 0, porCredito: 260 },
   agencia: { fijo: 0, porMarca: 120000, porCredito: 260 },
 } as const;
+
+/** Lo máximo que Mercado Pago cobra por mes en una suscripción (espejo de
+ *  `MAXIMO_POR_COBRO` en la app, medido el 2026-12-23). */
+const MAXIMO_MERCADO_PAGO = 2_000_000;
 
 /** Cada persona más de las incluidas (Juan, 2026-12-22). */
 const PERSONA_EXTRA = 29999;
@@ -141,6 +147,7 @@ const COPY = {
       agencia: "Para agencias: cada cliente con su marca, su Instagram y su Meta, desde una sola cuenta.",
     },
     perMonth: "/mes",
+    comprar: "Empezar ahora",
     demo: "Agendá una demo",
     plan: { basic: "Basic", pro: "Pro", flex: "Flex" },
     blurb: {
@@ -197,6 +204,7 @@ const COPY = {
       agencia: "For agencies: every client with its own brand, Instagram and Meta, from one account.",
     },
     perMonth: "ARS/mo",
+    comprar: "Get started",
     demo: "Book a demo",
     plan: { basic: "Basic", pro: "Pro", flex: "Flex" },
     blurb: {
@@ -419,12 +427,26 @@ function ListaFeatures({ items, vivo, titulo }: { items: string[]; vivo: boolean
   );
 }
 
+/** El evento del píxel de los botones de compra, igual que Basic y Pro. */
+function medirCompra(segmento: SegmentoEquipo, nivel: "basic" | "pro" | "flex", valor: number) {
+  trackEvent("Lead", {
+    content_name: `pricing_${segmento}_${nivel}_checkout`,
+    content_category: "checkout_intent",
+    content_ids: [`plan_${segmento}_${nivel}`],
+    content_type: "product",
+    value: valor,
+    currency: "ARS",
+  });
+}
+
 /* ── Tarjeta de un plan fijo ─────────────────────────────────────────────── */
 
 function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; plan: Plan; activa: boolean }) {
   const t = useCopy(COPY);
   const f = useFormato();
   const vivo = plan.id === "basic";
+  const pagoUrl = useCheckoutEquipoUrl(segmento, plan.id);
+  const sePaga = plan.precio <= MAXIMO_MERCADO_PAGO;
   const features =
     plan.id === "basic"
       ? [t.marcas(plan.marcas), t.personas(plan.personas, segmento), ...t.featuresBase[segmento]]
@@ -467,7 +489,8 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
           {t.blurb[segmento][plan.id]}
         </p>
         <a
-          href="#agenda"
+          href={sePaga ? pagoUrl : "#agenda"}
+          onClick={sePaga ? () => medirCompra(segmento, plan.id, plan.precio) : undefined}
           className={
             vivo
               ? "mt-6 block w-full rounded-full py-[0.66rem] text-center text-[0.78rem] font-semibold text-[#0D1522] transition hover:shadow-lg hover:brightness-105"
@@ -475,7 +498,7 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
           }
           style={vivo ? { background: "linear-gradient(135deg, #b5ff00, #eeff64)" } : undefined}
         >
-          {t.demo}
+          {sePaga ? t.comprar : t.demo}
         </a>
         <BloqueCreditos plan={plan} vivo={vivo} />
         <ListaFeatures
@@ -594,6 +617,8 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
   const precio = precioFlex(segmento, p);
   const incluidas = personasIncluidas(segmento, p.marcas);
   const personas = personasDe(segmento, p);
+  const pagoUrl = useCheckoutEquipoUrl(segmento, "flex", { marcas: p.marcas, creditos, personas });
+  const sePaga = precio <= MAXIMO_MERCADO_PAGO;
   const conviene = PLANES[segmento]
     .filter(
       (plan) =>
@@ -693,11 +718,16 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
       </div>
 
       <a
-        href="#agenda"
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#0D1522] py-[0.7rem] text-center text-[0.8rem] font-semibold text-white transition hover:bg-[#0D1522]/90"
+        href={creditos === 0 ? undefined : sePaga ? pagoUrl : "#agenda"}
+        aria-disabled={creditos === 0}
+        onClick={creditos > 0 && sePaga ? () => medirCompra(segmento, "flex", precio) : undefined}
+        className={`mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#0D1522] py-[0.7rem] text-center text-[0.8rem] font-semibold text-white transition hover:bg-[#0D1522]/90 ${
+          creditos === 0 ? "pointer-events-none opacity-40" : ""
+        }`}
       >
-        <CalendarCheck01 className="size-4" />
-        {t.demo}
+        {!sePaga && <CalendarCheck01 className="size-4" />}
+        {sePaga ? t.comprar : t.demo}
+        {sePaga && <ArrowRight className="size-4" />}
       </a>
     </div>
   );
