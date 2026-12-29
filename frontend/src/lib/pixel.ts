@@ -163,6 +163,17 @@ export function useCheckoutUrl(
   return useAppUrl(`${APP_BASE_URL}/?plan=${plan}&period=${period}&flow=trial`);
 }
 
+/** Lo mismo para los planes de Empresa y Agencia. Flex suma lo que se armó en la
+ *  calculadora; el precio no viaja: lo calcula el servidor (`/api/team/comprar`). */
+export function useCheckoutEquipoUrl(
+  segmento: 'empresa' | 'agencia',
+  nivel: 'basic' | 'pro' | 'flex',
+  flex?: { marcas: number; creditos: number; personas: number },
+): string {
+  const numeros = flex ? `&marcas=${flex.marcas}&creditos=${flex.creditos}&personas=${flex.personas}` : '';
+  return useAppUrl(`${APP_BASE_URL}/?plan=${segmento}-${nivel}&period=monthly&flow=trial${numeros}`);
+}
+
 /* ── CAPI ── */
 
 function getCookie(name: string): string | null {
