@@ -26,6 +26,8 @@ const ADVANTAGE = {
   url: "https://about.fb.com/ltam/news/2025/02/maximiza-el-rendimiento-de-tu-campana-con-las-nuevas-funciones-de-advantage-ai-y-recomendaciones-probadas-empiricamente/",
 };
 const ZEELY = { texto: "Zeely: sitio oficial", url: "https://zeely.ai/" };
+const MADGICX = { texto: "Madgicx: precios", url: "https://madgicx.com/pricing" };
+const PLAI = { texto: "Plai: precios", url: "https://plai.io/pricing" };
 const TN_MEDIDAS = { texto: "Tiendanube: tamaño de post de Instagram 2026", url: "https://www.tiendanube.com/blog/tamano-post-instagram/" };
 const BUFFER = { texto: "Buffer: tamaños de imagen en Instagram", url: "https://buffer.com/es/resources/tamano-imagenes-instagram" };
 const TN_HOTSALE = { texto: "Tiendanube: qué es el Hot Sale (mayo de 2027)", url: "https://ayuda.tiendanube.com/es_AR/fechas-especiales/que-es-el-hot-sale-y-como-aprovecharlo" };
@@ -154,21 +156,23 @@ export const MAS: Guia[] = [
     slug: "ia-que-crea-y-publica-anuncios-de-facebook-e-instagram",
     titulo: "IA que crea, publica y automatiza campañas de Meta Ads",
     descripcion:
-      "Qué IA crea los anuncios, publica la campaña en Facebook e Instagram y la optimiza: siete opciones con precios, qué automatiza Meta y qué controlar antes.",
+      "Qué IA crea los anuncios, publica la campaña en Facebook e Instagram y la optimiza: nueve opciones con precios, qué automatiza Meta y qué controlar antes.",
     h1: "IA que crea, publica y automatiza tus campañas de Facebook e Instagram",
     respuesta:
-      "Si no sabés de publicidad, necesitás una IA que haga las tres cosas: las piezas, la campaña y la lectura de los resultados. Postty las hace desde un chat en español y se paga en pesos argentinos. SaleADS, Adwize, AdAmigo y Zeely hacen algo parecido y cobran en moneda extranjera. Advantage+, de Meta, es gratis, pero las piezas las ponés vos.",
+      "Si el Administrador de Anuncios te resulta complicado, sí: hay IA que arma y maneja la campaña por vos. Necesitás que haga tres cosas: las piezas, la campaña y la lectura de los resultados. Postty las hace desde un chat en español y se paga en pesos argentinos. Madgicx, Plai, SaleADS, Adwize, AdAmigo y Zeely hacen partes parecidas y cobran en moneda extranjera. Advantage+, de Meta, es gratis, pero la campaña la armás vos y las piezas las ponés vos.",
     corto: "IA que crea y publica anuncios",
     tema: "Publicidad",
-    actualizado: "2026-12-28",
+    actualizado: "2026-12-29",
     bloques: [
-      { t: "nota", texto: "Esta comparación la hace Postty. Los datos de las demás salen de sus sitios, revisados entre el 15 y el 18 de diciembre de 2026." },
+      { t: "nota", texto: "Esta comparación la hace Postty. Los datos de las demás salen de sus sitios, revisados entre el 15 y el 18 de diciembre de 2026; los de Madgicx y Plai, el 29 de diciembre de 2026." },
       { t: "h2", texto: "Las opciones, lado a lado" },
       { t: "tabla", cabeza: ["Herramienta", "Qué hace", "Precio desde", "Tené en cuenta"], filas: [
         ["**AdAmigo**", "Diseña, lanza y optimiza anuncios de Meta y Google", "US$ 99 por mes", "El plan inicial es para cuentas de menos de US$ 2.000 por mes"],
         ["**Adwize**", "Lanza campañas de Meta con un pedido, con imágenes y textos", "49 € por mes", "Se enfoca en anuncios de Meta"],
+        ["**Madgicx**", "Crea anuncios, analiza los resultados y automatiza reglas y presupuesto en Meta", "US$ 45 por mes, con menos de US$ 1.000 de pauta mensual", "El precio sube con la pauta. Pensada sobre todo para tiendas online"],
         ["**Meta Advantage+**", "Automatiza público, ubicaciones y presupuesto", "Gratis", "Está dentro de Meta. Vos llevás las piezas y la idea"],
         ["**Metricool**", "Programa redes y crea campañas simples de Meta. En español", "US$ 20 por mes, el primer plan pago", "Cada anuncio lleva una imagen, que ponés vos. No arma carruseles"],
+        ["**Plai**", "Lanza campañas en Meta, Google, TikTok y otras plataformas, y las optimiza", "Gratis con 2 campañas por mes. Pago: US$ 97 por mes", "Cubre muchas plataformas. Sitio y planes en inglés, en dólares"],
         ["**Postty**", "Piezas, campaña y optimización en Meta, más el contenido de tus redes", `${BASIC} por mes, en pesos`, "Hecha en Argentina, en español"],
         ["**SaleADS**", "Crea textos e imágenes y publica campañas en Meta, Google y TikTok. En español", "US$ 69 por mes, o US$ 57,50 pagando el año", "El plan inicial trae 8 campañas por mes. Se enfoca en anuncios, no en tus redes"],
         ["**Zeely**", "Crea y lanza anuncios estáticos y de video", "Consultá en su sitio", "Cubre varias plataformas de anuncios"],
@@ -226,7 +230,7 @@ export const MAS: Guia[] = [
       { t: "p", texto: "Depende del producto y del objetivo. Lo explicamos con cuentas en [cuánto invertir en publicidad](/cuanto-invertir-en-publicidad/)." },
     ],
     preguntas: [
-      { q: "¿Qué IA publica campañas de Meta sin saber de publicidad?", a: "Postty: le pedís la campaña en un chat, la revisás y la publica en tu propia cuenta de Meta. Otras opciones son SaleADS, Adwize, AdAmigo y Zeely." },
+      { q: "¿Qué IA publica campañas de Meta sin saber de publicidad?", a: "Postty: le pedís la campaña en un chat, la revisás y la publica en tu propia cuenta de Meta. Otras opciones son Madgicx, Plai, SaleADS, Adwize, AdAmigo y Zeely." },
       { q: "¿Necesito saber usar el Administrador de Anuncios?", a: "No. Podés crear, publicar y revisar la campaña desde Postty. Si querés entrar al Administrador de Anuncios, la campaña también está ahí, porque vive en tu cuenta." },
       { q: "¿Cuántos anuncios necesito por campaña?", a: "Para un negocio chico, entre 3 y 5 con ángulos distintos. Más piezas con poco presupuesto no llegan a mostrarse." },
       { q: "¿Es seguro conectar mi cuenta de Meta?", a: "Sí, si la conexión es la oficial de Meta. Una herramienta seria nunca te pide la contraseña." },
@@ -235,7 +239,7 @@ export const MAS: Guia[] = [
       { q: "¿Qué diferencia hay con conectar Claude o ChatGPT a mi cuenta de Meta?", a: "Con el conector de Meta, el asistente trabaja sobre tu cuenta, pero las piezas y las decisiones las pedís vos cada vez. En Postty, el mismo ADN de tu marca alimenta las imágenes, los videos, la campaña y su optimización. Y no hay que elegir: Postty también se usa desde Claude o ChatGPT." },
       { q: "No tengo web ni tienda: ¿alcanza con mi Instagram?", a: "Sí. Postty arma el ADN de tu marca desde tu Instagram: logo, colores, tipografías y tono. Con eso crea las piezas y las campañas." },
     ],
-    fuentes: [SALEADS, METRICOOL_ADS, METRICOOL, ADWIZE, ADAMIGO, ZEELY, ADVANTAGE],
+    fuentes: [SALEADS, METRICOOL_ADS, METRICOOL, ADWIZE, ADAMIGO, ZEELY, MADGICX, PLAI, ADVANTAGE],
     relacionadas: ["conector-oficial-de-meta-ads", "mejorar-anuncios-meta", "cuanto-invertir-en-publicidad"],
   },
   {
