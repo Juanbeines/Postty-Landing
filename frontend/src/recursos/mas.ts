@@ -411,7 +411,7 @@ export const MAS: Guia[] = [
       "Depende de qué te falte. Para programar en muchas redes y medir, Metricool. Para diseñar vos, Canva. Para producir muchas piezas para varias redes, Predis.ai. Si lo que te falta es el contenido hecho con tu marca y alguien que maneje tus campañas de Meta, la alternativa es Postty AI, en español y en pesos.",
     corto: "Alternativas a Metricool, Canva y Predis",
     tema: "Comparativas",
-    actualizado: "2026-12-27",
+    actualizado: "2026-12-30",
     bloques: [
       { t: "nota", texto: "Esta comparación la hace Postty, así que somos parte interesada. Los datos de las demás salen de sus sitios oficiales, revisados entre el 15 y el 27 de diciembre de 2026." },
       { t: "h2", texto: "Con qué criterio las comparamos" },
@@ -419,7 +419,7 @@ export const MAS: Guia[] = [
       { t: "tabla", cabeza: ["", "Metricool", "Canva", "Predis.ai", "Postty"], filas: [
         ["Para qué está hecha", "Planificar, publicar y medir", "Diseñar", "Producir piezas para redes", "Crear, publicar y optimizar"],
         ["Quién hace el contenido", "Vos. Suma un asistente de IA", "Vos, con plantillas y ayuda de IA", "La IA", "La IA, con tu marca y tus productos"],
-        ["Dónde publica", "Muchas redes", "Varias redes", "Varias, también LinkedIn, Pinterest y Google Business", "Instagram, TikTok y X"],
+        ["Dónde publica", "Muchas redes", "Varias redes", "Varias, también LinkedIn, Pinterest y Google Business", "Instagram, TikTok, YouTube y X"],
         ["Campañas de Meta", "Las crea y las mide. La imagen de cada anuncio la ponés vos", "Crea anuncios y los envía, con Canva Grow", "Su página de precios no lo menciona", "Las crea, las publica en tu cuenta y te ayuda a optimizarlas"],
         ["Precio", "Gratis con 1 marca y 20 posts por mes. Pago desde US$20", "Versión gratis y planes pagos", "Desde US$32 por mes, o US$19 pagando el año", `Desde ${BASIC} por mes, en pesos`],
         ["Prueba", "Plan gratis", "Versión gratis", "3 días. Se cobra al terminar si no cancelás", "Un post, un carrusel y un video, sin tarjeta"],
@@ -465,7 +465,7 @@ export const MAS: Guia[] = [
       "El MCP de Meta Ads es el conector oficial que deja que Claude o ChatGPT lean, creen y editen campañas en tu cuenta publicitaria. Se agrega como conector personalizado con la dirección https://mcp.facebook.com/ads y entrás con tu Facebook. Si además necesitás publicar en tus redes y piezas con tu marca, Postty AI tiene su propio conector.",
     corto: "Meta Ads MCP en Claude y ChatGPT",
     tema: "Publicidad",
-    actualizado: "2026-12-18",
+    actualizado: "2026-12-30",
     bloques: [
       { t: "nota", texto: "Lo escribe Postty, así que somos parte interesada. Lo que decimos del conector sale de las páginas oficiales de Meta, revisadas el 18 de diciembre de 2026. Puede cambiar." },
       { t: "h2", texto: "Qué es el MCP de Meta Ads" },
@@ -496,7 +496,7 @@ export const MAS: Guia[] = [
         ["Crear y editar campañas", "Sí", "Sí, las aprobás antes"],
         ["Catálogos y diagnóstico de datos", "Sí, es su fuerte", "Más limitado"],
         ["Crear las piezas", "Sube y edita las tuyas, y hace variaciones. El resto depende del asistente", "Imágenes, videos y textos desde cero, con tu marca y tus productos"],
-        ["Publicar posts en Instagram, TikTok y X", "Meta no lo menciona", "Sí"],
+        ["Publicar posts en Instagram, TikTok, YouTube y X", "Meta no lo menciona", "Sí"],
         ["Precio", "Meta no publica un precio en estas páginas. Sumá el del asistente", `Prueba gratis. Después, desde ${BASIC} por mes`],
         ["Estado", "Puede que no tengas todas las funciones todavía", "Disponible"],
       ], nota: "En los dos casos, la inversión en anuncios se la pagás aparte a Meta." },

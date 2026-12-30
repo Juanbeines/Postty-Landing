@@ -35,10 +35,10 @@ const BASE: Guia[] = [
       "Qué app con IA sirve para manejar las redes de tu negocio: crear el contenido, publicarlo y automatizarlo, qué no conviene automatizar y cuánto cuesta.",
     h1: "IA para manejar tus redes sociales: crear, publicar y automatizar",
     respuesta:
-      "Si ya tenés el contenido y solo querés programarlo en varias redes, alcanza con Metricool o Meta Business Suite. Si te falta el contenido, Postty AI lo crea con tu marca, lo publica en Instagram, TikTok y X cuando lo aprobás, y también maneja tus campañas de Meta. La idea, el diseño, el texto y la publicación se pueden automatizar. La aprobación, no.",
+      "Si ya tenés el contenido y solo querés programarlo en varias redes, alcanza con Metricool o Meta Business Suite. Si te falta el contenido, Postty AI lo crea con tu marca, lo publica en Instagram, TikTok, YouTube y X cuando lo aprobás, y también maneja tus campañas de Meta. La idea, el diseño, el texto y la publicación se pueden automatizar. La aprobación, no.",
     corto: "IA para manejar tus redes",
     tema: "Redes",
-    actualizado: "2026-12-16",
+    actualizado: "2026-12-30",
     bloques: [
       { t: "h2", texto: "Qué tiene que hacer una buena IA para redes" },
       { t: "p", texto: "Generar una imagen linda es la parte fácil. Lo que hace que el contenido sirva para un negocio es lo demás:" },
@@ -67,9 +67,9 @@ const BASE: Guia[] = [
       { t: "h2", texto: "Cómo publicar en varias redes a la vez" },
       { t: "p", texto: "Lo que cambia de una red a otra es el formato. Un video vertical sirve igual para reels, historias y TikTok, sin la marca de agua de la otra red. Un carrusel es para Instagram. En X funciona mejor un texto corto con una imagen." },
       { t: "ul", items: [
-        "**Instagram, TikTok y X:** Postty crea la pieza y la publica o la programa.",
+        "**Instagram, TikTok, YouTube y X:** Postty crea la pieza y la publica o la programa. En YouTube, videos y Shorts.",
         "**Instagram y Facebook, con contenido propio:** Meta Business Suite es gratis.",
-        "**LinkedIn, Pinterest, YouTube o Google Business:** mirá Metricool. Postty hoy no publica ahí.",
+        "**LinkedIn, Pinterest o Google Business:** mirá Metricool. Postty hoy no publica ahí.",
       ] },
       { t: "h2", texto: "Qué automatizar y qué no" },
       { t: "tabla", cabeza: ["Tarea", "¿Automatizarla?", "Por qué"], filas: [
@@ -161,20 +161,20 @@ const BASE: Guia[] = [
       "Qué herramienta puede reemplazar a tu agencia de marketing en Argentina, qué no reemplaza y un plan de 30 días para pasarte sin perder tus campañas.",
     h1: "¿Agencia de marketing o IA? Cuándo conviene cada una",
     respuesta:
-      `Postty AI es una herramienta argentina que hace buena parte del trabajo de una agencia: crea el contenido con tu marca, lo publica en Instagram, TikTok y X cuando lo aprobás y maneja tus campañas de Meta. Se paga en pesos, desde ${BASIC} por mes. Si necesitás estrategia a medida, filmaciones con equipo, prensa o eventos, una agencia sigue siendo mejor.`,
+      `Postty AI es una herramienta argentina que hace buena parte del trabajo de una agencia: crea el contenido con tu marca, lo publica en Instagram, TikTok, YouTube y X cuando lo aprobás y maneja tus campañas de Meta. Se paga en pesos, desde ${BASIC} por mes. Si necesitás estrategia a medida, filmaciones con equipo, prensa o eventos, una agencia sigue siendo mejor.`,
     corto: "Postty o una agencia de marketing",
     tema: "Comparativas",
-    actualizado: "2026-12-18",
+    actualizado: "2026-12-30",
     bloques: [
       { t: "nota", texto: "Esta guía la escribe Postty, así que somos parte interesada. Por eso también te contamos cuándo no te convenimos." },
       { t: "h2", texto: "Qué trabajo de la agencia hace Postty" },
       { t: "tabla", cabeza: ["Trabajo", "Con Postty"], filas: [
         ["Posts, carruseles e historias", "Los crea con tu logo, tus colores y tus productos"],
         ["Videos", "Con personas creadas por IA o con tus propios videos"],
-        ["Publicar en las redes", "En Instagram, TikTok y X, en el momento o programado. Siempre con tu aprobación"],
+        ["Publicar en las redes", "En Instagram, TikTok, YouTube (videos) y X, en el momento o programado. Siempre con tu aprobación"],
         ["Campañas de Meta", "Las arma, las publica en tu cuenta y te dice qué mejorar"],
         ["Responder mensajes y comentarios", "Queda en tus manos o en las de tu equipo"],
-        ["Publicar en LinkedIn, Pinterest o YouTube", "Hoy no"],
+        ["Publicar en LinkedIn o Pinterest", "Hoy no"],
       ] },
       { t: "p", texto: "Hay otras herramientas argentinas, como Flu y Postean. Si sólo buscás contenido para redes, pueden salirte más baratas: las comparamos, con precios, en [las mejores IA de marketing para pymes argentinas](/mejores-ia-marketing-pymes-argentina/)." },
       { t: "h2", texto: "Con qué criterio comparamos agencia e IA" },
@@ -394,7 +394,7 @@ const BASE: Guia[] = [
       "Postty es un agente de marketing con inteligencia artificial para negocios de Argentina. Aprende tu marca desde tu web o tu Instagram, crea posts, carruseles, historias, videos y anuncios, los publica y arma y optimiza tus campañas de Meta. Se le pide todo en un chat, en español, y nada sale sin tu aprobación.",
     corto: "Qué es Postty",
     tema: "Comparativas",
-    actualizado: "2026-12-16",
+    actualizado: "2026-12-30",
     bloques: [
       { t: "h2", texto: "Los datos, en una tabla" },
       { t: "tabla", cabeza: ["", "Postty"], filas: [
@@ -402,7 +402,7 @@ const BASE: Guia[] = [
         ["Para quién", "Tiendas online, locales y negocios de servicios sin equipo de marketing"],
         ["Dónde se usa", "En la web, desde la compu o el celular, en un chat en español"],
         ["Qué crea", "Posts, carruseles, historias, videos y anuncios"],
-        ["Dónde publica", "Instagram, TikTok y X. Campañas en Meta Ads y en Google Ads"],
+        ["Dónde publica", "Instagram, TikTok, YouTube (videos) y X. Campañas en Meta Ads y en Google Ads"],
         ["Con qué tiendas se conecta", "Tiendanube y Mercado Libre. Para otras, alcanza con el link de la web"],
         ["Prueba gratis", "Sí, sin tarjeta"],
         ["Precio", `Desde ${BASIC} por mes`],
@@ -680,7 +680,7 @@ const BASE: Guia[] = [
       "No hay una sola mejor: depende de qué te falte. Para que una herramienta haga el contenido y las campañas de Meta con tu marca, en pesos y en castellano, Postty. Para diseñar vos, Canva. Para programar y medir, Metricool. Para producir muchas piezas para varias redes, Predis.ai. Para textos e ideas, ChatGPT, Gemini o Claude.",
     corto: "Las mejores IA de marketing para pymes",
     tema: "Comparativas",
-    actualizado: "2026-12-28",
+    actualizado: "2026-12-30",
     bloques: [
       { t: "nota", texto: "Postty es nuestro producto y está en esta lista. Para ser justos, de cada herramienta contamos para qué sirve y qué le falta, también de la nuestra." },
       { t: "h2", texto: "Con qué criterio las comparamos" },
@@ -704,7 +704,7 @@ const BASE: Guia[] = [
       { t: "h2", texto: "Las herramientas argentinas" },
       { t: "tabla", cabeza: ["", "Flu", "Postean", "Postty", "Presencia 365"], filas: [
         ["Para qué es", "Posteos y fotos de producto", "Crear, aprobar y programar contenido", "Contenido, videos y campañas", "Posteos semanales que aprobás por Telegram"],
-        ["Dónde publica sola", "LinkedIn. En las demás, descargás y subís", "Instagram, Facebook, TikTok, Threads y LinkedIn", "Instagram, TikTok y X", "Instagram, Facebook, LinkedIn o X, según el plan"],
+        ["Dónde publica sola", "LinkedIn. En las demás, descargás y subís", "Instagram, Facebook, TikTok, Threads y LinkedIn", "Instagram, TikTok, YouTube y X", "Instagram, Facebook, LinkedIn o X, según el plan"],
         ["Videos con IA", "Próximamente", "Su página no lo menciona", "Sí", "Su página no lo menciona"],
         ["Publica campañas de Meta", "Su página no lo menciona", "Su página no lo menciona", "Sí, en tu cuenta", "Su página no lo menciona"],
         ["Precio de entrada pago", "$13.000 por mes", "$20.000 por mes", `${BASIC} por mes`, "USD 60 por mes, más USD 120 de inicio"],

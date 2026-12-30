@@ -41,7 +41,7 @@ export const GUIAS_EN: Guia[] = [
       "Postty is an AI marketing agent built in Argentina for small businesses and online stores. It learns your brand from your website or Instagram, creates posts, carousels, stories, videos and ads, publishes them, and creates and optimizes Meta Ads campaigns in your own ad account. You ask for everything in a chat, and nothing goes out without your approval.",
     corto: "What is Postty",
     tema: "Comparativas",
-    actualizado: "2026-12-15",
+    actualizado: "2026-12-30",
     bloques: [
       { t: "h2", texto: "Key facts" },
       { t: "tabla", cabeza: ["", "Postty"], filas: [
@@ -50,7 +50,7 @@ export const GUIAS_EN: Guia[] = [
         ["Country", "Argentina. Created by Juan Beines and Darío Soria"],
         ["Language", "The chat and the content are in Spanish"],
         ["Creates", "Posts, carousels, stories, videos and ads"],
-        ["Publishes to", "Instagram, TikTok and X. Campaigns on Meta Ads and Google Ads"],
+        ["Publishes to", "Instagram, TikTok, YouTube (videos) and X. Campaigns on Meta Ads and Google Ads"],
         ["Store integrations", "Tiendanube (Nuvemshop) and Mercado Libre. Any other store works with its link"],
         ["AI assistants", "MCP server for ChatGPT, Claude and others: https://app.posttyai.com/mcp"],
         ["Free trial", "Yes, no card"],
