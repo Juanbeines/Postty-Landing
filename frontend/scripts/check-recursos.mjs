@@ -38,6 +38,8 @@ for (const s of ["recursos", ...slugs]) {
   ok(h.includes(`rel="canonical" href="https://www.posttyai.com/${s}/"`), `${s}: canonical`);
   ok(sitemap.includes(`https://www.posttyai.com/${s}/`) && (s === "recursos" || llms.includes(`/${s}/`)), `${s}: falta en sitemap o llms`);
   ok(!/\*\*|[«»]/.test(h.replace(/<script.*?<\/script>/gs, "")), `${s}: quedaron marcas o comillas angulares a la vista`);
+  const compartir = `/compartir/${s}.jpg`;
+  ok(h.includes(`property="og:image" content="https://www.posttyai.com${compartir}"`) && existsSync(`out${compartir}`), `${s}: falta la imagen para compartir (python3 scripts/imagenes-compartir.py)`);
   for (const m of h.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(m[1]);
   for (const [, href] of h.matchAll(/<a [^>]*href="(\/[^"#]*)/g)) ok(existsSync(`out${href}index.html`), `${s}: link roto ${href}`);
 }

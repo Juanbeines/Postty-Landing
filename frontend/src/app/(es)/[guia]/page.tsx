@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import GuiaPage, { urlGuia } from "@/components/recursos/GuiaPage";
+import GuiaPage, { imagenGuia, urlGuia } from "@/components/recursos/GuiaPage";
 import { GUIAS, guiaPorSlug } from "@/recursos/guias";
 
 export const dynamicParams = false;
@@ -25,9 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "es_AR",
       type: "article",
       modifiedTime: g.actualizado,
-      images: [{ url: "https://www.posttyai.com/og-image.png", width: 1200, height: 630, alt: "Postty — Agente de Marketing con IA" }],
+      images: [{ url: imagenGuia(g.slug), width: 1200, height: 630, alt: g.h1 }],
     },
-    twitter: { card: "summary_large_image", title: g.h1, description: g.descripcion, images: ["https://www.posttyai.com/og-image.png"] },
+    twitter: { card: "summary_large_image", title: g.h1, description: g.descripcion, images: [imagenGuia(g.slug)] },
   };
 }
 

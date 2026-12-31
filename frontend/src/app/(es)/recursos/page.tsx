@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   title: TITULO,
   description: DESCRIPCION,
   alternates: { canonical: URL, languages: { "es-AR": URL, "x-default": URL } },
-  openGraph: { title: TITULO, description: DESCRIPCION, url: URL, siteName: "Postty", locale: "es_AR", type: "website", images: ["https://www.posttyai.com/og-image.png"] },
+  openGraph: { title: TITULO, description: DESCRIPCION, url: URL, siteName: "Postty", locale: "es_AR", type: "website", images: [{ url: `${SITIO}/compartir/recursos.jpg`, width: 1200, height: 630, alt: "Guías de marketing con IA para tu negocio" }] },
+  twitter: { card: "summary_large_image", title: TITULO, description: DESCRIPCION, images: [`${SITIO}/compartir/recursos.jpg`] },
 };
 
 const TEMAS = ["Redes", "Videos", "Publicidad", "Rubros", "Comparativas"] as const;
