@@ -40,10 +40,10 @@ export const metadata: Metadata = {
     siteName: "Postty",
     images: [
       {
-        url: "https://www.posttyai.com/og-image.png",
+        url: "https://www.posttyai.com/compartir/inicio.jpg",
         width: 1200,
         height: 630,
-        alt: "Postty — Agente de Marketing con IA",
+        alt: "Un celular con Postty: pedile posts y campañas con un audio",
       },
     ],
     locale: "es_AR",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     title: "Postty | Agente de Marketing con IA para Meta y Google Ads",
     description:
       "Creá contenido y campañas publicitarias profesionales para Meta y Google Ads en 5 minutos con inteligencia artificial.",
-    images: ["https://www.posttyai.com/og-image.png"],
+    images: ["https://www.posttyai.com/compartir/inicio.jpg"],
   },
 };
 

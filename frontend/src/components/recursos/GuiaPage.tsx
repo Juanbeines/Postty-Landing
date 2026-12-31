@@ -11,6 +11,8 @@ import Marco, { VIDRIO } from "./Marco";
 
 export const SITIO = "https://www.posttyai.com";
 export const urlGuia = (slug: string, idioma: Idioma = "es") => `${SITIO}${idioma === "en" ? "/en" : ""}/${slug}/`;
+/** Imagen que sale al compartir el link. La genera scripts/imagenes-compartir.py. */
+export const imagenGuia = (slug: string, idioma: Idioma = "es") => `${SITIO}/compartir/${idioma === "en" ? "en/" : ""}${slug}.jpg`;
 
 const TEXTOS = {
   es: { por: "Por el equipo de Postty", corta: "La respuesta corta", faq: "Preguntas frecuentes", seguir: "Seguí leyendo", mas: "Más guías de este tema", fuentes: "Fuentes", inicio: "Inicio" },
@@ -106,7 +108,7 @@ export default function GuiaPage({ guia, idioma = "es" }: { guia: Guia; idioma?:
         datePublished: "2026-12-15",
         dateModified: guia.actualizado,
         mainEntityOfPage: url,
-        image: `${SITIO}/og-image.png`,
+        image: imagenGuia(guia.slug, idioma),
         author: { "@id": `${SITIO}/#organization` },
         publisher: { "@id": `${SITIO}/#organization` },
         ...(guia.fuentes ? { citation: guia.fuentes.map((f) => f.url) } : {}),

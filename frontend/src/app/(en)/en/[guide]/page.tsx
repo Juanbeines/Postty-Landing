@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import GuiaPage, { urlGuia } from "@/components/recursos/GuiaPage";
+import GuiaPage, { imagenGuia, urlGuia } from "@/components/recursos/GuiaPage";
 import { GUIAS_EN, guiaEnPorSlug } from "@/recursos/en";
 
 export const dynamicParams = false;
@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = guiaEnPorSlug((await params).guide);
   if (!g) return {};
   const url = urlGuia(g.slug, "en");
-  const images = [{ url: "https://www.posttyai.com/og-image.png", width: 1200, height: 630, alt: "Postty — AI Marketing Agent" }];
+  const images = [{ url: imagenGuia(g.slug, "en"), width: 1200, height: 630, alt: g.h1 }];
   return {
     title: g.titulo,
     description: g.descripcion,
