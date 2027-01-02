@@ -14,9 +14,12 @@ export const urlGuia = (slug: string, idioma: Idioma = "es") => `${SITIO}${idiom
 /** Imagen que sale al compartir el link. La genera scripts/imagenes-compartir.py. */
 export const imagenGuia = (slug: string, idioma: Idioma = "es") => `${SITIO}/compartir/${idioma === "en" ? "en/" : ""}${slug}.jpg`;
 
+/** Quién firma las guías. El mismo @id en todas para que los buscadores sepan que es una sola persona. */
+const AUTOR = { nombre: "Juan Beines", foto: "/team/juan.webp", linkedin: "https://www.linkedin.com/in/juanbeines/" };
+
 const TEXTOS = {
-  es: { por: "Por el equipo de Postty", corta: "La respuesta corta", faq: "Preguntas frecuentes", seguir: "Seguí leyendo", mas: "Más guías de este tema", fuentes: "Fuentes", inicio: "Inicio" },
-  en: { por: "By the Postty team", corta: "The short answer", faq: "Frequently asked questions", seguir: "Keep reading", mas: "More guides on this topic", fuentes: "Sources", inicio: "Home" },
+  es: { por: "Por", cargo: "CEO de Postty", corta: "La respuesta corta", faq: "Preguntas frecuentes", seguir: "Seguí leyendo", mas: "Más guías de este tema", fuentes: "Fuentes", inicio: "Inicio" },
+  en: { por: "By", cargo: "CEO of Postty", corta: "The short answer", faq: "Frequently asked questions", seguir: "Keep reading", mas: "More guides on this topic", fuentes: "Sources", inicio: "Home" },
 };
 
 const ancla = (t: string) =>
@@ -109,7 +112,16 @@ export default function GuiaPage({ guia, idioma = "es" }: { guia: Guia; idioma?:
         dateModified: guia.actualizado,
         mainEntityOfPage: url,
         image: imagenGuia(guia.slug, idioma),
-        author: { "@id": `${SITIO}/#organization` },
+        author: {
+          "@type": "Person",
+          "@id": `${SITIO}/#juan-beines`,
+          name: AUTOR.nombre,
+          jobTitle: t.cargo,
+          url: AUTOR.linkedin,
+          sameAs: [AUTOR.linkedin],
+          image: `${SITIO}${AUTOR.foto}`,
+          worksFor: { "@id": `${SITIO}/#organization` },
+        },
         publisher: { "@id": `${SITIO}/#organization` },
         ...(guia.fuentes ? { citation: guia.fuentes.map((f) => f.url) } : {}),
       },
@@ -138,7 +150,16 @@ export default function GuiaPage({ guia, idioma = "es" }: { guia: Guia; idioma?:
       <article>
         <section className="px-5 pt-32 text-center sm:pt-40">
           <h1 className="font-heading mx-auto max-w-[840px] text-balance text-[34px] font-semibold leading-[1.08] tracking-tight sm:text-[54px]">{guia.h1}</h1>
-          <p className="mt-4 text-sm text-[#0D1522]/55">{t.por} · <time dateTime={guia.actualizado}>{fechaLarga(guia.actualizado, idioma)}</time></p>
+          <div className="mt-5 flex items-center justify-center gap-3 text-left text-sm leading-snug text-[#0D1522]/55">
+            <span className="relative size-11 shrink-0 overflow-hidden rounded-full bg-white">
+              <Image src={AUTOR.foto} alt={AUTOR.nombre} fill sizes="88px" className="scale-[2] translate-x-0.5 object-cover" />
+            </span>
+            <p>
+              {t.por} <a href={AUTOR.linkedin} target="_blank" rel="author noopener" className="font-semibold text-[#0D1522]/80 underline decoration-[#0D1522]/20 underline-offset-4 hover:text-[#0D1522]">{AUTOR.nombre}</a>, {t.cargo}
+              <br />
+              <time dateTime={guia.actualizado}>{fechaLarga(guia.actualizado, idioma)}</time>
+            </p>
+          </div>
           <div className="mt-7"><CtaPrueba origen={`${guia.slug}_hero`} idioma={idioma} /></div>
           <Abanico tema={guia.tema} />
         </section>
