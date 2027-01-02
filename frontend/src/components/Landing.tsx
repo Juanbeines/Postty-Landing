@@ -655,7 +655,7 @@ const PRICING_COPY = {
          underneath (a count reads at a glance; seconds make you do the maths).
          Figures set by Juan (Dec 2026, twice the videos): 2 credits per
          second of video, so 20 per 10-second video, and 4 per image. The T&C
-         (TermsContent §4.2/§4.3) still declare the older allowances. */
+         (TermsContent §4.2/§4.3) state the same allowances: change both. */
       credits: {
         total: "300 créditos por mes, que equivalen a:",
         videos: "9 videos",
