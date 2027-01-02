@@ -27,12 +27,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useCopy } from "@/i18n/locale";
 import { pausarRegalo } from "@/lib/giftDiscount";
+import { PRECIO, pesos } from "@/lib/precios";
 import type { Segmento } from "@/components/PlanesEquipo";
 
 type Valor = "si" | "no" | "medias" | string;
 type Factura = { nombre: string; filas: Valor[]; precio: string[]; nota: string; por: string };
 /** Lo que cambia con el tipo de cliente que se eligió arriba, en los precios. */
 type Caso = { sub: string; filas: string[]; facturas: Factura[]; antes: string | null; pie: string };
+
+/** En inglés se nombra la moneda: ARS 349,999. */
+const ars = (n: number) => `ARS ${pesos(n, "en").slice(1)}`;
 
 const COPY = {
   es: {
@@ -59,7 +63,7 @@ const COPY = {
           { nombre: "ChatGPT y otras IA", filas: ["medias", "medias", "medias", "no", "medias", "La armás vos"], precio: ["US$ 20", "por persona al mes"], nota: "+ cada uno por su lado", por: "tu equipo" },
           { nombre: "Diseñador y editor", filas: ["si", "no", "si", "medias", "no", "Falta alguien"], precio: ["$2.000.000 a", "$3.800.000 por mes"], nota: "+ falta quien pauta", por: "tu equipo" },
           { nombre: "Agencia", filas: ["si", "medias", "medias", "si", "medias", "Semanas"], precio: ["$2.500.000 a", "$8.300.000 por mes"], nota: "¿¡todos los meses!?", por: "un ejecutivo" },
-          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutos"], precio: ["$399.999", "por mes"], nota: "y tu equipo, enfocado", por: "Postty" },
+          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutos"], precio: [pesos(PRECIO.empresa.basic), "por mes"], nota: "y tu equipo, enfocado", por: "Postty" },
         ],
         antes: null,
         pie: "Precios de referencia de diciembre de 2026, sin impuestos ni la inversión en anuncios. Diseñador gráfico junior a semi senior: $1.300.000 a $2.300.000 por mes (uiuxjobsboard, noviembre de 2026); editor de video: $700.000 a $1.500.000 (avisos de Indeed); agencia: US$ 1.500 a 5.000 por mes, a $1.655 por dólar. Postty: plan Empresa Basic, hasta 3 personas.",
@@ -71,7 +75,7 @@ const COPY = {
           { nombre: "ChatGPT y otras IA", filas: ["medias", "medias", "no", "medias", "no", "Más horas"], precio: ["US$ 20", "por persona al mes"], nota: "+ las horas de tu equipo", por: "tu equipo" },
           { nombre: "Diseñador y editor", filas: ["si", "medias", "no", "no", "no", "Otro sueldo"], precio: ["$2.000.000 a", "$3.800.000 por mes"], nota: "+ sueldos que no escalan", por: "tu equipo" },
           { nombre: "Creadores de video", filas: ["medias", "si", "no", "no", "no", "Más creadores"], precio: ["US$ 33 a 230", "por cada video"], nota: "× todos los del mes", por: "un creador" },
-          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutos"], precio: ["$999.999", "por mes"], nota: "y sumás clientes", por: "Postty" },
+          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutos"], precio: [pesos(PRECIO.agencia.basic), "por mes"], nota: "y sumás clientes", por: "Postty" },
         ],
         antes: null,
         pie: "Precios de referencia de diciembre de 2026, sin impuestos ni la inversión en anuncios. Diseñador gráfico junior a semi senior: $1.300.000 a $2.300.000 por mes (uiuxjobsboard, noviembre de 2026); editor de video: $700.000 a $1.500.000 (avisos de Indeed); creadores de video UGC: US$ 33 a 230 por video (AG Creators Hub, noviembre de 2026). Postty: plan Agencia Basic, 5 marcas.",
@@ -102,7 +106,7 @@ const COPY = {
           { nombre: "ChatGPT & other AI", filas: ["medias", "medias", "medias", "no", "medias", "You build it"], precio: ["US$20", "per person a month"], nota: "+ everyone on their own", por: "your team" },
           { nombre: "Designer & editor", filas: ["si", "no", "si", "medias", "no", "Nobody"], precio: ["US$1,200 to", "2,300 a month"], nota: "+ nobody runs ads", por: "your team" },
           { nombre: "Agency", filas: ["si", "medias", "medias", "si", "medias", "Weeks"], precio: ["US$1,500 to", "5,000 a month"], nota: "every month?!", por: "an account manager" },
-          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutes"], precio: ["ARS 399,999", "a month"], nota: "and a focused team", por: "Postty" },
+          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutes"], precio: [ars(PRECIO.empresa.basic), "a month"], nota: "and a focused team", por: "Postty" },
         ],
         antes: null,
         pie: "Reference prices from December 2026, before taxes and ad spend. Junior to mid graphic designer in Argentina: ARS 1.3M to 2.3M a month (uiuxjobsboard, November 2026); video editor: ARS 0.7M to 1.5M (Indeed listings); agency: US$1,500 to 5,000 a month. Postty: Company Basic plan, up to 3 people.",
@@ -114,7 +118,7 @@ const COPY = {
           { nombre: "ChatGPT & other AI", filas: ["medias", "medias", "no", "medias", "no", "More hours"], precio: ["US$20", "per person a month"], nota: "+ your team's hours", por: "your team" },
           { nombre: "Designer & editor", filas: ["si", "medias", "no", "no", "no", "Another salary"], precio: ["US$1,200 to", "2,300 a month"], nota: "+ salaries don't scale", por: "your team" },
           { nombre: "Video creators", filas: ["medias", "si", "no", "no", "no", "More creators"], precio: ["US$33 to 230", "per video"], nota: "× every video", por: "a creator" },
-          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutes"], precio: ["ARS 999,999", "a month"], nota: "and more clients", por: "Postty" },
+          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutes"], precio: [ars(PRECIO.agencia.basic), "a month"], nota: "and more clients", por: "Postty" },
         ],
         antes: null,
         pie: "Reference prices from December 2026, before taxes and ad spend. Junior to mid graphic designer in Argentina: ARS 1.3M to 2.3M a month (uiuxjobsboard, November 2026); video editor: ARS 0.7M to 1.5M (Indeed listings); UGC video creators: US$33 to 230 per video (AG Creators Hub, November 2026). Postty: Agency Basic plan, 5 brands.",
