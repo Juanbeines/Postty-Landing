@@ -15,11 +15,13 @@
  * El botón abre el pago de Mercado Pago (la app recibe `?plan=empresa-basic` y
  * el servidor calcula el precio). Lo que pasa de MAXIMO_MERCADO_PAGO no se puede
  * pagar solo: ahí el botón lleva a la agenda (#agenda).
+ *
+ * Los precios viven en `lib/precios.ts`.
  */
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useMemo, useState, type ComponentType, type SVGProps } from "react";
+import { useMemo, useState, useSyncExternalStore, type ComponentType, type SVGProps } from "react";
 import {
   ArrowLeft,
   Briefcase02,
@@ -37,6 +39,7 @@ import {
 } from "@untitledui/icons";
 import { useCopy, useLocale } from "@/i18n/locale";
 import { trackEvent, useCheckoutEquipoUrl } from "@/lib/pixel";
+import { BAJA_DE_LANZAMIENTO, FLEX, MAXIMO_MERCADO_PAGO, PERSONA_EXTRA, PRECIO } from "@/lib/precios";
 
 export type Segmento = "emprendedor" | "empresa" | "agencia";
 type SegmentoEquipo = Exclude<Segmento, "emprendedor">;
@@ -63,28 +66,19 @@ interface Plan {
 
 const PLANES: Record<SegmentoEquipo, [Plan, Plan]> = {
   empresa: [
-    { id: "basic", precio: 399999, creditos: 1000, marcas: 1, personas: 3, mezclaVideos: 30 },
-    { id: "pro", precio: 749999, creditos: 2500, marcas: 1, personas: 8, mezclaVideos: 80 },
+    { id: "basic", precio: PRECIO.empresa.basic, creditos: 1000, marcas: 1, personas: 3, mezclaVideos: 30 },
+    { id: "pro", precio: PRECIO.empresa.pro, creditos: 2500, marcas: 1, personas: 8, mezclaVideos: 80 },
   ],
   agencia: [
-    { id: "basic", precio: 999999, creditos: 2000, marcas: 5, personas: 5, mezclaVideos: 60 },
+    { id: "basic", precio: PRECIO.agencia.basic, creditos: 2000, marcas: 5, personas: 5, mezclaVideos: 60 },
     // Más marcas y créditos que la Basic por el mismo escalón: por marca sale más barato.
-    { id: "pro", precio: 2499999, creditos: 6000, marcas: 15, personas: 12, mezclaVideos: 180 },
+    { id: "pro", precio: PRECIO.agencia.pro, creditos: 6000, marcas: 15, personas: 12, mezclaVideos: 180 },
   ],
 };
 
-/** Flex: lo fijo (la marca con su equipo) + cada crédito. */
-const FLEX = {
-  empresa: { fijo: 160000, porMarca: 0, porCredito: 260 },
-  agencia: { fijo: 0, porMarca: 120000, porCredito: 260 },
-} as const;
-
-/** Lo máximo que Mercado Pago cobra por mes en una suscripción (espejo de
- *  `MAXIMO_POR_COBRO` en la app, medido el 2026-12-23). */
-const MAXIMO_MERCADO_PAGO = 2_000_000;
-
-/** Cada persona más de las incluidas (Juan, 2026-12-22). */
-const PERSONA_EXTRA = 29999;
+/** El mínimo de créditos de la Flex: fijo en Empresa, por marca en Agencia. */
+const creditosMinimos = (segmento: SegmentoEquipo, marcas: number) =>
+  FLEX[segmento].creditosMin * (segmento === "agencia" ? marcas : 1);
 
 /** Las personas que trae la Flex sin costo: Empresa 3; Agencia 1 por marca, mínimo 2. */
 export function personasIncluidas(segmento: SegmentoEquipo, marcas: number): number {
@@ -129,11 +123,15 @@ export function creditosDelPedido(p: Pedido): number {
   );
 }
 
+/** Los créditos que se cobran y se entregan: los pedidos o el mínimo. */
+export const creditosDeFlex = (segmento: SegmentoEquipo, p: Pedido) =>
+  Math.max(creditosMinimos(segmento, p.marcas), creditosDelPedido(p));
+
 export function precioFlex(segmento: SegmentoEquipo, p: Pedido): number {
   const f = FLEX[segmento];
-  const marcas = segmento === "agencia" ? Math.max(1, p.marcas) : 1;
+  const marcas = segmento === "agencia" ? Math.max(f.marcasMin, p.marcas) : 1;
   const extra = Math.max(0, personasDe(segmento, p) - personasIncluidas(segmento, marcas));
-  const bruto = f.fijo + f.porMarca * marcas + creditosDelPedido(p) * f.porCredito + extra * PERSONA_EXTRA;
+  const bruto = f.fijo + f.porMarca * marcas + creditosDeFlex(segmento, p) * f.porCredito + extra * PERSONA_EXTRA;
   return Math.round(bruto / 1000) * 1000;
 }
 
@@ -147,6 +145,8 @@ const COPY = {
       agencia: "Para agencias: cada cliente con su marca, su Instagram y su Meta, desde una sola cuenta.",
     },
     perMonth: "/mes",
+    baja: (off: number, hasta: string) => `${off}% OFF hasta el ${hasta}`,
+    recomendado: "Recomendado",
     comprar: "Empezar ahora",
     demo: "Agendá una demo",
     plan: { basic: "Basic", pro: "Pro", flex: "Flex" },
@@ -194,6 +194,7 @@ const COPY = {
       personas: "Personas",
       incluidas: (n: number, precio: string) => `${n} incluidas, cada una más suma ${precio}`,
       resumen: (c: string, n: number) => `${c} créditos por mes · ${n} ${n === 1 ? "persona" : "personas"}`,
+      minimo: (c: string, resto: string) => `La Flex arranca en ${c} créditos por mes: te quedan ${resto} para lo que quieras.`,
       conviene: (plan: string, precio: string) => `Con esto te conviene ${plan}: ${precio} por mes.`,
     },
   },
@@ -205,6 +206,8 @@ const COPY = {
     },
     perMonth: "ARS/mo",
     comprar: "Get started",
+    baja: (off: number, hasta: string) => `${off}% OFF until ${hasta}`,
+    recomendado: "Recommended",
     demo: "Book a demo",
     plan: { basic: "Basic", pro: "Pro", flex: "Flex" },
     blurb: {
@@ -250,6 +253,7 @@ const COPY = {
       personas: "People",
       incluidas: (n: number, precio: string) => `${n} included, each extra adds ${precio}`,
       resumen: (c: string, n: number) => `${c} credits a month · ${n} ${n === 1 ? "person" : "people"}`,
+      minimo: (c: string, resto: string) => `Flex starts at ${c} credits a month: you have ${resto} left for anything else.`,
       conviene: (plan: string, precio: string) => `For this, ${plan} is the better deal: ${precio} a month.`,
     },
   },
@@ -439,6 +443,25 @@ function medirCompra(segmento: SegmentoEquipo, nivel: "basic" | "pro" | "flex", 
   });
 }
 
+/** La fecha de fin de la baja de lanzamiento mientras está vigente; si no, null. */
+function fechaDeLaBaja(locale: "es" | "en"): string | null {
+  const { hasta } = BAJA_DE_LANZAMIENTO;
+  if (!hasta) return null;
+  const fin = new Date(`${hasta}T23:59:59-03:00`);
+  if (Date.now() > fin.getTime()) return null;
+  return fin.toLocaleDateString(locale === "es" ? "es-AR" : "en-US", {
+    day: "numeric", month: "long", timeZone: "America/Argentina/Buenos_Aires",
+  });
+}
+
+const sinAvisos = () => () => {};
+
+/** En el HTML publicado es null: es fijo y no sabe qué día es. */
+function useBajaVigente(): string | null {
+  const locale = useLocale();
+  return useSyncExternalStore(sinAvisos, () => fechaDeLaBaja(locale), () => null);
+}
+
 /* ── Tarjeta de un plan fijo ─────────────────────────────────────────────── */
 
 function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; plan: Plan; activa: boolean }) {
@@ -447,6 +470,8 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
   const vivo = plan.id === "basic";
   const pagoUrl = useCheckoutEquipoUrl(segmento, plan.id);
   const sePaga = plan.precio <= MAXIMO_MERCADO_PAGO;
+  const baja = useBajaVigente();
+  const antes = plan.id === "basic" && baja ? BAJA_DE_LANZAMIENTO.antes[segmento] : null;
   const features =
     plan.id === "basic"
       ? [t.marcas(plan.marcas), t.personas(plan.personas, segmento), ...t.featuresBase[segmento]]
@@ -465,10 +490,24 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
         }
         style={vivo ? { background: "linear-gradient(160deg, #1881F1, #49D3F8)" } : undefined}
       >
-        <h3 className={`font-heading text-[2rem] font-medium ${vivo ? "text-white" : "text-[#0D1522]"}`}>
-          {t.plan[plan.id]}
-        </h3>
-        <div className="mt-2 flex items-baseline gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className={`font-heading text-[2rem] font-medium ${vivo ? "text-white" : "text-[#0D1522]"}`}>
+            {t.plan[plan.id]}
+          </h3>
+          {segmento === "agencia" && plan.id === "basic" && (
+            <span className="rounded-full bg-[#D6F951] px-3 py-1 text-[0.72rem] font-semibold text-[#0D1522]">{t.recomendado}</span>
+          )}
+        </div>
+        {antes && baja && (
+          <p className="mt-2 flex flex-wrap items-center gap-2">
+            <s className="text-[1.05rem] font-semibold text-white/65 decoration-2">{f.precio(antes)}</s>
+            {/* Redondeado para abajo: nunca promete más de lo que baja. */}
+            <span className="rounded-full bg-white/20 px-2.5 py-1 text-[0.72rem] font-semibold text-white">
+              {t.baja(Math.floor((1 - plan.precio / antes) * 100), baja)}
+            </span>
+          </p>
+        )}
+        <div className={`flex items-baseline gap-2 ${antes ? "" : "mt-2"}`}>
           <span
             className={`font-heading text-[2.4rem] font-semibold tracking-tight ${vivo ? "" : "text-[#0D1522]"}`}
             style={
@@ -603,7 +642,7 @@ function Deslizador({
 }
 
 const PEDIDO_INICIAL: Record<SegmentoEquipo, Pedido> = {
-  empresa: { marcas: 1, posts: 12, carruseles: 4, videos: 8, duracion: 15, personas: null },
+  empresa: { marcas: 1, posts: 15, carruseles: 4, videos: 8, duracion: 15, personas: null },
   agencia: { marcas: 3, posts: 36, carruseles: 12, videos: 24, duracion: 15, personas: null },
 };
 
@@ -613,7 +652,8 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
   const [p, setP] = useState<Pedido>(PEDIDO_INICIAL[segmento]);
   const set = (k: keyof Pedido) => (v: number) => setP((prev) => ({ ...prev, [k]: v }));
 
-  const creditos = creditosDelPedido(p);
+  const creditos = creditosDeFlex(segmento, p);
+  const libres = creditos - creditosDelPedido(p);
   const precio = precioFlex(segmento, p);
   const incluidas = personasIncluidas(segmento, p.marcas);
   const personas = personasDe(segmento, p);
@@ -651,7 +691,7 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
 
       <div className="mt-3 divide-y divide-[#0D1522]/[0.06] rounded-2xl border border-white/60 bg-white/40 px-[0.94rem] backdrop-blur-md">
         {segmento === "agencia" && (
-          <Contador icono={Building07} label={t.flex.marcas} valor={p.marcas} min={1} max={50} onChange={set("marcas")} />
+          <Contador icono={Building07} label={t.flex.marcas} valor={p.marcas} min={FLEX.agencia.marcasMin} max={50} onChange={set("marcas")} />
         )}
         <Contador
           icono={Users01}
@@ -710,6 +750,11 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
           <span className="text-[0.78rem] font-medium text-white/70">{t.perMonth}</span>
         </div>
         <p className="mt-1 text-[0.72rem] text-white/85">{t.flex.resumen(f.numero(creditos), personas)}</p>
+        {libres > 0 && (
+          <p className="mt-2 rounded-xl bg-white/15 px-3 py-2 text-[0.72rem] font-medium leading-snug text-white">
+            {t.flex.minimo(f.numero(creditos), f.numero(libres))}
+          </p>
+        )}
         {conviene && (
           <p className="mt-2 rounded-xl bg-white/15 px-3 py-2 text-[0.72rem] font-medium leading-snug text-white">
             {t.flex.conviene(t.plan[conviene.id], f.precio(conviene.precio))}
@@ -718,12 +763,9 @@ function Calculadora({ segmento, onVolver }: { segmento: SegmentoEquipo; onVolve
       </div>
 
       <a
-        href={creditos === 0 ? undefined : sePaga ? pagoUrl : "#agenda"}
-        aria-disabled={creditos === 0}
-        onClick={creditos > 0 && sePaga ? () => medirCompra(segmento, "flex", precio) : undefined}
-        className={`mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#0D1522] py-[0.7rem] text-center text-[0.8rem] font-semibold text-white transition hover:bg-[#0D1522]/90 ${
-          creditos === 0 ? "pointer-events-none opacity-40" : ""
-        }`}
+        href={sePaga ? pagoUrl : "#agenda"}
+        onClick={sePaga ? () => medirCompra(segmento, "flex", precio) : undefined}
+        className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#0D1522] py-[0.7rem] text-center text-[0.8rem] font-semibold text-white transition hover:bg-[#0D1522]/90"
       >
         {!sePaga && <CalendarCheck01 className="size-4" />}
         {sePaga ? t.comprar : t.demo}

@@ -22,6 +22,7 @@ import Facturas from "@/components/Facturas";
 import AppsBento from "@/components/AppsBento";
 import Pie from "@/components/Pie";
 import { PlanesEquipo, SegmentoSelector, type Segmento } from "@/components/PlanesEquipo";
+import { PRECIO, pesos } from "@/lib/precios";
 import { EMPEZAR_URL, trackEvent, useCheckoutUrl } from "@/lib/pixel";
 import { onGiftJustClosed, useGiftDiscount } from "@/lib/giftDiscount";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -175,7 +176,7 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "¿Cuánto cuesta?",
-    a: "Emprendedor: Basic $79.999 y Pro $169.999 por mes. Empresa: Basic $399.999, Pro $749.999 o Flex a tu medida. Agencia: Basic $999.999 (5 marcas) y Pro $2.499.999 (15 marcas).",
+    a: `Emprendedor: Basic $79.999 y Pro $169.999 por mes. Empresa: Basic ${pesos(PRECIO.empresa.basic)}, Pro ${pesos(PRECIO.empresa.pro)} o Flex a tu medida. Agencia: Basic ${pesos(PRECIO.agencia.basic)} (5 marcas), Pro ${pesos(PRECIO.agencia.pro)} (15 marcas) o Flex.`,
   },
   {
     q: "¿Cuánto contenido puedo hacer por mes?",
@@ -204,7 +205,7 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "How much does it cost?",
-    a: "Solo founder: Basic $79,999 and Pro $169,999 ARS a month. Company: Basic $399,999, Pro $749,999 or Flex, made to fit. Agency: Basic $999,999 (5 brands) and Pro $2,499,999 (15 brands).",
+    a: `Solo founder: Basic $79,999 and Pro $169,999 ARS a month. Company: Basic ${pesos(PRECIO.empresa.basic, "en")}, Pro ${pesos(PRECIO.empresa.pro, "en")} or Flex, made to fit. Agency: Basic ${pesos(PRECIO.agencia.basic, "en")} (5 brands), Pro ${pesos(PRECIO.agencia.pro, "en")} (15 brands) or Flex.`,
   },
   {
     q: "How much content can I make per month?",

@@ -16,7 +16,7 @@ Excepción pedida por Juan (2026-12-13): en `/empezar`, quien llega desde la app
 
 ## Precios
 
-Lo que se muestra es lo que se cobra. La app cobra en pesos por Mercado Pago, así que la versión en inglés muestra los mismos montos en pesos (`ARS/mo` y una nota), no dólares. Si cambian los precios, cambian en `PRICING_COPY` (español e inglés) y en la app (`frontend/src/lib/pricing.ts` y `backend/mercadopago_service.py`) a la vez.
+Lo que se muestra es lo que se cobra. La app cobra en pesos por Mercado Pago, así que la versión en inglés muestra los mismos montos en pesos (`ARS/mo` y una nota), no dólares. Si cambian los precios, cambian en `PRICING_COPY` (español e inglés) y en la app (`frontend/src/lib/pricing.ts` y `backend/mercadopago_service.py`) a la vez. Los de Empresa, Agencia y Flex viven en `frontend/src/lib/precios.ts` y en la app en `backend/equipo/planes.py`.
 
 ## Idiomas
 
