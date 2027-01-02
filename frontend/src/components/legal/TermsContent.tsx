@@ -1,7 +1,7 @@
 export default function TermsContent() {
   return (
     <>
-      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 17 de diciembre de 2026</p>
+      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 2 de enero de 2027</p>
 
       <h2>1. Introducción</h2>
       <p>Bienvenido/a a Postty (en adelante, &quot;la Plataforma&quot;, &quot;el Servicio&quot; o &quot;Postty&quot;), una aplicación de marketing asistida por inteligencia artificial para comercios y empresas, que permite crear publicaciones, anuncios y videos y publicarlos en las cuentas propias del Usuario de Instagram, TikTok, YouTube, Meta Ads y Google Ads, operada bajo la marca registrada &quot;Postty&quot;, titularidad de Darío Soria (en adelante, &quot;nosotros&quot;, &quot;nuestro&quot; o &quot;el Operador&quot;), con domicilio en Manuel Basavilbaso 4103, Olivos (CP 1636), Partido de Vicente López, Provincia de Buenos Aires, Argentina.</p>
@@ -41,15 +41,15 @@ export default function TermsContent() {
         <li>La URL de la tienda utilizada en la prueba gratuita queda vinculada a la cuenta (&quot;brand lock&quot;).</li>
       </ul>
       <h3>4.2. Plan Básico</h3>
-      <p>El abono mensual del Plan Básico incluye un cupo de <strong>200 créditos por ciclo de facturación</strong>, una (1) marca vinculada y acceso a los formatos de generación habilitados para el plan.</p>
+      <p>El abono mensual del Plan Básico incluye un cupo de <strong>300 créditos por ciclo de facturación</strong>, una (1) marca vinculada y acceso a los formatos de generación habilitados para el plan.</p>
       <p>Los créditos son la unidad de medida del servicio: cada acción de generación consume una cantidad determinada de créditos según la Tabla de Conversión vigente (cláusula 4.6), que se informa al Usuario antes de confirmar cada generación.</p>
-      <p>A título orientativo y sin que ello constituya una garantía de resultado, 200 créditos permiten generar aproximadamente 60 imágenes terminadas y 1 video de 20 segundos, o cualquier otra combinación entre ambos formatos.</p>
+      <p>A título orientativo y sin que ello constituya una garantía de resultado, 300 créditos permiten generar aproximadamente 9 videos de 10 segundos y 7 imágenes, o cualquier otra combinación entre ambos formatos.</p>
       <p>Precio: según lo indicado en la página de precios de la Plataforma (con opción de facturación mensual o anual).</p>
 
       <h3>4.3. Plan Pro</h3>
-      <p>El abono mensual del Plan Pro incluye un cupo de <strong>400 créditos por ciclo de facturación</strong>, hasta <strong>tres (3) marcas vinculadas</strong>, acceso a los modelos Pro de IA, a los formatos de video premium y a la optimización de campañas.</p>
+      <p>El abono mensual del Plan Pro incluye un cupo de <strong>650 créditos por ciclo de facturación</strong>, hasta <strong>tres (3) marcas vinculadas</strong>, acceso a los modelos Pro de IA, a los formatos de video premium y a la optimización de campañas.</p>
       <p><strong>Los créditos corresponden a la cuenta, no a cada marca</strong>: las tres marcas comparten el mismo cupo mensual.</p>
-      <p>A título orientativo, 400 créditos permiten generar aproximadamente 120 imágenes terminadas y 4 videos de 20 segundos, o cualquier otra combinación entre ambos formatos.</p>
+      <p>A título orientativo, 650 créditos permiten generar aproximadamente 20 videos de 10 segundos y 12 imágenes, o cualquier otra combinación entre ambos formatos.</p>
       <p>Precio: según lo indicado en la página de precios de la Plataforma (con opción de facturación mensual o anual).</p>
 
       <h3>4.4. Facturación y Pagos</h3>
@@ -137,6 +137,7 @@ export default function TermsContent() {
         <li>Prestar y mejorar el Servicio.</li>
         <li>Gestionar la cuenta y suscripción del Usuario.</li>
         <li>Aplicar límites de uso según el plan contratado.</li>
+        <li>Controlar la calidad de las respuestas del chat.</li>
         <li>Mejorar los modelos de inteligencia artificial (de forma anonimizada).</li>
         <li>Comunicar actualizaciones, novedades y soporte.</li>
       </ul>
@@ -147,6 +148,7 @@ export default function TermsContent() {
         <li><strong>Gemini (Google)</strong> — IA conversacional, análisis multimodal y generación de scripts.</li>
         <li><strong>Nano Banana (Google)</strong> — Generación de imágenes publicitarias.</li>
         <li><strong>ElevenLabs</strong> — Generación de voz para videos.</li>
+        <li><strong>Langfuse (ClickHouse, Inc.)</strong> — Control de calidad del chat: recibe un registro de las conversaciones con el agente de IA, sin correos, teléfonos, claves ni links. El detalle está en la Política de Privacidad.</li>
         <li><strong>MercadoPago</strong> — Procesamiento de pagos y suscripciones.</li>
         <li><strong>Meta (Facebook e Instagram)</strong> — Publicación de campañas publicitarias (opcional, solo si conectás tu cuenta).</li>
         <li><strong>Google Ads</strong> — Publicación de campañas publicitarias (opcional, solo si conectás tu cuenta).</li>
@@ -157,7 +159,7 @@ export default function TermsContent() {
       <h3>7.4. Almacenamiento</h3>
       <p>Los datos se almacenan en bases de datos PostgreSQL. Postty implementa medidas de seguridad razonables para proteger los datos, pero no puede garantizar una seguridad absoluta.</p>
       <h3>7.5. Retención de datos</h3>
-      <p>Los datos del Usuario se conservan mientras la cuenta esté activa. El Usuario puede solicitar la eliminación de su cuenta y datos enviando un correo electrónico a <a href="mailto:soporte@posttyai.com">soporte@posttyai.com</a>.</p>
+      <p>Los datos del Usuario se conservan mientras la cuenta esté activa. El Usuario puede solicitar la eliminación de su cuenta y datos enviando un correo electrónico a <a href="mailto:soporte@posttyai.com">soporte@posttyai.com</a>. La eliminación incluye el registro de las conversaciones que se usa para el control de calidad del chat.</p>
 
       <h2>8. Limitaciones del Servicio y Descargo de Responsabilidad</h2>
       <h3>8.1. Servicio &quot;tal cual&quot;</h3>
