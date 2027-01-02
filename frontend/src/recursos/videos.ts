@@ -90,7 +90,7 @@ export const VIDEOS: Guia[] = [
         "**Urgencia y correcciones** de más.",
       ] },
       { t: "h2", texto: "Cuánto sale con IA" },
-      { t: "p", texto: `En Postty un video con una persona usa 3 créditos por segundo. Estos números son sobre el plan Basic, de ${BASIC} por mes con 300 créditos (precio de ${VIGENCIA}):` },
+      { t: "p", texto: `En Postty un video con una persona usa 3 créditos por segundo. Estos números son sobre el plan Basic, de ${BASIC} por mes con 300 créditos (precio de lista, ${VIGENCIA}):` },
       { t: "tabla", cabeza: ["Duración", "Créditos", "Videos por mes", "Costo aproximado por video"], filas: [
         ["10 segundos", "30", "10", "$16.000"],
         ["15 segundos", "45", "6", "$27.000"],

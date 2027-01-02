@@ -1,8 +1,9 @@
-/** Los precios que nombran las guías, llms.txt y los datos para Google. */
-import { PRECIO, pesos } from "../lib/precios";
-
-export const BASIC_VALOR = PRECIO.emprendedor.basic;
-export const PRO_VALOR = PRECIO.emprendedor.pro;
-export const BASIC = pesos(BASIC_VALOR);
-export const PRO = pesos(PRO_VALOR);
-export const VIGENCIA = "enero de 2027";
+/**
+ * Precios que nombran las guías. Tienen que coincidir con PRICING_COPY
+ * (components/Landing.tsx): `npm run check:recursos` lo controla.
+ */
+export const BASIC = "$159.999";
+export const PRO = "$242.899";
+export const BASIC_VALOR = 159999;
+export const PRO_VALOR = 242899;
+export const VIGENCIA = "diciembre de 2026";

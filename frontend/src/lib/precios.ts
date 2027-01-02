@@ -1,14 +1,13 @@
 /**
- * Todos los precios de la landing, en pesos por mes. Único lugar: las tarjetas,
- * la calculadora, las preguntas frecuentes, las facturas, las guías, llms.txt y
- * los datos para Google leen de acá.
+ * Los precios de Empresa, Agencia y Flex, en pesos por mes. Único lugar: las
+ * tarjetas, la calculadora, las preguntas frecuentes y las facturas leen de acá.
+ * Los de Emprendedor siguen en `PRICING_COPY` (Landing.tsx).
  *
- * Son los que cobra la app (`backend/mercadopago_service.py` y
- * `backend/equipo/planes.py`): si cambia uno, cambian los dos lados a la vez.
+ * Son los que cobra la app (`backend/equipo/planes.py`): si cambia uno, cambian
+ * los dos lados a la vez.
  */
 
 export const PRECIO = {
-  emprendedor: { basic: 159_999, pro: 229_999 },
   empresa: { basic: 349_999, pro: 799_999 },
   agencia: { basic: 749_999, pro: 1_999_999 },
 } as const;

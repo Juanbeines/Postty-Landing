@@ -15,7 +15,7 @@
  * generadores: AdCreative.ai US$ 39 a 249 (Capterra); agencias argentinas:
  * $400.000 a $1.200.000 (dpestudio.com.ar, mindcircus.agency,
  * marketinguno.com.ar); en inglés, US$ 1.500 a 10.000 (Hostinger). El de
- * Postty sale de `lib/precios.ts`.
+ * Postty es el de PRICING_COPY con el regalo.
  *
  * [precios por cliente, 2026-12-22] Las cuatro facturas siguen al tipo de cliente
  * elegido en los precios: el emprendedor se compara con un CM freelance y una
@@ -33,7 +33,7 @@ import type { Segmento } from "@/components/PlanesEquipo";
 type Valor = "si" | "no" | "medias" | string;
 type Factura = { nombre: string; filas: Valor[]; precio: string[]; nota: string; por: string };
 /** Lo que cambia con el tipo de cliente que se eligió arriba, en los precios. */
-type Caso = { sub: string; filas: string[]; facturas: Factura[]; pie: string };
+type Caso = { sub: string; filas: string[]; facturas: Factura[]; antes: string | null; pie: string };
 
 /** En inglés se nombra la moneda: ARS 349,999. */
 const ars = (n: number) => `ARS ${pesos(n, "en").slice(1)}`;
@@ -51,9 +51,10 @@ const COPY = {
           { nombre: "ChatGPT y otras IA", filas: ["medias", "medias", "no", "medias", "no", "La armás vos"], precio: ["US$ 20", "por mes cada una"], nota: "+ todo tu tiempo", por: "vos" },
           { nombre: "Community manager", filas: ["si", "medias", "si", "medias", "no", "Días"], precio: ["$540.000 a", "$1.240.000 por mes"], nota: "+ igual lo coordinás vos", por: "un freelance" },
           { nombre: "Agencia", filas: ["si", "medias", "si", "si", "medias", "Semanas"], precio: ["$400.000 a", "$1.200.000 por mes"], nota: "¿¡todos los meses!?", por: "un ejecutivo" },
-          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutos"], precio: [pesos(PRECIO.emprendedor.basic), "por mes"], nota: "y tu finde libre", por: "Postty" },
+          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutos"], precio: ["$79.999", "por mes"], nota: "y tu finde libre", por: "Postty" },
         ],
-        pie: "Precios de referencia de diciembre de 2026, sin impuestos ni la inversión en anuncios. Community manager freelance: US$ 325 a 750 por mes (iProUP, Coderhouse), a $1.655 por dólar. Postty: plan Basic.",
+        antes: "$159.999",
+        pie: "Precios de referencia de diciembre de 2026, sin impuestos ni la inversión en anuncios. Community manager freelance: US$ 325 a 750 por mes (iProUP, Coderhouse), a $1.655 por dólar. Postty: plan Basic con el 50% de regalo.",
       },
       empresa: {
         sub: "Un mes de marketing de tu empresa, lado a lado.",
@@ -64,6 +65,7 @@ const COPY = {
           { nombre: "Agencia", filas: ["si", "medias", "medias", "si", "medias", "Semanas"], precio: ["$2.500.000 a", "$8.300.000 por mes"], nota: "¿¡todos los meses!?", por: "un ejecutivo" },
           { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutos"], precio: [pesos(PRECIO.empresa.basic), "por mes"], nota: "y tu equipo, enfocado", por: "Postty" },
         ],
+        antes: null,
         pie: "Precios de referencia de diciembre de 2026, sin impuestos ni la inversión en anuncios. Diseñador gráfico junior a semi senior: $1.300.000 a $2.300.000 por mes (uiuxjobsboard, noviembre de 2026); editor de video: $700.000 a $1.500.000 (avisos de Indeed); agencia: US$ 1.500 a 5.000 por mes, a $1.655 por dólar. Postty: plan Empresa Basic, hasta 3 personas.",
       },
       agencia: {
@@ -75,6 +77,7 @@ const COPY = {
           { nombre: "Creadores de video", filas: ["medias", "si", "no", "no", "no", "Más creadores"], precio: ["US$ 33 a 230", "por cada video"], nota: "× todos los del mes", por: "un creador" },
           { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutos"], precio: [pesos(PRECIO.agencia.basic), "por mes"], nota: "y sumás clientes", por: "Postty" },
         ],
+        antes: null,
         pie: "Precios de referencia de diciembre de 2026, sin impuestos ni la inversión en anuncios. Diseñador gráfico junior a semi senior: $1.300.000 a $2.300.000 por mes (uiuxjobsboard, noviembre de 2026); editor de video: $700.000 a $1.500.000 (avisos de Indeed); creadores de video UGC: US$ 33 a 230 por video (AG Creators Hub, noviembre de 2026). Postty: plan Agencia Basic, 5 marcas.",
       },
     } as Record<Segmento, Caso>,
@@ -91,9 +94,10 @@ const COPY = {
           { nombre: "ChatGPT & other AI", filas: ["medias", "medias", "no", "medias", "no", "You build it"], precio: ["US$20", "a month each"], nota: "+ all of your time", por: "you" },
           { nombre: "Community manager", filas: ["si", "medias", "si", "medias", "no", "Days"], precio: ["US$325 to", "750 a month"], nota: "+ you still run it", por: "a freelancer" },
           { nombre: "Agency", filas: ["si", "medias", "si", "si", "medias", "Weeks"], precio: ["US$1,500 to", "10,000 a month"], nota: "every month?!", por: "an account manager" },
-          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutes"], precio: [ars(PRECIO.emprendedor.basic), "a month"], nota: "and your weekend back", por: "Postty" },
+          { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutes"], precio: ["ARS 79,999", "a month"], nota: "and your weekend back", por: "Postty" },
         ],
-        pie: "Reference prices from December 2026, before taxes and ad spend. Freelance community manager in Argentina: US$325 to 750 a month (iProUP, Coderhouse). Postty: Basic plan.",
+        antes: "ARS 159,999",
+        pie: "Reference prices from December 2026, before taxes and ad spend. Freelance community manager in Argentina: US$325 to 750 a month (iProUP, Coderhouse). Postty: Basic plan with the 50% gift.",
       },
       empresa: {
         sub: "One month of your company's marketing, side by side.",
@@ -104,6 +108,7 @@ const COPY = {
           { nombre: "Agency", filas: ["si", "medias", "medias", "si", "medias", "Weeks"], precio: ["US$1,500 to", "5,000 a month"], nota: "every month?!", por: "an account manager" },
           { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutes"], precio: [ars(PRECIO.empresa.basic), "a month"], nota: "and a focused team", por: "Postty" },
         ],
+        antes: null,
         pie: "Reference prices from December 2026, before taxes and ad spend. Junior to mid graphic designer in Argentina: ARS 1.3M to 2.3M a month (uiuxjobsboard, November 2026); video editor: ARS 0.7M to 1.5M (Indeed listings); agency: US$1,500 to 5,000 a month. Postty: Company Basic plan, up to 3 people.",
       },
       agencia: {
@@ -115,6 +120,7 @@ const COPY = {
           { nombre: "Video creators", filas: ["medias", "si", "no", "no", "no", "More creators"], precio: ["US$33 to 230", "per video"], nota: "× every video", por: "a creator" },
           { nombre: "Postty", filas: ["si", "si", "si", "si", "si", "Minutes"], precio: [ars(PRECIO.agencia.basic), "a month"], nota: "and more clients", por: "Postty" },
         ],
+        antes: null,
         pie: "Reference prices from December 2026, before taxes and ad spend. Junior to mid graphic designer in Argentina: ARS 1.3M to 2.3M a month (uiuxjobsboard, November 2026); video editor: ARS 0.7M to 1.5M (Indeed listings); UGC video creators: US$33 to 230 per video (AG Creators Hub, November 2026). Postty: Agency Basic plan, 5 brands.",
       },
     } as Record<Segmento, Caso>,
@@ -188,7 +194,7 @@ function Papel({ f, i, c, caso }: { f: Factura; i: number; c: (typeof COPY)["es"
         })}
       </dl>
       <div className="flex min-h-[8.6em] flex-col items-center text-center">
-        <p className="text-[0.74em] uppercase text-[#6E6F77]">{c.total}</p>
+        <p className="text-[0.74em] uppercase text-[#6E6F77]">{c.total}{nuestra && caso.antes && <> <s className="ml-[0.4em] text-[#8B8C93] decoration-[#E0343C] decoration-2">{caso.antes}</s></>}</p>
         <p className={`relative mt-[0.45em] whitespace-nowrap font-heading font-semibold leading-[1.12] tracking-[-0.03em] text-[#0D1522] ${f.precio[1].length > 12 ? "text-[1.45em]" : "text-[1.75em]"}`}>
           {nuestra && <span {...marca(0.55, 0.15)} aria-hidden="true" className="trazo absolute -inset-x-[0.25em] inset-y-[0.12em] -rotate-1 rounded-[0.2em] bg-[#D6F951]" />}
           <span className="relative">{f.precio[0]}{f.precio[1].length > 12 ? <br /> : " "}{f.precio[1]}</span>

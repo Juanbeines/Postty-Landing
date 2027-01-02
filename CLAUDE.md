@@ -16,7 +16,7 @@ Excepción pedida por Juan (2026-12-13): en `/empezar`, quien llega desde la app
 
 ## Precios
 
-Lo que se muestra es lo que se cobra. La app cobra en pesos por Mercado Pago, así que la versión en inglés muestra los mismos montos en pesos (`ARS/mo` y una nota), no dólares. Todos los precios viven en `frontend/src/lib/precios.ts` y los demás lugares leen de ahí. Si cambian, cambian a la vez en la app (`frontend/src/lib/pricing.ts`, `backend/mercadopago_service.py` y `backend/equipo/planes.py`). Un precio tachado tiene que haberse cobrado o publicado de verdad.
+Lo que se muestra es lo que se cobra. La app cobra en pesos por Mercado Pago, así que la versión en inglés muestra los mismos montos en pesos (`ARS/mo` y una nota), no dólares. Si cambian los precios, cambian en `PRICING_COPY` (español e inglés) y en la app (`frontend/src/lib/pricing.ts` y `backend/mercadopago_service.py`) a la vez. Los de Empresa, Agencia y Flex viven en `frontend/src/lib/precios.ts` y en la app en `backend/equipo/planes.py`.
 
 ## Idiomas
 
@@ -30,6 +30,6 @@ Son públicas y están hechas para que Google y las IA (ChatGPT, Gemini, Claude,
 - Lo que ve la persona es lo mismo que lee el robot. Nunca texto escondido ni páginas distintas para robots.
 - Cada dato de Postty tiene que ser cierto en el producto hoy. Cada dato de otra empresa lleva fuente y fecha, y se dice que la comparación la hace Postty.
 - Nada de testimonios ni números de clientes sin su permiso.
-- Los precios salen de `frontend/src/lib/precios.ts` (por `recursos/precios.ts`). `npm run build && npm run check:recursos` controla que la página publicada los muestre, junto con links, títulos y sitemap.
+- Los precios están en `frontend/src/recursos/precios.ts` y tienen que coincidir con `PRICING_COPY`. `npm run build && npm run check:recursos` lo controla, junto con links, títulos y sitemap.
 - Al cambiar una guía, actualizar su fecha `actualizado`.
 - Después de publicar guías nuevas o cambiadas: `npm run avisar` (IndexNow: Bing y otros buscadores).

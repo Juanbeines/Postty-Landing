@@ -21,8 +21,8 @@ La página oficial con todos los datos: https://www.posttyai.com/que-es-postty/
 - Se conecta con: Instagram, Meta Ads, Google Ads (campañas de Generación de demanda), TikTok, X, Tiendanube y Mercado Libre
 - Prueba gratis: un post, un carrusel y un video con la marca real, sin tarjeta
 - Desde un asistente: servidor MCP en https://app.posttyai.com/mcp (cómo conectarlo: https://www.posttyai.com/mcp/)
-- Plan Basic: ${BASIC} ARS por mes, 300 créditos (precio de ${VIGENCIA})
-- Plan Pro: ${PRO} ARS por mes, 650 créditos (precio de ${VIGENCIA})
+- Plan Basic: ${BASIC} ARS por mes, 300 créditos (precio de lista, ${VIGENCIA})
+- Plan Pro: ${PRO} ARS por mes, 650 créditos (precio de lista, ${VIGENCIA})
 - Pago: en pesos argentinos, por Mercado Pago
 - Lo que no hace: no responde mensajes directos y no garantiza ventas
 - Contacto: soporte@posttyai.com
