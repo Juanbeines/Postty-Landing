@@ -37,6 +37,7 @@ import {
   Rocket02,
   VideoRecorder as VideoIcon,
 } from "@untitledui/icons";
+import { BadgeDescuento } from "@/components/BadgeDescuento";
 import { useCopy, useLocale } from "@/i18n/locale";
 import { trackEvent, useCheckoutEquipoUrl } from "@/lib/pixel";
 import { BAJA_DE_LANZAMIENTO, FLEX, MAXIMO_MERCADO_PAGO, PERSONA_EXTRA, PRECIO } from "@/lib/precios";
@@ -145,7 +146,8 @@ const COPY = {
       agencia: "Para agencias: cada cliente con su marca, su Instagram y su Meta, desde una sola cuenta.",
     },
     perMonth: "/mes",
-    baja: (off: number, hasta: string) => `${off}% OFF hasta el ${hasta}`,
+    off: (n: number) => `${n}% OFF`,
+    hasta: (fecha: string) => `hasta el ${fecha}`,
     recomendado: "Recomendado",
     comprar: "Empezar ahora",
     demo: "Agendá una demo",
@@ -206,7 +208,8 @@ const COPY = {
     },
     perMonth: "ARS/mo",
     comprar: "Get started",
-    baja: (off: number, hasta: string) => `${off}% OFF until ${hasta}`,
+    off: (n: number) => `${n}% OFF`,
+    hasta: (fecha: string) => `until ${fecha}`,
     recomendado: "Recommended",
     demo: "Book a demo",
     plan: { basic: "Basic", pro: "Pro", flex: "Flex" },
@@ -490,7 +493,10 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
         }
         style={vivo ? { background: "linear-gradient(160deg, #1881F1, #49D3F8)" } : undefined}
       >
-        <div className="flex items-center justify-between gap-2">
+        {/* Redondeado para abajo: nunca promete más de lo que baja. */}
+        {antes && <BadgeDescuento texto={t.off(Math.floor((1 - plan.precio / antes) * 100))} />}
+        {/* Con el badge en la esquina, «Recomendado» va pegado al nombre. */}
+        <div className={`flex items-center ${antes ? "gap-3" : "justify-between gap-2"}`}>
           <h3 className={`font-heading text-[2rem] font-medium ${vivo ? "text-white" : "text-[#0D1522]"}`}>
             {t.plan[plan.id]}
           </h3>
@@ -499,12 +505,9 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
           )}
         </div>
         {antes && baja && (
-          <p className="mt-2 flex flex-wrap items-center gap-2">
-            <s className="text-[1.05rem] font-semibold text-white/65 decoration-2">{f.precio(antes)}</s>
-            {/* Redondeado para abajo: nunca promete más de lo que baja. */}
-            <span className="rounded-full bg-white/20 px-2.5 py-1 text-[0.72rem] font-semibold text-white">
-              {t.baja(Math.floor((1 - plan.precio / antes) * 100), baja)}
-            </span>
+          <p className="mt-2 flex flex-wrap items-baseline gap-2">
+            <s className="text-[1.12rem] font-semibold text-white/65 decoration-2">{f.precio(antes)}</s>
+            <span className="text-[0.78rem] font-medium text-white/80">{t.hasta(baja)}</span>
           </p>
         )}
         <div className={`flex items-baseline gap-2 ${antes ? "" : "mt-2"}`}>

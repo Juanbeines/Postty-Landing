@@ -21,6 +21,7 @@ import Cierre from "@/components/Cierre";
 import Facturas from "@/components/Facturas";
 import AppsBento from "@/components/AppsBento";
 import Pie from "@/components/Pie";
+import { BadgeDescuento } from "@/components/BadgeDescuento";
 import { PlanesEquipo, SegmentoSelector, type Segmento } from "@/components/PlanesEquipo";
 import { PRECIO, pesos } from "@/lib/precios";
 import { EMPEZAR_URL, trackEvent, useCheckoutUrl } from "@/lib/pixel";
@@ -1035,17 +1036,9 @@ function PricingSection({ segmento, setSegmento }: { segmento: Segmento; setSegm
                   it never pushes the card's content down. The card has no
                   overflow-hidden on purpose, or this would be clipped. */}
               {giftDiscountApplied && (
-                <div
-                  ref={giftBadgeRef}
-                  className="absolute -right-1 -top-5 z-20 flex rotate-12 flex-col items-center gap-[0.3rem] rounded-2xl px-[1.05rem] sm:-right-3.5 py-[0.62rem] leading-none shadow-[0_8px_26px_rgba(181,255,0,0.55)]"
-                  style={{ background: "linear-gradient(135deg, #b5ff00, #eeff64)" }}
-                >
-                  <span className="font-heading text-[1.15rem] font-bold text-[#0D1522]">{t.basic.off}</span>
-                  <span className="h-px w-full bg-[#0D1522]/15" aria-hidden="true" />
-                  <span className="text-[#0D1522]">
-                    <GiftCountdown bare />
-                  </span>
-                </div>
+                <BadgeDescuento ref={giftBadgeRef} texto={t.basic.off}>
+                  <GiftCountdown bare />
+                </BadgeDescuento>
               )}
 
               <h3 className="font-heading text-[2rem] font-medium text-white">Basic</h3>
