@@ -145,7 +145,8 @@ const COPY = {
       agencia: "Para agencias: cada cliente con su marca, su Instagram y su Meta, desde una sola cuenta.",
     },
     perMonth: "/mes",
-    baja: (hasta: string) => `Baja de lanzamiento, hasta el ${hasta}`,
+    baja: (off: number, hasta: string) => `${off}% OFF hasta el ${hasta}`,
+    recomendado: "Recomendado",
     comprar: "Empezar ahora",
     demo: "Agendá una demo",
     plan: { basic: "Basic", pro: "Pro", flex: "Flex" },
@@ -205,7 +206,8 @@ const COPY = {
     },
     perMonth: "ARS/mo",
     comprar: "Get started",
-    baja: (hasta: string) => `Launch price drop, until ${hasta}`,
+    baja: (off: number, hasta: string) => `${off}% OFF until ${hasta}`,
+    recomendado: "Recommended",
     demo: "Book a demo",
     plan: { basic: "Basic", pro: "Pro", flex: "Flex" },
     blurb: {
@@ -488,11 +490,22 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
         }
         style={vivo ? { background: "linear-gradient(160deg, #1881F1, #49D3F8)" } : undefined}
       >
-        <h3 className={`font-heading text-[2rem] font-medium ${vivo ? "text-white" : "text-[#0D1522]"}`}>
-          {t.plan[plan.id]}
-        </h3>
-        {antes && (
-          <p className="mt-2 text-[1.05rem] font-semibold text-white/65 line-through decoration-2">{f.precio(antes)}</p>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className={`font-heading text-[2rem] font-medium ${vivo ? "text-white" : "text-[#0D1522]"}`}>
+            {t.plan[plan.id]}
+          </h3>
+          {segmento === "agencia" && plan.id === "basic" && (
+            <span className="rounded-full bg-[#D6F951] px-3 py-1 text-[0.72rem] font-semibold text-[#0D1522]">{t.recomendado}</span>
+          )}
+        </div>
+        {antes && baja && (
+          <p className="mt-2 flex flex-wrap items-center gap-2">
+            <s className="text-[1.05rem] font-semibold text-white/65 decoration-2">{f.precio(antes)}</s>
+            {/* Redondeado para abajo: nunca promete más de lo que baja. */}
+            <span className="rounded-full bg-white/20 px-2.5 py-1 text-[0.72rem] font-semibold text-white">
+              {t.baja(Math.floor((1 - plan.precio / antes) * 100), baja)}
+            </span>
+          </p>
         )}
         <div className={`flex items-baseline gap-2 ${antes ? "" : "mt-2"}`}>
           <span
@@ -511,9 +524,6 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
           </span>
           <span className={`text-[0.78rem] font-medium ${vivo ? "text-white/65" : "text-[#0D1522]/50"}`}>{t.perMonth}</span>
         </div>
-        {antes && baja && (
-          <p className="mt-1 inline-flex rounded-full bg-white/20 px-2.5 py-1 text-[0.72rem] font-semibold text-white">{t.baja(baja)}</p>
-        )}
         <p className={`mt-3 text-[0.78rem] leading-relaxed ${vivo ? "text-white/85" : "text-[#0D1522]/65"}`}>
           {t.blurb[segmento][plan.id]}
         </p>

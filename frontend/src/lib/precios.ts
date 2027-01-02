@@ -28,9 +28,10 @@ export const MAXIMO_MERCADO_PAGO = 2_000_000;
 
 /** La baja de lanzamiento de los planes Basic: el «antes» es el precio que
  *  estuvo publicado hasta el cambio. Sin fecha no se muestra nada; con fecha
- *  (AAAA-MM-DD, la define Juan) se va sola al terminar ese día en Argentina. */
+ *  (AAAA-MM-DD, la define Juan) se va sola al terminar ese día en Argentina: el
+ *  precio queda igual y sólo desaparece el tachado. */
 export const BAJA_DE_LANZAMIENTO: { hasta: string | null; antes: Record<"empresa" | "agencia", number> } = {
-  hasta: null,
+  hasta: "2027-01-31",
   antes: { empresa: 399_999, agencia: 999_999 },
 };
 
