@@ -517,7 +517,7 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
           <span className={`text-[0.78rem] font-medium ${vivo ? "text-white/65" : "text-[#0D1522]/50"}`}>{t.perMonth}</span>
         </div>
         {convieneAgencia && (
-          <p className="mt-2 inline-flex rounded-full bg-white/20 px-2.5 py-1 text-[0.72rem] font-semibold text-white">{t.cincoBasic}</p>
+          <p className="mt-2 inline-flex rounded-xl bg-white/20 px-2.5 py-1 text-[0.72rem] font-semibold text-white">{t.cincoBasic}</p>
         )}
         {antes && baja && (
           <p className="mt-1 inline-flex rounded-full bg-white/20 px-2.5 py-1 text-[0.72rem] font-semibold text-white">{t.baja(baja)}</p>
