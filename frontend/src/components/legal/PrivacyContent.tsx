@@ -1,7 +1,7 @@
 export default function PrivacyContent() {
   return (
     <>
-      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 17 de diciembre de 2026</p>
+      <p className="text-xs text-[#0D1522]/50 mb-4">Última actualización: 2 de enero de 2027</p>
 
       <h2>Responsable del tratamiento</h2>
       <p>Postty es una marca registrada, titularidad de Darío Soria, con domicilio en Manuel Basavilbaso 4103, Olivos (CP 1636), Partido de Vicente López, Provincia de Buenos Aires, Argentina. El responsable del tratamiento de tus datos personales es Darío Soria (Postty), con quien podés comunicarte para cualquier consulta al correo indicado a continuación.</p>
@@ -51,9 +51,19 @@ export default function PrivacyContent() {
         <li><strong>TikTok:</strong> Publicación de videos en tu cuenta (opcional, solo si conectás tu cuenta)</li>
         <li><strong>Tiendanube:</strong> Lectura de los productos y las órdenes de tu tienda (opcional, solo si la conectás)</li>
         <li><strong>Amazon Web Services (AWS):</strong> Alojamiento e infraestructura del servicio</li>
+        <li><strong>Langfuse (ClickHouse, Inc.):</strong> Control de calidad del chat. El detalle está en la sección Control de calidad del chat</li>
         <li><strong>Google Analytics (Google):</strong> Analítica de uso del sitio web (cookies)</li>
         <li><strong>Meta Pixel (Meta):</strong> Medición de conversiones publicitarias (cookies)</li>
         <li><strong>WhatsApp Business (Meta):</strong> Canal de contacto y atención (opcional, solo si nos escribís)</li>
+      </ul>
+
+      <h2>Control de calidad del chat</h2>
+      <p>Para revisar que Postty conteste bien y que una mejora no rompa algo que andaba, mandamos un registro de las conversaciones del chat a Langfuse, un servicio de ClickHouse, Inc. que lo guarda en Estados Unidos por cuenta nuestra. No lo usa para entrenar modelos de inteligencia artificial.</p>
+      <ul>
+        <li><strong>Qué recibe:</strong> lo que escribís en el chat, lo que Postty contesta, qué pasos siguió, cuánto tardó y cuánto costó. Va con un código en lugar de tu nombre y del correo de tu cuenta.</li>
+        <li><strong>Qué sacamos antes de mandarlo:</strong> los correos, los teléfonos, las claves y los links, las imágenes y los archivos, y los números de lo que contesta Postty. El filtro es automático: si escribís en el chat otro dato personal, como un nombre o una dirección, puede quedar en el registro.</li>
+        <li><strong>Tus cuentas conectadas:</strong> no mandamos lo que Postty lee de Meta, Instagram, TikTok, Tiendanube ni de otras cuentas que conectes. Una respuesta de Postty puede nombrar una campaña o una publicación tuya. Si en la conversación se usan datos de YouTube o de Google Ads, tampoco mandamos las respuestas de Postty.</li>
+        <li><strong>Cómo pedir que lo borremos:</strong> cuando pedís que eliminemos tus datos, borramos también este registro. Si no querés que tus conversaciones se usen para esto, escribinos a <a href="mailto:soporte@posttyai.com">soporte@posttyai.com</a>.</li>
       </ul>
 
       <h2>Integración con Tiendanube</h2>
@@ -61,12 +71,11 @@ export default function PrivacyContent() {
       <ul>
         <li><strong>Para qué los usamos:</strong> crear contenido y anuncios con tus productos reales, mostrarte qué productos se venden, calcular la ganancia de tus campañas y medir si un anuncio trajo una venta.</li>
         <li><strong>Qué guardamos de tu tienda:</strong> nombre, dirección web, productos con sus precios y costos, y el permiso de acceso, cifrado.</li>
-        <li><strong>Qué guardamos de cada orden:</strong> fecha, productos, montos, estado y, si la orden lo trae, la página por la que llegó la visita y los identificadores de Meta de esa visita. Para reconocer las compras de una misma persona podemos guardar un código que no muestra quién es.</li>
+        <li><strong>Qué guardamos de cada orden:</strong> fecha, productos, montos, estado y, si la orden lo trae, la página por la que llegó la visita y los identificadores de Meta de esa visita. Para reconocer las compras de una misma persona guardamos un código que no muestra quién es.</li>
         <li><strong>Qué no guardamos de tus compradores:</strong> nombre, correo, teléfono, dirección ni documento.</li>
-        <li><strong>Qué le mandamos a Meta:</strong> si conectaste tu cuenta publicitaria, informamos cada compra a tu propio píxel para medir tus anuncios. Van el monto, los productos, el correo, el teléfono y el nombre del comprador convertidos en un código (hash), y la dirección IP y el navegador de la compra. No guardamos esos datos de contacto.</li>
         <li><strong>Tus compradores como audiencia, sólo si nos lo pedís:</strong> leemos el correo y el teléfono de las órdenes cobradas, los convertimos en un código (hash) y los mandamos a tu cuenta publicitaria de Meta para encontrar gente parecida.</li>
       </ul>
-      <p><strong>Cómo cortar el acceso:</strong> podés desconectar la tienda desde Postty o desinstalar la aplicación desde tu administrador de Tiendanube. Después de que la desinstalás, Tiendanube nos pide borrar los datos de tu tienda y eliminamos las órdenes, las ventas, los costos y el permiso de acceso. El contenido que creaste queda en tu cuenta de Postty hasta que lo borres.</p>
+      <p><strong>Cómo cortar el acceso:</strong> desinstalá la aplicación desde tu administrador de Tiendanube. Cuando la desinstalás, eliminamos las órdenes, las ventas, los costos y el permiso de acceso de tu tienda. También podés desconectarla desde Postty: dejamos de leerla y esos datos se eliminan cuando la desinstalás. El contenido que creaste queda en tu cuenta de Postty hasta que lo borres.</p>
       <p><strong>Si sos comprador de una tienda:</strong> pedile a la tienda ver o borrar tus datos. Tiendanube nos transmite ese pedido y lo cumplimos.</p>
 
       <h2>Integración con Google Ads API</h2>
@@ -83,11 +92,11 @@ export default function PrivacyContent() {
       <h2>Integración con YouTube</h2>
       <p>Postty usa los servicios de la API de YouTube (YouTube API Services). Esta integración es opcional y solo se activa si conectás tu canal.</p>
       <ul>
-        <li><strong>Datos que accedemos (lectura):</strong> cuando conectás tu canal, accedemos a su nombre, su foto y su identificador, y al estado de procesamiento de los videos que Postty subió, para avisarte si YouTube los aceptó. No leemos tus métricas, comentarios, suscriptores ni los demás videos de tu canal.</li>
-        <li><strong>Datos que escribimos:</strong> subimos los videos que vos elegís, con el título, la descripción, la privacidad y las declaraciones que confirmás. No borramos ni cambiamos tus videos.</li>
-        <li><strong>Datos que guardamos:</strong> los permisos de acceso, que ciframos antes de guardarlos en la base de datos; los datos del canal, que actualizamos al menos cada 30 días; y, de cada video que subimos, su identificador y su enlace. Estos datos viajan siempre cifrados (HTTPS) y solo puede acceder a ellos el personal de Postty que los necesita para operar el servicio.</li>
+        <li><strong>Datos que accedemos (lectura):</strong> cuando conectás tu canal, accedemos a su nombre, su foto y su identificador, y al estado de procesamiento de los videos que Postty subió, para avisarte si YouTube los aceptó. Si le preguntás a Postty en el chat por tu canal o tus videos, leemos en ese momento lo que hace falta para contestarte: suscriptores, vistas, listas, y los datos, los me gusta y los comentarios de tus videos.</li>
+        <li><strong>Datos que escribimos:</strong> subimos los videos que vos elegís, con el título, la descripción, la privacidad y las declaraciones que confirmás. Si nos lo pedís, cambiamos la miniatura de un video tuyo. No borramos tus videos.</li>
+        <li><strong>Datos que guardamos:</strong> los permisos de acceso, que ciframos antes de guardarlos en la base de datos; los datos del canal, que actualizamos al menos cada 30 días; y, de cada video que subimos, su identificador y su enlace. Lo que Postty te contesta sobre tu canal queda en la conversación. Estos datos viajan siempre cifrados (HTTPS) y solo puede acceder a ellos el personal de Postty que los necesita para operar el servicio.</li>
       </ul>
-      <p><strong>Uso de los datos:</strong> solo los usamos para mostrarte qué canal conectaste y publicar los videos que vos confirmás. No los vendemos, no los compartimos con terceros ni los usamos para publicidad o para entrenar modelos de inteligencia artificial. La única excepción es nuestro proveedor de infraestructura, Amazon Web Services (AWS), que los aloja por cuenta nuestra y no puede usarlos para nada más. No generamos datos agregados ni anónimos a partir de los datos de YouTube.</p>
+      <p><strong>Uso de los datos:</strong> solo los usamos para mostrarte qué canal conectaste, publicar los videos que vos confirmás y contestar lo que preguntás sobre tu canal. No los vendemos, no los compartimos con terceros ni los usamos para publicidad o para entrenar modelos de inteligencia artificial. La única excepción es nuestro proveedor de infraestructura, Amazon Web Services (AWS), que los aloja por cuenta nuestra y no puede usarlos para nada más. No generamos datos agregados ni anónimos a partir de los datos de YouTube.</p>
       <p><strong>Desconexión y borrado:</strong> cuando desconectás tu canal desde Postty, borramos en el momento los permisos, los datos del canal y el identificador y el enlace de cada video; tus videos siguen en YouTube. También podés quitarle el permiso a Postty desde la configuración de seguridad de tu cuenta de Google (<a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>): en ese caso borramos los datos dentro de los 30 días. Para pedir que borremos tus datos, escribinos a <a href="mailto:soporte@posttyai.com">soporte@posttyai.com</a> y los borramos dentro de los 7 días.</p>
       <p>Al usar esta integración aceptás los <a href="https://www.youtube.com/t/terms">Términos de Servicio de YouTube</a> y la <a href="https://www.google.com/policies/privacy">Política de Privacidad de Google</a>. El uso que Postty hace de la información recibida de los servicios de la API de YouTube se adhiere a la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos de Usuario de los Servicios API de Google</a>, incluyendo los requisitos de Uso Limitado.</p>
 
@@ -115,7 +124,7 @@ export default function PrivacyContent() {
       </ul>
 
       <h2>Transferencia internacional</h2>
-      <p>Tus datos pueden procesarse en servidores de nuestros proveedores ubicados en Estados Unidos, Unión Europea y otras jurisdicciones donde operan Google (Gemini, Nano Banana, Google Ads, YouTube), Meta (Facebook, Instagram), TikTok, ElevenLabs, MercadoPago y AWS. Todos estos proveedores cumplen con estándares reconocidos de protección de datos y contamos con las bases legales adecuadas para la transferencia internacional según la Ley 25.326 de Argentina.</p>
+      <p>Tus datos pueden procesarse en servidores de nuestros proveedores ubicados en Estados Unidos, Unión Europea y otras jurisdicciones donde operan Google (Gemini, Nano Banana, Google Ads, YouTube), Meta (Facebook, Instagram), TikTok, ElevenLabs, MercadoPago, Langfuse (ClickHouse, Inc.) y AWS. Todos estos proveedores cumplen con estándares reconocidos de protección de datos y contamos con las bases legales adecuadas para la transferencia internacional según la Ley 25.326 de Argentina.</p>
 
       <h2>Tus derechos (ARCO)</h2>
       <p>Tenés derecho a acceder, rectificar, suprimir y oponerte al tratamiento de tus datos.</p>
@@ -131,6 +140,7 @@ export default function PrivacyContent() {
       <ul>
         <li>Eliminación de tu cuenta</li>
         <li>Eliminación de campañas, borradores y piezas generadas</li>
+        <li>Eliminación de tus conversaciones, también del registro que usamos para el control de calidad del chat</li>
         <li>Cancelación de suscripción activa (sin reembolso del período en curso)</li>
       </ul>
       <p>Excepciones: Podemos retener datos si existe obligación legal o para defensa en reclamos.</p>

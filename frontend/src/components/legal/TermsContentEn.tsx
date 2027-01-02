@@ -5,7 +5,7 @@
 export default function TermsContentEn() {
   return (
     <>
-      <p className="text-xs text-[#0D1522]/50 mb-4">Last updated: December 4, 2026</p>
+      <p className="text-xs text-[#0D1522]/50 mb-4">Last updated: January 2, 2027</p>
 
       <h2>1. Introduction</h2>
       <p>Welcome to Postty (hereinafter, &quot;the Platform&quot;, &quot;the Service&quot; or &quot;Postty&quot;), an AI-assisted marketing application for shops and businesses that lets them create posts, ads and videos and publish them to the User&apos;s own Instagram, TikTok, YouTube, Meta Ads and Google Ads accounts, operated under the registered trademark &quot;Postty&quot;, owned by Darío Soria (hereinafter, &quot;we&quot;, &quot;our&quot; or &quot;the Operator&quot;), domiciled at Manuel Basavilbaso 4103, Olivos (ZIP 1636), Vicente López, Province of Buenos Aires, Argentina.</p>
@@ -45,15 +45,15 @@ export default function TermsContentEn() {
         <li>The store URL used in the free trial remains linked to the account (&quot;brand lock&quot;).</li>
       </ul>
       <h3>4.2. Basic Plan</h3>
-      <p>The monthly Basic Plan subscription includes an allowance of <strong>200 credits per billing cycle</strong>, one (1) linked brand and access to the generation formats enabled for the plan.</p>
+      <p>The monthly Basic Plan subscription includes an allowance of <strong>300 credits per billing cycle</strong>, one (1) linked brand and access to the generation formats enabled for the plan.</p>
       <p>Credits are the Service&apos;s unit of measure: each generation action consumes a set number of credits according to the Conversion Table in force (clause 4.6), which is shown to the User before confirming each generation.</p>
-      <p>As a guide only, and without constituting a guarantee of results, 200 credits allow generating approximately 60 finished images and 1 20-second video, or any other combination of both formats.</p>
+      <p>As a guide only, and without constituting a guarantee of results, 300 credits allow generating approximately 9 10-second videos and 7 images, or any other combination of both formats.</p>
       <p>Price: as shown on the Platform&apos;s pricing page (with monthly or annual billing options).</p>
 
       <h3>4.3. Pro Plan</h3>
-      <p>The monthly Pro Plan subscription includes an allowance of <strong>400 credits per billing cycle</strong>, up to <strong>three (3) linked brands</strong>, access to the Pro AI models, premium video formats and campaign optimization.</p>
+      <p>The monthly Pro Plan subscription includes an allowance of <strong>650 credits per billing cycle</strong>, up to <strong>three (3) linked brands</strong>, access to the Pro AI models, premium video formats and campaign optimization.</p>
       <p><strong>Credits belong to the account, not to each brand</strong>: the three brands share the same monthly allowance.</p>
-      <p>As a guide only, 400 credits allow generating approximately 120 finished images and 4 20-second videos, or any other combination of both formats.</p>
+      <p>As a guide only, 650 credits allow generating approximately 20 10-second videos and 12 images, or any other combination of both formats.</p>
       <p>Price: as shown on the Platform&apos;s pricing page (with monthly or annual billing options).</p>
 
       <h3>4.4. Billing and Payments</h3>
@@ -132,6 +132,7 @@ export default function TermsContentEn() {
         <li><strong>Subscription data:</strong> MercadoPago subscription ID, contracted plan, payment status.</li>
         <li><strong>Service usage data:</strong> usage counters, User feedback (ratings and comments).</li>
         <li><strong>Connected ad account data (optional):</strong> encrypted OAuth tokens, ad account identifiers (Meta ad account IDs, Google Ads customer IDs), structure and metrics of the campaigns managed from Postty.</li>
+        <li><strong>Your Tiendanube store data (optional, only if you connect it):</strong> products, prices, costs and orders. The details are in the Privacy Policy.</li>
         <li><strong>Connected TikTok account and YouTube channel data (optional):</strong> encrypted access permissions and the profile or channel data needed to publish the videos the User chooses, as detailed in the Privacy Policy.</li>
       </ul>
       <h3>7.2. Purposes of processing</h3>
@@ -140,6 +141,7 @@ export default function TermsContentEn() {
         <li>Provide and improve the Service.</li>
         <li>Manage the User&apos;s account and subscription.</li>
         <li>Apply usage limits according to the contracted plan.</li>
+        <li>Check the quality of the chat&apos;s answers.</li>
         <li>Improve the artificial intelligence models (in anonymized form).</li>
         <li>Communicate updates, news and support.</li>
       </ul>
@@ -150,16 +152,18 @@ export default function TermsContentEn() {
         <li><strong>Gemini (Google)</strong> — Conversational AI, multimodal analysis and script generation.</li>
         <li><strong>Nano Banana (Google)</strong> — Ad image generation.</li>
         <li><strong>ElevenLabs</strong> — Voice generation for videos.</li>
+        <li><strong>Langfuse (ClickHouse, Inc.)</strong> — Chat quality control: it receives a record of conversations with the AI agent, without emails, phone numbers, passwords, keys or links. The details are in the Privacy Policy.</li>
         <li><strong>MercadoPago</strong> — Payment and subscription processing.</li>
         <li><strong>Meta (Facebook and Instagram)</strong> — Publishing ad campaigns (optional, only if you connect your account).</li>
         <li><strong>Google Ads</strong> — Publishing ad campaigns (optional, only if you connect your account).</li>
         <li><strong>YouTube (Google)</strong> — Publishing videos to the User&apos;s channel through the YouTube API Services (optional, only if you connect your channel).</li>
+        <li><strong>Tiendanube</strong> — Reading your store&apos;s products and orders (optional, only if you connect it).</li>
         <li><strong>TikTok</strong> — Publishing videos to the User&apos;s account (optional, only if you connect your account).</li>
       </ul>
       <h3>7.4. Storage</h3>
       <p>Data is stored in PostgreSQL databases. Postty implements reasonable security measures to protect the data but cannot guarantee absolute security.</p>
       <h3>7.5. Data retention</h3>
-      <p>User data is kept while the account is active. The User can request deletion of their account and data by emailing <a href="mailto:soporte@posttyai.com">soporte@posttyai.com</a>.</p>
+      <p>User data is kept while the account is active. The User can request deletion of their account and data by emailing <a href="mailto:soporte@posttyai.com">soporte@posttyai.com</a>. Deletion includes the record of conversations used for chat quality control.</p>
 
       <h2>8. Service Limitations and Disclaimer</h2>
       <h3>8.1. &quot;As is&quot; service</h3>
