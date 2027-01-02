@@ -110,7 +110,7 @@ export const MAS: Guia[] = [
     descripcion:
       "Cuánto cuesta Postty en pesos argentinos: plan Basic, plan Pro, prueba gratis, cuántas imágenes y videos entran en cada plan y qué se paga aparte.",
     h1: "Cuánto cuesta Postty",
-    respuesta: `Postty tiene una prueba gratis y dos planes mensuales en pesos argentinos: Basic, ${BASIC} con 300 créditos, y Pro, ${PRO} con 650 créditos (precios de lista, ${VIGENCIA}). Se paga por Mercado Pago. La inversión en publicidad va aparte y se la pagás directo a Meta o a Google.`,
+    respuesta: `Postty tiene una prueba gratis y dos planes mensuales en pesos argentinos: Basic, ${BASIC} con 300 créditos, y Pro, ${PRO} con 650 créditos (precios de ${VIGENCIA}). Se paga por Mercado Pago. La inversión en publicidad va aparte y se la pagás directo a Meta o a Google.`,
     corto: "Precios de Postty",
     tema: "Comparativas",
     actualizado: "2026-12-22",

@@ -167,6 +167,7 @@ const COPY = {
     compartidos: "Los créditos se reparten entre todas las marcas.",
     marcas: (n: number) => (n === 1 ? "1 marca" : `Hasta ${n} marcas`),
     // Cada persona ocupa un lugar, aunque trabaje en varias marcas (Juan, 2026-12-22).
+    cincoBasic: "5 marcas por menos que 5 planes Basic de Emprendedor",
     personas: (n: number, s: SegmentoEquipo) =>
       s === "agencia" ? `Hasta ${n} personas, en las marcas que quieras` : `Hasta ${n} personas del equipo`,
     featuresBase: {
@@ -225,6 +226,7 @@ const COPY = {
     mix: (v: string, i: string) => `Mix them however you like: ${v} videos or ${i} images.`,
     compartidos: "Credits are shared across all brands.",
     marcas: (n: number) => (n === 1 ? "1 brand" : `Up to ${n} brands`),
+    cincoBasic: "5 brands for less than 5 Solo founder Basic plans",
     personas: (n: number, s: SegmentoEquipo) =>
       s === "agencia" ? `Up to ${n} people, on any of your brands` : `Up to ${n} team members`,
     featuresBase: {
@@ -469,6 +471,9 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
   const pagoUrl = useCheckoutEquipoUrl(segmento, plan.id);
   const sePaga = plan.precio <= MAXIMO_MERCADO_PAGO;
   const baja = useBajaVigente();
+  // Sólo mientras sea cierto: 5 planes Basic de Emprendedor salen más que este.
+  const convieneAgencia =
+    segmento === "agencia" && plan.id === "basic" && plan.precio < plan.marcas * PRECIO.emprendedor.basic;
   const antes = plan.id === "basic" && baja ? BAJA_DE_LANZAMIENTO.antes[segmento] : null;
   const features =
     plan.id === "basic"
@@ -511,6 +516,9 @@ function TarjetaPlan({ segmento, plan, activa }: { segmento: SegmentoEquipo; pla
           </span>
           <span className={`text-[0.78rem] font-medium ${vivo ? "text-white/65" : "text-[#0D1522]/50"}`}>{t.perMonth}</span>
         </div>
+        {convieneAgencia && (
+          <p className="mt-2 inline-flex rounded-full bg-white/20 px-2.5 py-1 text-[0.72rem] font-semibold text-white">{t.cincoBasic}</p>
+        )}
         {antes && baja && (
           <p className="mt-1 inline-flex rounded-full bg-white/20 px-2.5 py-1 text-[0.72rem] font-semibold text-white">{t.baja(baja)}</p>
         )}

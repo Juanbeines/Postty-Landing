@@ -7,8 +7,6 @@ const fallas = [];
 const ok = (c, m) => c || fallas.push(m);
 const leer = (p) => readFileSync(p, "utf8");
 const deArchivo = (f) => [...leer(`src/recursos/${f}.ts`).matchAll(/^ {4}slug: "([^"]+)"/gm)].map((m) => m[1]);
-const landing = leer("src/components/Landing.tsx");
-const precios = leer("src/recursos/precios.ts");
 const slugs = [...["guias", "videos", "huecos", "mas", "rubros"].flatMap(deArchivo), ...deArchivo("en").map((s) => `en/${s}`)];
 
 // La fecha de cada guía es el día en que cambió su contenido: una fecha que sube sola sin cambiar el texto
@@ -18,11 +16,14 @@ for (const f of ["guias", "videos", "huecos", "mas", "rubros", "en"]) {
   ok(!/actualizado: (?!"\d{4}-\d{2}-\d{2}")/.test(t), `${f}.ts: actualizado tiene que ser una fecha escrita, la del día en que cambió el contenido`);
 }
 ok(slugs.length >= 10 && new Set(slugs).size === slugs.length, "slugs repetidos o faltantes");
-for (const [plan, nombre] of [["basic", "BASIC"], ["pro", "PRO"]]) {
-  const enLanding = landing.match(new RegExp(`${plan}: \\{\\s+monthly: \\{ list: "([^"]+)"[^}]*listValue: (\\d+)`));
-  const texto = precios.match(new RegExp(`${nombre} = "([^"]+)"`))?.[1];
-  const valor = precios.match(new RegExp(`${nombre}_VALOR = (\\d+)`))?.[1];
-  ok(enLanding && enLanding[1] === texto && enLanding[2] === valor, `el precio de ${nombre} no coincide con la landing`);
+// Los precios viven en src/lib/precios.ts: la página publicada los muestra y no quedó ninguno viejo.
+const numeros = [...leer("src/lib/precios.ts").match(/PRECIO = \{[\s\S]*?\} as const/)[0].matchAll(/\b\d{3}_\d{3}\b|\b\d_\d{3}_\d{3}\b/g)].map((m) => m[0]);
+ok(numeros.length === 6, "precios.ts: se esperaban seis planes");
+for (const [pagina, separador] of [["out/index.html", "."], ["out/en/index.html", ","]]) {
+  const h = leer(pagina);
+  for (const n of numeros) ok(h.includes(`$${n.replaceAll("_", separador)}`), `${pagina}: falta el precio ${n}`);
+  for (const viejo of ["79_999", "169_999", "242_899", "2_499_999"]) ok(!h.includes(`$${viejo.replaceAll("_", separador)}`), `${pagina}: quedó el precio viejo ${viejo}`);
+  ok(!/\d+ ?% OFF/.test(h), `${pagina}: quedó un descuento`);
 }
 const sitemap = leer("out/sitemap.xml");
 const llms = leer("out/llms.txt");

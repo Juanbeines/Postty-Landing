@@ -9,7 +9,7 @@ import type { Bloque, Guia } from "./tipos";
 const precio: Bloque[] = [{ t: "h2", texto: "Cuánto cuesta Postty" }, PLANES];
 const PREGUNTA_PRECIO = {
   q: "¿Cuánto cuesta y se puede probar?",
-  a: `Postty cuesta desde ${BASIC} por mes (precio de lista, ${VIGENCIA}) y se paga en pesos. La prueba es gratis, sin tarjeta: un post, un carrusel y un video con tu marca.`,
+  a: `Postty cuesta desde ${BASIC} por mes (precio de ${VIGENCIA}) y se paga en pesos. La prueba es gratis, sin tarjeta: un post, un carrusel y un video con tu marca.`,
 };
 
 export const RUBROS: Guia[] = [

@@ -8,12 +8,8 @@ import PrivacyContent from "@/components/legal/PrivacyContent";
 import PrivacyContentEn from "@/components/legal/PrivacyContentEn";
 import TermsContent from "@/components/legal/TermsContent";
 import TermsContentEn from "@/components/legal/TermsContentEn";
-import GiftCountdown from "@/components/GiftCountdown";
-import GiftOverlay from "@/components/GiftOverlay";
-import GiftTeaser from "@/components/GiftTeaser";
 import CreativeSphereSection from "@/components/CreativeSphereSection";
 import BrandContentModal from "@/components/BrandContentModal";
-import Confetti from "@/components/Confetti";
 import ComoFunciona, { irALaPrueba } from "@/components/ComoFunciona";
 import HeroFan from "@/components/HeroFan";
 import StudioBackdrop from "@/components/StudioBackdrop";
@@ -24,7 +20,6 @@ import Pie from "@/components/Pie";
 import { PlanesEquipo, SegmentoSelector, type Segmento } from "@/components/PlanesEquipo";
 import { PRECIO, pesos } from "@/lib/precios";
 import { EMPEZAR_URL, trackEvent, useCheckoutUrl } from "@/lib/pixel";
-import { onGiftJustClosed, useGiftDiscount } from "@/lib/giftDiscount";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useCopy, useLocale } from "@/i18n/locale";
 // Untitled UI icons (MIT) — the credit allowance lines.
@@ -176,7 +171,7 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "¿Cuánto cuesta?",
-    a: `Emprendedor: Basic $79.999 y Pro $169.999 por mes. Empresa: Basic ${pesos(PRECIO.empresa.basic)}, Pro ${pesos(PRECIO.empresa.pro)} o Flex a tu medida. Agencia: Basic ${pesos(PRECIO.agencia.basic)} (5 marcas), Pro ${pesos(PRECIO.agencia.pro)} (15 marcas) o Flex.`,
+    a: `Emprendedor: Basic ${pesos(PRECIO.emprendedor.basic)} y Pro ${pesos(PRECIO.emprendedor.pro)} por mes. Empresa: Basic ${pesos(PRECIO.empresa.basic)}, Pro ${pesos(PRECIO.empresa.pro)} o Flex a tu medida. Agencia: Basic ${pesos(PRECIO.agencia.basic)} (5 marcas), Pro ${pesos(PRECIO.agencia.pro)} (15 marcas) o Flex.`,
   },
   {
     q: "¿Cuánto contenido puedo hacer por mes?",
@@ -205,7 +200,7 @@ const FAQ: Record<"es" | "en", FaqItem[]> = { es: [
   },
   {
     q: "How much does it cost?",
-    a: `Solo founder: Basic $79,999 and Pro $169,999 ARS a month. Company: Basic ${pesos(PRECIO.empresa.basic, "en")}, Pro ${pesos(PRECIO.empresa.pro, "en")} or Flex, made to fit. Agency: Basic ${pesos(PRECIO.agencia.basic, "en")} (5 brands), Pro ${pesos(PRECIO.agencia.pro, "en")} (15 brands) or Flex.`,
+    a: `Solo founder: Basic ${pesos(PRECIO.emprendedor.basic, "en")} and Pro ${pesos(PRECIO.emprendedor.pro, "en")} ARS a month. Company: Basic ${pesos(PRECIO.empresa.basic, "en")}, Pro ${pesos(PRECIO.empresa.pro, "en")} or Flex, made to fit. Agency: Basic ${pesos(PRECIO.agencia.basic, "en")} (5 brands), Pro ${pesos(PRECIO.agencia.pro, "en")} (15 brands) or Flex.`,
   },
   {
     q: "How much content can I make per month?",
@@ -611,30 +606,18 @@ function BrandTestimonialsSection() {
 
 /* Pricing copy and amounts per locale.
 
-   Pay prices (with the gift): Basic $79.999, Pro $169.999 (Oct 2026); list
-   prices keep the 50% / 30% gift discount. Originally the list prices were
-   chosen so
-   Basic wins on both axes a buyer actually compares — the percentage (50 vs
-   30) and the pesos saved ($70.000 vs $56.000). Previously Pro's 60% off
-   $324.900 read as a $195.000 saving against Basic's $18.000, which is why
-   every visitor was funnelled to Pro. Nothing here is visible until the gift
-   is claimed; before that each card shows `list` with no pill and no
-   strikethrough.
+   The amounts live in `lib/precios.ts`: one real price per plan, no list price
+   crossed out. Yearly prices: PENDING (Juan), so there is no yearly option.
 
    English (/en/): the SAME peso amounts as Spanish, written in English
    (commas), with «ARS/mo» and a note that Mercado Pago charges in pesos.
-   It used to show US$40 / US$99 while the checkout charged ARS 79.999 /
-   169.999 — what we show is what we charge (Juan, 2026-12-13). These display
-   amounts never reach the Pixel — see `basicTracked` below. */
+   It used to show dollars while the checkout charged pesos — what we show is
+   what we charge (Juan, 2026-12-13). */
 const PRICING_COPY = {
   es: {
     title: "Redes y publicidad resueltas, con precios accesibles",
-    monthly: "Mensual",
-    yearly: "Anual",
     perMonth: "/mes",
     currencyNote: "",
-    // [Juan 2026-12-22] Sin selector mensual/anual: nadie lo tocaba.
-    yearlyAvailable: false,
     free: {
       name: "Gratis",
       price: "$0.00",
@@ -643,11 +626,6 @@ const PRICING_COPY = {
       features: ["Un post, un carrusel y un video de prueba", "Generados con tu marca real", "Sin tarjeta de crédito"],
     },
     basic: {
-      monthly: { list: "$159.999", pay: "$79.999", listValue: 159999, payValue: 79999 },
-      // Yearly: PLACEHOLDER — keeps the old yearly/monthly ratio (×0.88) until
-      // Juan sets real yearly prices.
-      yearly: { list: "$140.800", pay: "$70.400", listValue: 140800, payValue: 70400 },
-      off: "50% OFF",
       blurb: "Tu e-commerce, sin agencia ni community manager",
       cta: "Empezar ahora",
       /* The credit allowance is rendered as one bundle: the total, then the
@@ -672,11 +650,6 @@ const PRICING_COPY = {
       ],
     },
     pro: {
-      monthly: { list: "$242.899", pay: "$169.999", listValue: 242899, payValue: 169999 },
-      // Yearly: PLACEHOLDER — old yearly/monthly ratio (×0.754) until Juan sets
-      // real yearly prices.
-      yearly: { list: "$183.000", pay: "$128.100", listValue: 183000, payValue: 128100 },
-      off: "30% OFF",
       blurb: "Para cuando necesitás el doble de volumen y los mejores modelos de video",
       cta: "Convertirme en Pro",
       credits: {
@@ -696,12 +669,8 @@ const PRICING_COPY = {
   },
   en: {
     title: "Social media and ads handled, at affordable prices",
-    monthly: "Monthly",
-    yearly: "Yearly",
     perMonth: "ARS/mo",
     currencyNote: "Prices in Argentine pesos (ARS), charged through Mercado Pago.",
-    // [Juan 2026-12-22] Sin selector mensual/anual: nadie lo tocaba.
-    yearlyAvailable: false,
     free: {
       name: "Free",
       price: "$0.00",
@@ -710,9 +679,6 @@ const PRICING_COPY = {
       features: ["A trial post, carousel and video", "Made with your real brand", "No credit card"],
     },
     basic: {
-      monthly: { list: "$159,999", pay: "$79,999", listValue: 159999, payValue: 79999 },
-      yearly: { list: "$140,800", pay: "$70,400", listValue: 140800, payValue: 70400 },
-      off: "50% OFF",
       blurb: "Your online store, without an agency or a social media manager",
       cta: "Get started",
       credits: {
@@ -730,9 +696,6 @@ const PRICING_COPY = {
       ],
     },
     pro: {
-      monthly: { list: "$242,899", pay: "$169,999", listValue: 242899, payValue: 169999 },
-      yearly: { list: "$183,000", pay: "$128,100", listValue: 183000, payValue: 128100 },
-      off: "30% OFF",
       blurb: "For when you need twice the volume and the best video models",
       cta: "Go Pro",
       credits: {
@@ -754,56 +717,14 @@ function PricingSection({ segmento, setSegmento }: { segmento: Segmento; setSegm
   const t = useCopy(PRICING_COPY);
   const locale = useLocale();
   const [hoveredCard, setHoveredCard] = useState<"starter" | "basic" | "pro" | null>("basic");
-  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   // [precios por cliente] Emprendedor muestra las tarjetas de siempre; Empresa
   // y Agencia, las de PlanesEquipo (Basic, Pro y la Flex calculadora). El
   // segmento vive en Landing: las facturas de abajo también lo siguen.
-  // Whether the user already claimed their gift via the GiftOverlay.
-  // Cards only show their OFF pill + strikethrough when this is true;
-  // otherwise they render the plain list price.
-  const giftDiscountApplied = useGiftDiscount();
-  // Confetti fires the instant the GiftOverlay closes (X, ESC, Cerrar link).
-  // Origin is the discount badge — the "50% OFF" + countdown block hanging off
-  // the Basic card, which is what the overlay just announced.
-  const giftBadgeRef = useRef<HTMLDivElement>(null);
-  const [confettiOn, setConfettiOn] = useState(false);
-  const [confettiOrigin, setConfettiOrigin] = useState({ x: 0, y: 0 });
-
-  /* Bursts from the discount badge on EVERY close — the mascot can reopen the
-     gift as often as the user likes, and a once-per-session flag meant only
-     the first close ever popped.
-
-     It waits for close()'s scroll to stop before measuring: reading the badge
-     mid-flight returns a coordinate the page is merely passing through, which
-     is how the confetti ended up going off in random places. Capped at 90
-     frames so a scroll that never settles cannot hang it. */
-  useEffect(() => onGiftJustClosed(() => {
-    let last = window.scrollY;
-    let still = 0;
-    let frames = 0;
-    const tick = () => {
-      frames += 1;
-      if (window.scrollY === last) still += 1;
-      else { still = 0; last = window.scrollY; }
-      if (still < 3 && frames < 90) { requestAnimationFrame(tick); return; }
-
-      const el = giftBadgeRef.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      setConfettiOrigin({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-      setConfettiOn(true);
-      window.setTimeout(() => setConfettiOn(false), 2200);
-    };
-    requestAnimationFrame(tick);
-  }), []);
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Deep-links for the Basic/Pro cards → app auto-fires the MP checkout for
-  // this plan + the selected billing period. The landing toggle says
-  // "monthly" | "yearly"; the app expects "monthly" | "annual".
-  const checkoutPeriod = billing === "yearly" ? "annual" : "monthly";
-  const basicCheckoutUrl = useCheckoutUrl("basic", checkoutPeriod);
-  const proCheckoutUrl = useCheckoutUrl("pro", checkoutPeriod);
+  // Deep-links for the Basic/Pro cards → the app opens the MP checkout.
+  const basicCheckoutUrl = useCheckoutUrl("basic", "monthly");
+  const proCheckoutUrl = useCheckoutUrl("pro", "monthly");
 
   // Fire ViewContent once per session when pricing scrolls into view (>=50%).
   useEffect(() => {
@@ -832,26 +753,10 @@ function PricingSection({ segmento, setSegmento }: { segmento: Segmento; setSegm
     return () => observer.disconnect();
   }, []);
 
-  const basicPrice = t.basic[billing];
-  const proPrice = t.pro[billing];
-  /* Pixel payloads are NOT localized: the Lead events always report the
-     peso amounts in ARS, exactly as before the English page existed (and
-     what MercadoPago actually charges). See CLAUDE.md — tracking is never
-     changed as a side effect. */
-  const basicTracked = PRICING_COPY.es.basic[billing];
-  const proTracked = PRICING_COPY.es.pro[billing];
-
   const activeCard = hoveredCard ?? "basic";
 
   return (
     <section ref={sectionRef} id="pricing" className="px-3 py-24 sm:px-4 lg:px-6">
-      {/* Confetti that bursts from the Basic "50% OFF" pill when the
-          gift discount lands. Same animation as the GiftOverlay's
-          "Ver regalo" burst — just centered on the pill instead of
-          the viewport center. */}
-      {confettiOn && (
-        <Confetti originX={confettiOrigin.x} originY={confettiOrigin.y} />
-      )}
       <div className="mx-auto max-w-[1360px]">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -874,53 +779,6 @@ function PricingSection({ segmento, setSegmento }: { segmento: Segmento; setSegm
         >
           <SegmentoSelector value={segmento} onChange={setSegmento} />
         </motion.div>
-
-        {/* Billing toggle — single pill container holding both options.
-            A white-glass thumb slides between them using framer-motion's
-            shared layoutId, so toggling looks like an iOS segmented control.
-            Not rendered where there are no yearly prices. */}
-        {t.yearlyAvailable && segmento === "emprendedor" && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-          className="mt-5 flex justify-center"
-        >
-          <div className="inline-flex items-center rounded-full bg-[#0D1522]/[0.05] p-1">
-            {(["monthly", "yearly"] as const).map((option) => {
-              const selected = billing === option;
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => setBilling(option)}
-                  className={`relative z-10 cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition-colors sm:text-base ${
-                    selected ? "text-[#0D1522]" : "text-[#0D1522]/55 hover:text-[#0D1522]/80"
-                  }`}
-                >
-                  {selected && (
-                    <motion.span
-                      layoutId="billing-thumb"
-                      // pointer-events-none is load-bearing, not hygiene. The
-                      // thumb is `absolute inset-0` INSIDE the selected button,
-                      // and layoutId drives it with a transform — so while it
-                      // slides (and at rest, if projection measures before
-                      // hydration settles) it can sit over the OTHER button.
-                      // A click there hits the thumb, which belongs to the
-                      // already-selected button, so the toggle looked frozen
-                      // on "Mensual" and never switched.
-                      className="pointer-events-none absolute inset-0 rounded-full border border-white/60 bg-white/70 shadow-[0_4px_16px_rgba(13,21,34,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-xl backdrop-saturate-150"
-                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{option === "monthly" ? t.monthly : t.yearly}</span>
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
-        )}
 
         {/* Three cards since the Agencia plan came out (parked in
             _extras/AgencyPlanCard.tsx), which leaves Basic in the centre with no
@@ -1025,40 +883,9 @@ function PricingSection({ segmento, setSegmento }: { segmento: Segmento; setSegm
               className="relative z-10 rounded-3xl p-[1.53rem] text-white shadow-[0_12px_40px_rgba(24,129,241,0.35)]"
               style={{ background: "linear-gradient(160deg, #1881F1, #49D3F8)" }}
             >
-              {/* Discount pill — tilted, hanging off the top-right corner.
-                  The card deliberately has no overflow-hidden, or this would be
-                  clipped. Only renders once the gift is claimed, and doubles as
-                  the confetti origin (giftBadgeRef). */}
-              {/* Discount and deadline in ONE tilted badge hanging off the
-                  corner: the offer and its expiry are a single fact, and two
-                  separate chips made the corner look cluttered. Absolute, so
-                  it never pushes the card's content down. The card has no
-                  overflow-hidden on purpose, or this would be clipped. */}
-              {giftDiscountApplied && (
-                <div
-                  ref={giftBadgeRef}
-                  className="absolute -right-1 -top-5 z-20 flex rotate-12 flex-col items-center gap-[0.3rem] rounded-2xl px-[1.05rem] sm:-right-3.5 py-[0.62rem] leading-none shadow-[0_8px_26px_rgba(181,255,0,0.55)]"
-                  style={{ background: "linear-gradient(135deg, #b5ff00, #eeff64)" }}
-                >
-                  <span className="font-heading text-[1.15rem] font-bold text-[#0D1522]">{t.basic.off}</span>
-                  <span className="h-px w-full bg-[#0D1522]/15" aria-hidden="true" />
-                  <span className="text-[#0D1522]">
-                    <GiftCountdown bare />
-                  </span>
-                </div>
-              )}
-
               <h3 className="font-heading text-[2rem] font-medium text-white">Basic</h3>
 
-              {/* Price — strikethrough + discounted only once the gift is
-                  claimed. Both figures follow the billing toggle (they did not
-                  before: the strikethrough was hardcoded to the monthly list). */}
               <div className="mt-2">
-                {giftDiscountApplied && (
-                  <div className="text-[1.12rem] font-semibold text-white/65 line-through decoration-2 decoration-white/75">
-                    {basicPrice.list}
-                  </div>
-                )}
                 <div className="mt-1 flex items-baseline gap-2">
                   <span
                     className="font-heading text-[2.55rem] font-semibold tracking-tight"
@@ -1068,7 +895,7 @@ function PricingSection({ segmento, setSegmento }: { segmento: Segmento; setSegm
                       WebkitTextFillColor: "transparent",
                     }}
                   >
-                    {giftDiscountApplied ? basicPrice.pay : basicPrice.list}
+                    {pesos(PRECIO.emprendedor.basic, locale)}
                   </span>
                   <span className="text-[0.78rem] font-medium text-white/65">{t.perMonth}</span>
                 </div>
@@ -1086,7 +913,7 @@ function PricingSection({ segmento, setSegmento }: { segmento: Segmento; setSegm
                   content_category: "checkout_intent",
                   content_ids: ["plan_basic"],
                   content_type: "product",
-                  value: giftDiscountApplied ? basicTracked.payValue : basicTracked.listValue,
+                  value: PRECIO.emprendedor.basic,
                   currency: "ARS",
                 })}
                 className="mt-6 block w-full rounded-full py-[0.66rem] text-center text-[0.78rem] font-semibold text-[#0D1522] transition hover:shadow-lg hover:brightness-105"
@@ -1166,31 +993,12 @@ function PricingSection({ segmento, setSegmento }: { segmento: Segmento; setSegm
               transition={{ duration: 0.5, delay: 0.1 }}
               className="relative z-10 rounded-3xl border border-white/70 bg-white/55 p-[1.53rem] shadow-[0_4px_32px_rgba(0,0,0,0.06)] backdrop-blur-xl"
             >
-              {/* Same tilted pill as Basic, in glass instead of chartreuse —
-                  Basic must stay the louder discount of the two. */}
-              {/* Same badge in white glass — Basic must stay the louder of
-                  the two discounts. */}
-              {giftDiscountApplied && (
-                <div className="absolute -right-1 -top-5 z-20 flex rotate-12 flex-col items-center gap-[0.3rem] rounded-2xl border border-white/80 bg-white/90 px-[1.05rem] sm:-right-3.5 py-[0.62rem] leading-none shadow-[0_6px_20px_rgba(13,21,34,0.14)] backdrop-blur-md">
-                  <span className="font-heading text-[1.15rem] font-bold text-[#0D1522]/70">{t.pro.off}</span>
-                  <span className="h-px w-full bg-[#0D1522]/12" aria-hidden="true" />
-                  <span className="text-[#0D1522]/70">
-                    <GiftCountdown bare />
-                  </span>
-                </div>
-              )}
-
               <h3 className="font-heading text-[2rem] font-medium text-[#0D1522]">Pro</h3>
 
               <div className="mt-2">
-                {giftDiscountApplied && (
-                  <div className="text-[1.12rem] font-semibold text-[#0D1522]/45 line-through decoration-2 decoration-[#0D1522]/45">
-                    {proPrice.list}
-                  </div>
-                )}
                 <div className="mt-1 flex items-baseline gap-2">
                   <span className="font-heading text-[2.55rem] font-semibold tracking-tight text-[#0D1522]">
-                    {giftDiscountApplied ? proPrice.pay : proPrice.list}
+                    {pesos(PRECIO.emprendedor.pro, locale)}
                   </span>
                   <span className="text-[0.78rem] font-medium text-[#0D1522]/50">{t.perMonth}</span>
                 </div>
@@ -1207,7 +1015,7 @@ function PricingSection({ segmento, setSegmento }: { segmento: Segmento; setSegm
                   content_category: "checkout_intent",
                   content_ids: ["plan_pro"],
                   content_type: "product",
-                  value: giftDiscountApplied ? proTracked.payValue : proTracked.listValue,
+                  value: PRECIO.emprendedor.pro,
                   currency: "ARS",
                 })}
                 className="mt-6 block w-full rounded-full bg-[#0D1522]/[0.06] py-[0.66rem] text-center text-[0.78rem] font-semibold text-[#0D1522] transition hover:bg-[#0D1522]/[0.10]"
@@ -1546,10 +1354,6 @@ export default function Landing() {
   return (
     <div className="flex min-h-screen flex-col text-[#0D1522] md:min-h-0">
       <StudioBackdrop />
-      {/* Full-screen 3-step lead-capture overlay. Triggers once per session
-          when the user scrolls into #testimonios. */}
-      <GiftOverlay />
-      <GiftTeaser />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}

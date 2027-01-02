@@ -55,8 +55,6 @@ export function buildGiftWhatsAppUrl(locale: keyof typeof GIFT_MESSAGE = "es"): 
 export function buildEmpezarWhatsAppUrl(marca: string, web?: string | null): string {
   if (!WA_NUMBER) return WHATSAPP_URL;
   const mia = web ? `${marca} (${web})` : marca;
-  const texto = `Hola Postty, quiero recibir por WhatsApp los resultados de la prueba gratuita para mi marca ${mia}. Y vi que la página web tiene un descuento que me interesa para mi plan 😉`;
-  // api.whatsapp.com/send y no wa.me: el redirect de wa.me rompe los emojis
-  // en WhatsApp Web/escritorio (llegaba «�» en lugar del 😉).
+  const texto = `Hola Postty, quiero recibir por WhatsApp los resultados de la prueba gratuita para mi marca ${mia}.`;
   return `https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(texto)}`;
 }
